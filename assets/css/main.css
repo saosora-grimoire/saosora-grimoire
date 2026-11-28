@@ -285,6 +285,7 @@
 
     accent-color: var(--colorAccent);
     scrollbar-color: var(--scrollbarThumb) var(--scrollbarTrack);
+    scrollbar-gutter: stable;
 
     /* Vinculación directa con <meta name="color-scheme"> sin depender de JS */
     &:has(> head > meta[name="color-scheme"][content="dark"]) {

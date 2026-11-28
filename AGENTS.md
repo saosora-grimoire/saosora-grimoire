@@ -9,13 +9,14 @@ Sitio estático en **Hugo (`v0.170.1`)** para publicar novelas ligeras maquetada
 ### Nomenclatura (`camelCase`)
 - **Todo identificador nuevo debe escribirse en `camelCase`**, salvo nombres de archivos/carpetas y nombres exigidos por estándares externos.
 - **Usan `camelCase`:**
-  - Clases CSS: `.siteHeader`, `.headerInner`, `.glassSurface`, `.navLink`, `.footerGrid`, `.backToTop`, `.isScrolled`, `.isVisible`, `.isSwitching`, así como las clases específicas de vista (p. ej. `.homePage`, `.homeHero`, `.heroStats`, `.coverFrame`, `.releaseCard`, `.novelCard`, `.supportCard`, `.socialBanner`).
+  - Clases CSS: `.siteHeader`, `.headerInner`, `.glassSurface`, `.navLink`, `.footerGrid`, `.backToTop`, `.isScrolled`, `.isVisible`, `.isSwitching`, las clases de portada (`.homePage`, `.homeHero`, `.heroStats`, `.coverFrame`, `.releaseCard`, `.novelCard`, `.supportCard`, `.socialBanner`) y las de ficha de novela (`.novelPage`, `.novelHero`, `.novelNote`, `.downloadsSection`, `.scanGroup`, `.volumesGrid`, `.volumeCard`, `.volumeTrigger`, `.volumeStatusBadge`, `.novelDetails`, `.downloadModal`).
   - Variables CSS en `:root`: `--colorAccent`, `--bgCanvas`, `--glassBg`, `--textPrimary`, `--easeOut`, `--space4`, etc.
-  - IDs HTML: `#siteHeader`, `#mainContent`, `#navMenu`, `#themeToggle`, `#menuButton`, `#backToTop`.
+  - IDs HTML: `#siteHeader`, `#mainContent`, `#navMenu`, `#themeToggle`, `#menuButton`, `#backToTop`, `#sortVolumesButton`, `#sortStatus`, `#downloadModal`, `#downloadModalClose`, `#downloadModalTitle`, `#downloadModalGroup`, `#modalTranslator`, `#modalScan`, `#modalTypesetter`, `#modalUpdated`, `#modalActions`, `#modalDriveLink`, `#modalMediafireLink`, `#modalEmptyLinks`.
   - IDs de símbolos SVG:
     - En `static/img/svg/main.svg` (globales y redes): `#iconMenu`, `#iconClose`, `#iconThemeDark`, `#iconThemeLight`, `#iconArrowUp`, `#iconSocialX`, `#iconSocialYoutube`.
     - En `static/img/svg/home.svg` (portada): `#iconBook`, `#iconRanking`, `#iconArrowRight`, `#iconArrowUpRight`, `#iconCalendar`, `#iconCollection`, `#iconCommission`, `#iconHeart`.
-  - Variables, funciones, constantes y eventos personalizados en JS (`storageKey`, `themeController`, `toggleTheme`, `updateScrollUi`), además de parámetros personalizados en `hugo.toml` (`zeepubsName`, `xHandle`, `xURL`, `youtubeURL`).
+    - En `static/img/svg/novelas.svg` (ficha de novela): `#iconBook`, `#iconNote`, `#iconSortAsc`, `#iconSortDesc`, `#iconCalendar`, `#iconDownload`, `#iconExternal`.
+  - Variables, funciones, constantes y eventos personalizados en JS (`storageKey`, `themeController`, `toggleTheme`, `updateScrollUi`, `applySortOrder`, `reorderContainer`, `openDownloadModal`, `closeDownloadModal`, `supportsTopLayerExit`), parámetros personalizados en `hugo.toml` (`zeepubsName`, `xHandle`, `xURL`, `youtubeURL`, `coversBaseURL`) y claves personalizadas de front matter (`nombreJapones`, `nombreIngles`, `autor`, `ilustrador`, `demografia`, `generos`, `portada`, `nota`, `sinopsis`, `descargas`, `grupo`, `slugGrupo`, `volumenes`, `numero`, `estado`, `fechaActualizacion`, `creditos`, `traductor`, `maquetador`, `drive`, `mediafire`).
 - **Excepciones obligatorias por especificación:**
   - Nombres de archivos y directorios (`baseof.html`, `main.css`, `theme.js`, `main.js`, `apple-icon.png`).
   - Atributos estándar HTML/ARIA (`aria-label`, `aria-current`, `aria-expanded`, `aria-controls`, `aria-hidden`, `popovertarget`, `popovertargetaction`, `data-theme`, metadatos `og:*`, `twitter:*`, JSON-LD).
@@ -35,18 +36,23 @@ Antes de modificar o añadir interfaces, consultar y respetar las pautas ubicada
 ```text
 .
 ├── hugo.toml                       # Configuración global (baseURL, locale='es', [params])
-├── archetypes/default.md           # Plantilla base para nuevo contenido Markdown
+├── archetypes/
+│   ├── default.md                  # Plantilla base para contenido general
+│   └── novelas.md                  # Plantilla YAML base para fichas de novelas ligeras
 ├── assets/
 │   ├── css/
 │   │   ├── main.css                # Estilos comunes (@layer + :root tokens + View Transitions)
-│   │   └── home.css                # Estilos específicos de la portada (@layer components)
+│   │   ├── home.css                # Estilos específicos de la portada (@layer components)
+│   │   └── novel.css               # Estilos específicos de la ficha de novela (@layer components)
 │   └── js/
 │       ├── theme.js                # Carga síncrona en <head> (cero FOUC)
-│       └── main.js                 # Carga diferida (popover polyfill, menú móvil, scroll UI)
+│       ├── main.js                 # Carga diferida (popover polyfill, menú móvil, scroll UI)
+│       └── novel.js                # Ordenamiento de volúmenes y modal de descarga en fichas
 ├── content/
-│   └── novelas/                    # Contenido futuro del catálogo de novelas ligeras
+│   └── novelas/                    # Fichas Markdown (YAML) de novelas ligeras (incluye fichas de prueba)
 ├── layouts/
 │   ├── _default/baseof.html        # Plantilla base común a todas las páginas
+│   ├── novelas/single.html         # Ficha individual de novela (cabecera, nota, descargas por grupo, detalles, modal)
 │   └── index.html                  # Portada principal (hero con trayectoria, lanzamientos, destacadas, comisiones/donaciones y X)
 └── static/
     ├── fonts/                      # Fuentes WOFF2 autoalojadas: Inter Variable (opsz normal/italic) y Geist Mono Variable (latin + latin-ext)
@@ -59,7 +65,8 @@ Antes de modificar o añadir interfaces, consultar y respetar las pautas ubicada
         ├── icon/                   # apple-icon.png (180x180), favicon-16.png, favicon-32.png, favicon.ico, og.jpg (1200x447)
         └── svg/
             ├── main.svg            # Sprite SVG global del proyecto (no añadir iconos específicos de página)
-            └── home.svg            # Sprite SVG específico de la portada (<defs><symbol>...)
+            ├── home.svg            # Sprite SVG específico de la portada (<defs><symbol>...)
+            └── novelas.svg         # Sprite SVG específico de las fichas de novela (<defs><symbol>...)
 ```
 
 ---
@@ -78,14 +85,15 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 - `assets/js/theme.js` → cargado de forma **síncrona** en `<head>` inmediatamente después de `<meta name="color-scheme">` para evitar FOUC y estabilizar el tema antes de View Transitions.
 - `assets/css/main.css` → compilado con `minify | fingerprint` en `<head>` antes de `{{ block "css" . }}{{ end }}`.
 - `assets/css/home.css` → compilado con `minify | fingerprint` únicamente en `layouts/index.html` vía `{{ define "css" }}` (la portada no requiere JS específico, por lo que no utiliza `home.js`).
+- `assets/css/novel.css` y `assets/js/novel.js` → compilados con `minify | fingerprint` únicamente en `layouts/novelas/single.html` mediante `{{ define "css" }}` y `{{ define "js" }}` (`defer`). Cuando `site.Params.coversBaseURL` tiene valor, `{{ define "head" }}` inyecta `<link rel="preload" as="image" type="image/avif" fetchpriority="high">` para la portada principal.
 - `assets/js/main.js` → compilado con `minify | fingerprint` en `<head>` con atributo `defer`.
 - Logos de navbar y footer (`baseof.html`) → renderizados mediante `<picture>` con `static/img/logo.avif` como fuente principal y `static/img/logo.jpg` como fallback (`36×36` en navbar y `44×44` con `loading="lazy"` en footer).
 
 ### Configuración en `hugo.toml`
-- `baseURL = 'https://maquetaciones-saosora.pages.dev'` (Cloudflare Pages).
+- `baseURL = 'https://saosora-grimoire.pages.dev'` (Cloudflare Pages).
 - `defaultContentLanguage = 'es'` y `locale = 'es'`.
 - **Importante (Hugo ≥ 0.158):** no usar `languageCode` (obsoleto en esta versión; usar `locale`).
-- Metadatos en `[params]`: `description`, `author`, `zeepubsName`, `xHandle`, `xURL`, `youtubeURL`.
+- Metadatos en `[params]`: `description`, `author`, `zeepubsName`, `xHandle`, `xURL`, `youtubeURL`, `coversBaseURL` (URL base del servidor externo de portadas; vacío `''` activa el placeholder `1 / 1.43`).
 
 ### Rutas planificadas
 - Inicio: `/`
@@ -122,15 +130,31 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
   - `scrollY > 280`: añade `.isVisible` a `#backToTop`.
 - Si `#backToTop` pierde visibilidad mientras tiene el foco de teclado, el foco se traslada a `#mainContent` con `{ preventScroll: true }`.
 
-### D. Sprites SVG (`static/img/svg/main.svg` y `static/img/svg/home.svg`)
+### D. Sprites SVG (`static/img/svg/main.svg`, `home.svg` y `novelas.svg`)
 Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usando `currentColor` en `fill` o `stroke` para adaptarse automáticamente a los modos claro y oscuro.
 - **`static/img/svg/main.svg`:** reservado exclusivamente para iconos globales del layout y marcas oficiales (`iconMenu`, `iconClose`, `iconThemeDark`, `iconThemeLight`, `iconArrowUp`, `iconSocialX`, `iconSocialYoutube`). No modificar este archivo con iconos específicos de una sola página; crear un sprite dedicado por vista cuando haga falta.
 - **`static/img/svg/home.svg`:** sprite específico de la portada (`iconBook`, `iconRanking`, `iconArrowRight`, `iconArrowUpRight`, `iconCalendar`, `iconCollection`, `iconCommission`, `iconHeart`).
+- **`static/img/svg/novelas.svg`:** sprite específico de las fichas de novela (`iconBook`, `iconNote`, `iconSortAsc`, `iconSortDesc`, `iconCalendar`, `iconDownload`, `iconExternal`).
 
 ### E. View Transitions API, `@container` y particularidad de `tdewolff/minify`
 - Cross-document View Transitions está habilitado con `@view-transition { navigation: auto; }` dentro de `@media (prefers-reduced-motion: no-preference)` (desactivado en `reduce`).
 - `<link rel="expect" href="#mainContent" blocking="render" />` en `baseof.html` asegura que el navegador parsee `<main>` antes de capturar la instantánea de transición.
-- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** `tdewolff` convierte a minúsculas los nombres dentro de pseudo-elementos funcionales como `::view-transition-group(...)` (p. ej. `siteHeader` → `siteheader`), mientras preserva mayúsculas en la propiedad `view-transition-name:`. Dado que `view-transition-name` es sensible a mayúsculas, cualquier identificador usado junto a `::view-transition-*(nombre)` debe escribirse en una sola palabra minúscula (como `header`, usado en `.siteHeader`). Para portadas de novelas ligeras futuras, usar identificadores en minúsculas únicos por obra (por ejemplo `view-transition-name: novelcover-{{ .File.ContentBaseName | lower }}`). En contraste, los nombres de contenedores `camelCase` usados en `container:` / `@container` (como `homeSection`) sí conservan su capitalización tras minificar.
+- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** `tdewolff` convierte a minúsculas los nombres dentro de pseudo-elementos funcionales como `::view-transition-group(...)` (p. ej. `siteHeader` → `siteheader`), mientras preserva mayúsculas en la propiedad `view-transition-name:`. Dado que `view-transition-name` es sensible a mayúsculas, cualquier identificador usado junto a `::view-transition-*(nombre)` debe escribirse en una sola palabra minúscula (como `header`, usado en `.siteHeader`). Para portadas principales de novelas ligeras se asigna `view-transition-name: novelcover-<id>` (3 dígitos, minúsculas; nunca en las portadas de volúmenes), desactivado en `prefers-reduced-motion: reduce`. En contraste, los nombres de contenedores `camelCase` usados en `container:` / `@container` (`homeSection`, `novelPage`, `novelSection`) sí conservan su capitalización tras minificar. Además, un elemento con `container-type` solo puede consultarse desde sus descendientes (nunca sobre sí mismo).
+
+### F. Fichas de Novelas, Portadas y Modal de Descarga (`layouts/novelas/single.html` + `assets/js/novel.js`)
+- **Esquema YAML (`content/novelas/*.md` y `archetypes/novelas.md`):**
+  - Campos principales: `title`, `description`, `id` (3 dígitos `"001"`–`"999"`, uso interno — nunca se muestra en UI), `nombreJapones`, `nombreIngles`, `autor`, `ilustrador`, `demografia`, `generos`, `portada` (ruta acortada con grupo y volumen, sin `id` ni extensión, ej. `"every-translation/v01"`), `nota` (opcional, soporta Markdown multilínea), `sinopsis` (soporta Markdown multilínea con `|`) y `descargas`.
+  - Dentro de `descargas`, cada grupo define `grupo` (nombre visible), `slugGrupo` opcional (por defecto se deriva automáticamente con `urlize`, ej. `"Every Translation"` → `every-translation`) y `volumenes`.
+  - Cada volumen define `numero` (entero o decimal como `8.5`), `estado` (`"publicado"` | `"no publicado"`), `fechaActualizacion` (`YYYY-MM-DD`), `creditos` (`traductor`, `grupo` heredable del grupo padre si se omite, `maquetador`), `drive` y `mediafire`.
+- **Resolución de portadas y decimales (`coversBaseURL`):**
+  - Portada principal: `<coversBaseURL>/<id>/<portada>.avif` con fallback `.jpg` (ej. `001/every-translation/v01.avif`).
+  - Portada por volumen: `<coversBaseURL>/<id>/<grupoSlug>/<vXX>.avif` con fallback `.jpg`. La parte entera se rellena a 2 dígitos conservando decimales (`1` → `v01`, `8.5` → `v08.5`, `10.5` → `v10.5`). En pantalla se muestra `Vol. <numero>` (sin ceros a la izquierda).
+  - Si `coversBaseURL` está vacío, las portadas muestran placeholder con proporción `1 / 1.43`.
+- **Ordenamiento e interacción:**
+  - Hugo renderiza inicialmente cada grupo ordenado numéricamente de forma ascendente (`sort ... "sortKey" "asc"`).
+  - `#sortVolumesButton` alterna ascendente ↔ descendente reordenando los nodos DOM existentes mediante `Element.prototype.moveBefore` (respaldo `append()`) y anuncia el cambio una sola vez en `#sortStatus` (`role="status"`).
+  - Los volúmenes con `estado: "no publicado"` permanecen visibles con botón `disabled` y el badge `No publicado` junto al número de volumen debajo de la portada.
+  - Al pulsar cualquier volumen publicado se abre el `<dialog id="downloadModal">` nativo (`showModal()`, `closedby="any"` + respaldo `pointerdown`/`pointerup`, bloqueo de scroll con `:root:has(#downloadModal[open]) { overflow: hidden; }` respaldado por `scrollbar-gutter: stable` en `:root`, `overscroll-behavior: contain` y cierre animado con respaldo `[data-closing]` cuando faltan `overlay` o transición discreta de `display`).
 
 ---
 
@@ -149,6 +173,7 @@ Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usa
 ---
 
 ## 6. Pendientes Técnicos Conocidos
-- Conectar con datos reales las secciones pendientes de `layouts/index.html` (**Últimos lanzamientos** con 2 volúmenes y **Novelas destacadas** con 3 novelas) cuando existan las fichas en `content/novelas/`.
-- Crear plantillas para las secciones y taxonomías (`/novelas/`, `/ranking/`, `/comisiones/`, `/donaciones/`, `/dmca/`, `/privacidad/` y taxonomías de Hugo para eliminar el aviso `found no layout file for "html" for kind "taxonomy"`).
+- Sustituir las fichas de prueba (`001` y `002`) por las novelas definitivas en `content/novelas/` y definir `coversBaseURL` en `hugo.toml` cuando el servidor de portadas esté disponible.
+- Conectar con datos reales las secciones pendientes de `layouts/index.html` (**Últimos lanzamientos** con 2 volúmenes y **Novelas destacadas** con 3 novelas) tomando los datos de `content/novelas/`.
+- Crear plantillas para las secciones y taxonomías (`/novelas/` listado, `/ranking/`, `/comisiones/`, `/donaciones/`, `/dmca/`, `/privacidad/` y taxonomías de Hugo para eliminar el aviso `found no layout file for "html" for kind "taxonomy"`).
 - Completar `static/robots.txt` y `static/humans.txt` cuando corresponda.

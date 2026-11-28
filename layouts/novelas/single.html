@@ -1,0 +1,395 @@
+{{- define "css" -}}
+  {{- $novelCSS := resources.Get "css/novel.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $novelCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "head" -}}
+  {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+  {{- $rawId := printf "%v" (.Params.id | default "") -}}
+  {{- $idClean := strings.TrimLeft "0" $rawId -}}
+  {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
+  {{- $heroCoverShort := strings.TrimLeft "/" (.Params.portada | default "") -}}
+  {{- if and (ne $coversBase "") (ne $novelId "") (ne $heroCoverShort "") -}}
+    {{- $heroCoverAvif := printf "%s/%s/%s.avif" $coversBase $novelId $heroCoverShort -}}
+    <link rel="preload" as="image" href="{{ $heroCoverAvif }}" type="image/avif" fetchpriority="high" />
+  {{- end -}}
+{{- end -}}
+
+{{- define "main" -}}
+{{- $novelsSprite := "img/svg/novelas.svg" | relURL -}}
+{{- $mainSprite := "img/svg/main.svg" | relURL -}}
+{{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+
+{{- $rawId := printf "%v" (.Params.id | default "") -}}
+{{- $idClean := strings.TrimLeft "0" $rawId -}}
+{{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
+
+{{- $heroCoverShort := strings.TrimLeft "/" (.Params.portada | default "") -}}
+{{- $heroCoverPath := cond (and (ne $novelId "") (ne $heroCoverShort "")) (printf "%s/%s" $novelId $heroCoverShort) "" -}}
+{{- $heroCoverAvif := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.avif" $coversBase $heroCoverPath) "" -}}
+{{- $heroCoverJpg := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.jpg" $coversBase $heroCoverPath) "" -}}
+{{- $transitionName := printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)) -}}
+
+<div class="containerLayout novelPage">
+  <!-- 1. Cabecera: portada principal, título, autor/ilustrador y sinopsis -->
+  <section class="novelHero" aria-labelledby="novelTitleHeading">
+    <div class="novelHeroMedia">
+      {{- if and (ne $heroCoverAvif "") (ne $heroCoverJpg "") -}}
+      <div class="coverFrame novelHeroCover" style="view-transition-name: {{ $transitionName }};">
+        <picture>
+          <source srcset="{{ $heroCoverAvif }}" type="image/avif" />
+          <img
+            class="coverImage"
+            src="{{ $heroCoverJpg }}"
+            alt="Portada de {{ .Title }}"
+            width="400"
+            height="572"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      {{- else -}}
+      <div
+        class="coverFrame novelHeroCover isPlaceholder"
+        style="view-transition-name: {{ $transitionName }};"
+        role="img"
+        aria-label="Portada pendiente de {{ .Title }}"
+      >
+        <svg class="coverPlaceholderIcon" width="44" height="44" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconBook"></use>
+        </svg>
+      </div>
+      {{- end -}}
+    </div>
+
+    <div class="novelHeroBody">
+      <h1 id="novelTitleHeading" class="novelTitle">{{ .Title }}</h1>
+
+      {{- $author := .Params.autor | default "" -}}
+      {{- $illustrator := .Params.ilustrador | default "" -}}
+      {{- if or (ne $author "") (ne $illustrator "") -}}
+      <p class="novelByline textSecondary">
+        {{- if and (ne $author "") (ne $illustrator "") -}}
+          {{- if eq $author $illustrator -}}
+            Escrito e ilustrado por <strong class="novelBylineName">{{ $author }}</strong>
+          {{- else -}}
+            Autor: <strong class="novelBylineName">{{ $author }}</strong> · Ilustrador: <strong class="novelBylineName">{{ $illustrator }}</strong>
+          {{- end -}}
+        {{- else if ne $author "" -}}
+          Autor: <strong class="novelBylineName">{{ $author }}</strong>
+        {{- else -}}
+          Ilustrador: <strong class="novelBylineName">{{ $illustrator }}</strong>
+        {{- end -}}
+      </p>
+      {{- end -}}
+
+      {{- with .Params.sinopsis -}}
+      <div class="novelSynopsis textSecondary">
+        {{ . | $.Page.RenderString (dict "display" "block") }}
+      </div>
+      {{- end -}}
+    </div>
+  </section>
+
+  <!-- 2. Nota / advertencia opcional -->
+  {{- with .Params.nota -}}
+  <aside class="novelNote" aria-label="Nota sobre la obra">
+    <svg class="novelNoteIcon" width="20" height="20" aria-hidden="true">
+      <use href="{{ $novelsSprite }}#iconNote"></use>
+    </svg>
+    <div class="novelNoteContent">
+      {{ . | $.Page.RenderString (dict "display" "block") }}
+    </div>
+  </aside>
+  {{- end -}}
+
+  <!-- 3. Descargas divididas por grupo + grid de volúmenes -->
+  <section class="novelSection downloadsSection" aria-labelledby="downloadsHeading">
+    <div class="sectionHeader">
+      <h2 id="downloadsHeading" class="sectionTitle">Descargas</h2>
+
+      {{- if .Params.descargas -}}
+      <button
+        type="button"
+        id="sortVolumesButton"
+        class="sortToggleButton pressable"
+        data-sort-order="asc"
+        aria-label="Orden actual: ascendente. Cambiar a descendente"
+      >
+        <svg class="sortIcon sortIconAsc" width="18" height="18" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconSortAsc"></use>
+        </svg>
+        <svg class="sortIcon sortIconDesc" width="18" height="18" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconSortDesc"></use>
+        </svg>
+        <span class="sortToggleText">Orden: <span class="sortToggleValue">Ascendente</span></span>
+      </button>
+      {{- end -}}
+    </div>
+
+    <p id="sortStatus" class="visuallyHidden" role="status"></p>
+
+    {{- if .Params.descargas -}}
+    <div class="scanGroups">
+      {{- range .Params.descargas -}}
+        {{- $groupName := .grupo -}}
+        {{- $groupSlug := .slugGrupo | default ($groupName | urlize) -}}
+        {{- $groupHeadingId := printf "scan-%s" $groupSlug -}}
+
+        {{- $sortedVolumes := slice -}}
+        {{- range .volumenes -}}
+          {{- $numStr := printf "%v" .numero -}}
+          {{- $sortKey := float $numStr -}}
+          {{- $sortedVolumes = $sortedVolumes | append (merge . (dict "sortKey" $sortKey "numStr" $numStr)) -}}
+        {{- end -}}
+        {{- $sortedVolumes = sort $sortedVolumes "sortKey" "asc" -}}
+
+      <section class="scanGroup" aria-labelledby="{{ $groupHeadingId }}">
+        <h3 id="{{ $groupHeadingId }}" class="scanGroupTitle">{{ $groupName }}</h3>
+
+        <div class="volumesGrid">
+          {{- range $sortedVolumes -}}
+            {{- $parts := split .numStr "." -}}
+            {{- $intStr := strings.TrimLeft "0" (index $parts 0) -}}
+            {{- $intVal := cond (eq $intStr "") 0 (int $intStr) -}}
+            {{- $volPadded := printf "%02d" $intVal -}}
+            {{- $volFile := printf "v%s" $volPadded -}}
+            {{- if gt (len $parts) 1 -}}
+              {{- $volFile = printf "v%s.%s" $volPadded (index $parts 1) -}}
+            {{- end -}}
+
+            {{- $volCoverPath := cond (ne $novelId "") (printf "%s/%s/%s" $novelId $groupSlug $volFile) "" -}}
+            {{- $volCoverAvif := cond (and (ne $coversBase "") (ne $volCoverPath "")) (printf "%s/%s.avif" $coversBase $volCoverPath) "" -}}
+            {{- $volCoverJpg := cond (and (ne $coversBase "") (ne $volCoverPath "")) (printf "%s/%s.jpg" $coversBase $volCoverPath) "" -}}
+
+            {{- $statusLower := lower (.estado | default "publicado") -}}
+            {{- $isPublished := eq $statusLower "publicado" -}}
+
+            {{- $rawDate := .fechaActualizacion -}}
+            {{- $isoDate := "" -}}
+            {{- $formattedDate := "Por anunciar" -}}
+            {{- with $rawDate -}}
+              {{- $parsedTime := time.AsTime . -}}
+              {{- $isoDate = $parsedTime.Format "2006-01-02" -}}
+              {{- $formattedDate = $parsedTime | time.Format ":date_medium" -}}
+            {{- end -}}
+
+            {{- $translator := .creditos.traductor | default "No especificado" -}}
+            {{- $scanCredit := .creditos.grupo | default $groupName -}}
+            {{- $typesetter := .creditos.maquetador | default "No especificado" -}}
+
+          <article class="volumeCard{{ if not $isPublished }} isUnpublished{{ end }}" data-volume-order="{{ .sortKey }}">
+            <button
+              type="button"
+              class="volumeTrigger{{ if $isPublished }} pressable{{ else }} isUnpublished{{ end }}"
+              {{- if $isPublished }}
+              data-volume-label="Volumen {{ .numStr }}"
+              data-group-name="{{ $groupName }}"
+              data-updated="{{ $isoDate }}"
+              data-updated-label="{{ $formattedDate }}"
+              data-translator="{{ $translator }}"
+              data-scan="{{ $scanCredit }}"
+              data-typesetter="{{ $typesetter }}"
+              data-drive="{{ .drive | default "" }}"
+              data-mediafire="{{ .mediafire | default "" }}"
+              aria-label="Descargar Volumen {{ .numStr }} de {{ $groupName }}"
+              {{- else }}
+              disabled
+              aria-label="Volumen {{ .numStr }} de {{ $groupName }}, no publicado"
+              {{- end }}
+            >
+              {{- if and (ne $volCoverAvif "") (ne $volCoverJpg "") -}}
+              <span class="coverFrame volumeCover">
+                <picture>
+                  <source srcset="{{ $volCoverAvif }}" type="image/avif" />
+                  <img
+                    class="coverImage"
+                    src="{{ $volCoverJpg }}"
+                    alt=""
+                    width="300"
+                    height="429"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </span>
+              {{- else -}}
+              <span class="coverFrame volumeCover isPlaceholder" aria-hidden="true">
+                <svg class="coverPlaceholderIcon" width="28" height="28">
+                  <use href="{{ $novelsSprite }}#iconBook"></use>
+                </svg>
+              </span>
+              {{- end -}}
+
+              <span class="volumeCaption">
+                <span class="volumeNumber">Vol. {{ .numStr }}</span>
+                {{- if not $isPublished -}}
+                <span class="volumeStatusBadge">No publicado</span>
+                {{- end -}}
+              </span>
+            </button>
+          </article>
+          {{- end -}}
+        </div>
+      </section>
+      {{- end -}}
+    </div>
+    {{- else -}}
+    <p class="textSecondary">No hay volúmenes registrados todavía para esta obra.</p>
+    {{- end -}}
+  </section>
+
+  <!-- 4. Información / detalles de la obra -->
+  <section class="novelSection novelDetails" aria-labelledby="detailsHeading">
+    <div class="sectionHeader">
+      <h2 id="detailsHeading" class="sectionTitle">Información de la obra</h2>
+    </div>
+
+    <dl class="detailsGrid">
+      {{- with .Params.autor -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Autor</dt>
+        <dd class="detailValue">{{ . }}</dd>
+      </div>
+      {{- end -}}
+
+      {{- with .Params.ilustrador -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Ilustrador</dt>
+        <dd class="detailValue">{{ . }}</dd>
+      </div>
+      {{- end -}}
+
+      {{- with .Params.nombreJapones -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Nombre en japonés</dt>
+        <dd class="detailValue" lang="ja-Latn">{{ . }}</dd>
+      </div>
+      {{- end -}}
+
+      {{- with .Params.nombreIngles -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Nombre en inglés</dt>
+        <dd class="detailValue" lang="en">{{ . }}</dd>
+      </div>
+      {{- end -}}
+
+      {{- with .Params.demografia -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Demografía</dt>
+        <dd class="detailValue">{{ . }}</dd>
+      </div>
+      {{- end -}}
+
+      {{- with .Params.generos -}}
+      <div class="detailItem detailItemWide">
+        <dt class="detailLabel">Géneros</dt>
+        <dd class="detailValue">
+          <ul class="genreList">
+            {{- range . -}}
+            <li class="genreTag">{{ . }}</li>
+            {{- end -}}
+          </ul>
+        </dd>
+      </div>
+      {{- end -}}
+    </dl>
+  </section>
+</div>
+
+<!-- 5. Modal de descarga de volumen -->
+<dialog id="downloadModal" class="downloadModal" aria-labelledby="downloadModalTitle" closedby="any">
+  <div class="downloadModalCard">
+    <header class="modalHeader">
+      <div class="modalHeadingGroup">
+        <h2 id="downloadModalTitle" class="modalTitle">Volumen</h2>
+        <p id="downloadModalGroup" class="modalSubtitle textSecondary"></p>
+      </div>
+
+      <button
+        type="button"
+        id="downloadModalClose"
+        class="iconButton modalClose pressable"
+        aria-label="Cerrar ventana de descarga"
+      >
+        <svg class="iconSvg" width="20" height="20" aria-hidden="true">
+          <use href="{{ $mainSprite }}#iconClose"></use>
+        </svg>
+      </button>
+    </header>
+
+    <dl class="modalMetaList">
+      <div class="modalMetaItem">
+        <dt class="modalMetaLabel">Traductor</dt>
+        <dd id="modalTranslator" class="modalMetaValue"></dd>
+      </div>
+
+      <div class="modalMetaItem">
+        <dt class="modalMetaLabel">Grupo traductor</dt>
+        <dd id="modalScan" class="modalMetaValue"></dd>
+      </div>
+
+      <div class="modalMetaItem">
+        <dt class="modalMetaLabel">Maquetador</dt>
+        <dd id="modalTypesetter" class="modalMetaValue"></dd>
+      </div>
+
+      <div class="modalMetaItem">
+        <dt class="modalMetaLabel">Actualización del ePub</dt>
+        <dd class="modalMetaValue modalDateValue">
+          <svg class="modalDateIcon" width="15" height="15" aria-hidden="true">
+            <use href="{{ $novelsSprite }}#iconCalendar"></use>
+          </svg>
+          <time id="modalUpdated"></time>
+        </dd>
+      </div>
+    </dl>
+
+    <div id="modalActions" class="modalActions">
+      <a
+        id="modalDriveLink"
+        class="modalButton pressable"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconDownload"></use>
+        </svg>
+        <span>Google Drive</span>
+        <svg class="buttonIconExternal" width="16" height="16" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconExternal"></use>
+        </svg>
+        <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+      </a>
+
+      <a
+        id="modalMediafireLink"
+        class="modalButton pressable"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconDownload"></use>
+        </svg>
+        <span>MediaFire</span>
+        <svg class="buttonIconExternal" width="16" height="16" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconExternal"></use>
+        </svg>
+        <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+      </a>
+    </div>
+
+    <p id="modalEmptyLinks" class="modalEmptyLinks textSecondary" hidden>
+      Aún no hay enlaces de descarga disponibles para este volumen.
+    </p>
+  </div>
+</dialog>
+{{- end -}}
+
+{{- define "js" -}}
+  {{- $novelJS := resources.Get "js/novel.js" | minify | fingerprint -}}
+  <script src="{{ $novelJS.Permalink }}" defer></script>
+{{- end -}}

@@ -1,0 +1,729 @@
+@layer components {
+  /* Bloqueo de scroll cuando la modal de descarga está abierta (respaldado por scrollbar-gutter: stable en :root) */
+  :root:has(#downloadModal[open]) {
+    overflow: hidden;
+  }
+
+  .novelPage {
+    container: novelPage / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--space6), 5vw, var(--space7));
+    padding-block-start: clamp(var(--space3), 2.5vw, var(--space6));
+  }
+
+  /* ========================================================================
+     Portadas (relación de aspecto fija 1 / 1.43)
+     ======================================================================== */
+  .coverFrame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1 / 1.43;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgSubtle);
+    color: var(--textSecondary);
+    overflow: hidden;
+  }
+
+  .coverFrame.isPlaceholder {
+    border: 1px dashed var(--borderDefault);
+  }
+
+  .coverFrame:not(.isPlaceholder) {
+    border: 1px solid var(--borderSubtle);
+  }
+
+  .coverFrame picture,
+  .coverImage {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .coverImage {
+    display: block;
+    object-fit: cover;
+  }
+
+  .coverPlaceholderIcon {
+    opacity: 0.6;
+  }
+
+  /* ========================================================================
+     1. Cabecera de la novela (portada principal + título + sinopsis)
+     ======================================================================== */
+  .novelHero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space5) var(--space6);
+    align-items: start;
+  }
+
+  .novelHeroMedia {
+    inline-size: min(100%, 14rem);
+    justify-self: center;
+  }
+
+  .novelHeroCover {
+    border-radius: var(--radiusLg);
+    box-shadow: var(--shadowLg);
+  }
+
+  .novelHeroBody {
+    display: grid;
+    gap: var(--space3);
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  .novelTitle {
+    font-size: var(--text3xl);
+    font-weight: 700;
+    line-height: var(--leadingTight);
+    letter-spacing: var(--trackingDisplay);
+    color: var(--textPrimary);
+  }
+
+  .novelByline {
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  .novelBylineName {
+    font-weight: 600;
+    color: var(--textPrimary);
+  }
+
+  .novelSynopsis {
+    display: grid;
+    gap: var(--space3);
+    max-inline-size: var(--proseMax);
+    margin-block-start: var(--space1);
+    font-size: var(--textBase);
+    line-height: var(--leadingRelaxed);
+  }
+
+  @container novelPage (inline-size >= 40rem) {
+    .novelHero {
+      grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    }
+
+    .novelHeroMedia {
+      inline-size: 100%;
+      justify-self: stretch;
+    }
+  }
+
+  /* ========================================================================
+     2. Nota / advertencia opcional
+     ======================================================================== */
+  .novelNote {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space3);
+    padding: var(--space4) var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    border-inline-start: 3px solid var(--colorWarning);
+    box-shadow: var(--shadowXs);
+  }
+
+  .novelNoteIcon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--colorWarning);
+    flex: none;
+    margin-block-start: 0.125rem;
+  }
+
+  .novelNoteContent {
+    display: grid;
+    gap: var(--space2);
+    max-inline-size: var(--proseMax);
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+    color: var(--textSecondary);
+  }
+
+  .novelNoteContent strong {
+    color: var(--textPrimary);
+  }
+
+  /* ========================================================================
+     Secciones compartidas de la ficha
+     ======================================================================== */
+  .novelSection {
+    container: novelSection / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space5);
+  }
+
+  .sectionHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space3) var(--space4);
+  }
+
+  .sectionTitle {
+    font-size: var(--text2xl);
+    font-weight: 700;
+    letter-spacing: var(--trackingHeading);
+    color: var(--textPrimary);
+  }
+
+  /* ========================================================================
+     3. Descargas, botón de orden y grid de volúmenes (2 móvil / 4 PC)
+     ======================================================================== */
+  .sortToggleButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline: var(--space4);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    font-size: var(--textSm);
+    font-weight: 500;
+    color: var(--textSecondary);
+    white-space: nowrap;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .sortToggleValue {
+    font-weight: 600;
+    color: var(--textPrimary);
+  }
+
+  .sortIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .sortToggleButton[data-sort-order="asc"] .sortIconDesc,
+  .sortToggleButton[data-sort-order="desc"] .sortIconAsc {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sortToggleButton:hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderStrong);
+      color: var(--textPrimary);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .sortToggleButton:active {
+    background-color: var(--bgActive);
+  }
+
+  .scanGroups {
+    display: grid;
+    gap: var(--space6);
+  }
+
+  .scanGroup {
+    display: grid;
+    gap: var(--space4);
+  }
+
+  .scanGroupTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space2);
+    font-size: var(--textXl);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    padding-block-end: var(--space2);
+    border-block-end: 1px solid var(--borderSubtle);
+  }
+
+  .scanGroupTitle::before {
+    content: "";
+    inline-size: 0.25rem;
+    block-size: 1.125rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccent);
+    flex: none;
+  }
+
+  .volumesGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space3);
+  }
+
+  @container novelSection (inline-size >= 44rem) {
+    .volumesGrid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space4);
+    }
+  }
+
+  .volumeCard {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .volumeTrigger {
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: var(--space3);
+    inline-size: 100%;
+    padding: var(--space3);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    text-align: start;
+    transition:
+      border-color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .volumeTrigger:not(:disabled):hover {
+      border-color: var(--colorAccentBorder);
+      box-shadow: var(--shadowMd);
+    }
+
+    .volumeTrigger:not(:disabled):hover .volumeNumber {
+      color: var(--colorAccent);
+    }
+  }
+
+  .volumeTrigger.isUnpublished,
+  .volumeTrigger:disabled {
+    cursor: default;
+    background-color: var(--bgCanvas);
+    border-style: dashed;
+    border-color: var(--borderDefault);
+    box-shadow: none;
+  }
+
+  .volumeTrigger.isUnpublished .volumeCover,
+  .volumeTrigger.isUnpublished .volumeNumber {
+    opacity: 0.55;
+  }
+
+  .volumeCaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space1) var(--space2);
+    min-inline-size: 0;
+    padding-inline: var(--space1);
+  }
+
+  .volumeNumber {
+    font-size: var(--textSm);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  .volumeStatusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.125rem;
+    padding-inline: var(--space2);
+    border-radius: var(--radiusXs);
+    background-color: light-dark(rgb(180 83 9 / 0.12), rgb(251 191 36 / 0.16));
+    border: 1px solid light-dark(rgb(180 83 9 / 0.34), rgb(251 191 36 / 0.38));
+    color: var(--colorWarning);
+    font-size: var(--textXs);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* ========================================================================
+     4. Información / detalles de la obra
+     ======================================================================== */
+  .detailsGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+    padding: var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+  }
+
+  @container novelSection (inline-size >= 34rem) {
+    .detailsGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space5);
+    }
+  }
+
+  @container novelSection (inline-size >= 52rem) {
+    .detailsGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .detailItem {
+    display: grid;
+    gap: var(--space1);
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  .detailItemWide {
+    grid-column: 1 / -1;
+    padding-block-start: var(--space4);
+    border-block-start: 1px solid var(--borderSubtle);
+  }
+
+  .detailLabel {
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+    color: var(--textTertiary);
+  }
+
+  .detailValue {
+    font-size: var(--textBase);
+    font-weight: 500;
+    line-height: var(--leadingNormal);
+    color: var(--textPrimary);
+    overflow-wrap: break-word;
+  }
+
+  .genreList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space2);
+    margin-block-start: var(--space1);
+  }
+
+  .genreTag {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    font-size: var(--textSm);
+    font-weight: 600;
+    color: var(--colorAccent);
+  }
+
+  /* ========================================================================
+     5. Modal nativa de descarga (<dialog>)
+     ======================================================================== */
+  .downloadModal {
+    margin: auto;
+    padding: 0;
+    inline-size: min(calc(100dvw - var(--gutter) * 2), 29rem);
+    max-inline-size: none;
+    max-block-size: calc(100dvh - var(--space6));
+    border: 1px solid var(--glassOuterBorder);
+    border-radius: var(--radiusXl);
+    background-color: var(--bgElevated);
+    color: var(--textPrimary);
+    box-shadow: var(--shadowLg);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: var(--durationFast);
+    transition-timing-function: var(--easeOut);
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .downloadModal {
+      transform: scale(0.95);
+    }
+  }
+
+  .downloadModal:modal {
+    overscroll-behavior: contain;
+  }
+
+  .downloadModal::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: var(--durationFast);
+    transition-timing-function: var(--easeOut);
+    transition-behavior: allow-discrete;
+  }
+
+  .downloadModal[open]:where(:not([data-closing])) {
+    opacity: 1;
+    transition-duration: var(--durationNormal);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(1);
+
+      @starting-style {
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  .downloadModal[open]:where(:not([data-closing]))::backdrop {
+    background-color: var(--bgScrim);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition-duration: var(--durationNormal);
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+  }
+
+  .downloadModalCard {
+    display: grid;
+    gap: var(--space5);
+    padding: clamp(var(--space5), 3vw, var(--space6));
+  }
+
+  .modalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space4);
+  }
+
+  .modalHeadingGroup {
+    display: grid;
+    gap: var(--space1);
+    min-inline-size: 0;
+  }
+
+  .modalTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .modalSubtitle {
+    font-size: var(--textSm);
+    font-weight: 500;
+  }
+
+  .modalClose {
+    flex: none;
+    margin-block-start: -0.25rem;
+    margin-inline-end: -0.25rem;
+  }
+
+  .modalMetaList {
+    display: grid;
+    gap: var(--space3);
+    padding: var(--space4);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+  }
+
+  .modalMetaItem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space1) var(--space4);
+  }
+
+  .modalMetaItem + .modalMetaItem {
+    padding-block-start: var(--space3);
+    border-block-start: 1px solid var(--borderSubtle);
+  }
+
+  .modalMetaLabel {
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+    color: var(--textTertiary);
+  }
+
+  .modalMetaValue {
+    font-size: var(--textSm);
+    font-weight: 600;
+    color: var(--textPrimary);
+    text-align: end;
+  }
+
+  .modalDateValue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .modalDateIcon {
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .modalActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space3);
+  }
+
+  @media (width >= 26rem) {
+    .modalActions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .modalButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline: var(--space4);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    color: var(--textPrimary);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    font-size: var(--textSm);
+    font-weight: 600;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .modalButton:active {
+    background-color: var(--bgActive);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .modalButton:hover {
+      background-color: var(--bgHover);
+      border-color: var(--colorAccentBorder);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .buttonIcon,
+  .buttonIconExternal {
+    flex: none;
+    pointer-events: none;
+  }
+
+  .buttonIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--colorAccent);
+  }
+
+  .buttonIconExternal {
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
+    color: var(--textTertiary);
+  }
+
+  .modalEmptyLinks {
+    font-size: var(--textSm);
+    text-align: center;
+    padding: var(--space3);
+    border-radius: var(--radiusMd);
+    background-color: var(--bgSubtle);
+  }
+
+  /* Suavizado squircle progresivo */
+  @supports (corner-shape: squircle) {
+    .coverFrame,
+    .novelNote,
+    .volumeTrigger,
+    .detailsGrid,
+    .downloadModal,
+    .modalMetaList {
+      corner-shape: squircle;
+    }
+  }
+
+  /* Preferencias de accesibilidad y movimiento reducido */
+  @media (prefers-reduced-transparency: reduce) {
+    .downloadModal[open]:where(:not([data-closing]))::backdrop {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .novelHeroCover {
+      view-transition-name: none !important;
+    }
+
+    .sortToggleButton,
+    .volumeTrigger,
+    .volumeNumber,
+    .modalButton {
+      transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+    }
+
+    .downloadModal,
+    .downloadModal::backdrop {
+      transition-duration: 120ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .coverFrame,
+    .novelNote,
+    .sortToggleButton,
+    .volumeTrigger,
+    .volumeStatusBadge,
+    .detailsGrid,
+    .genreTag,
+    .downloadModal,
+    .modalMetaList,
+    .modalButton {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+  }
+}
