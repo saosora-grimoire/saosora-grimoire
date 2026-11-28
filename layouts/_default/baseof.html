@@ -69,6 +69,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ "img/icon/favicon-16.png" | relURL }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ "img/icon/apple-icon.png" | relURL }}" />
 
+    <!-- Precarga de fuentes autoalojadas -->
+    <link rel="preload" href="{{ "fonts/inter-latin-opsz-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{{ "fonts/geist-mono-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" fetchpriority="low" crossorigin />
+
     <!-- Estabilidad de View Transitions antes del renderizado inicial -->
     <link rel="expect" href="#mainContent" blocking="render" />
 
