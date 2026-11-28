@@ -28,7 +28,7 @@ Orden de cascada declarado en la primera línea de `assets/css/main.css`:
 @layer reset, tokens, base, layout, components, utilities;
 ```
 
-Los estilos específicos de nuevas páginas (`{{ block "css" . }}{{ end }}`) pueden reutilizar directamente cualquier token de `:root` y ubicarse en `@layer components` o `@layer utilities` sin conflictos de especificidad.
+Los estilos específicos de nuevas páginas (`{{ block "css" . }}{{ end }}`, como `assets/css/home.css`) reutilizan directamente cualquier token de `:root` y deben ubicarse en `@layer components` o `@layer utilities` sin conflictos de especificidad.
 
 ---
 
@@ -241,10 +241,20 @@ Además `:root` aplica `accent-color: var(--colorAccent)` y `scrollbar-color: va
 - `.iconButton` + `.iconSvg`: botón circular de icono (`2.5rem × 2.5rem`, `2.75rem` en táctil) con icono interior de `1.25rem`.
 
 ### Patrones de componentes existentes
-- **Navbar flotante (`.siteHeader` / `.headerInner`):** cápsula flotante fija separada de los bordes (`--navOffset`, `--gutter`), con logo a la izquierda y navegación + control de tema a la derecha. Añade `.isScrolled` al pasar `12px` de scroll.
+- **Navbar flotante (`.siteHeader` / `.headerInner`):** cápsula flotante fija separada de los bordes (`--navOffset`, `--gutter`), con logo AVIF/JPG (`36×36`) a la izquierda y navegación (`/novelas/`, `/ranking/`, `/comisiones/`, `/donaciones/`) + control de tema a la derecha. Añade `.isScrolled` al pasar `12px` de scroll.
 - **Menú móvil (`.navList[popover]` debajo de `44rem`):** panel flotante simétrico alineado a `--gutter` / `--containerMax`, anclado bajo `--headerBar` (`anchor(--headerBar bottom)` con fallback `calc(...)`), con filas de `3rem` de alto y punto indicador en `[aria-current="page"]`.
 - **Footer (`.siteFooter` / `.footerGrid`):**
-  - `>= 48rem`: 4 columnas (`1.5fr 1fr 1fr 1fr`), con `.footerBottom` centrado.
+  - `>= 48rem`: 4 columnas (`1.5fr 1fr 1fr 1fr`), con logo AVIF/JPG (`44×44`) en `.footerBrand` y `.footerBottom` centrado.
   - `< 48rem` y `>= 30rem`: `.footerBrand` centrado arriba ocupando todo el ancho + 3 columnas centradas debajo (`Navegación`, `Legal`, `Redes`).
   - `< 30rem`: 1 columna totalmente centrada.
 - **Botón "Volver arriba" (`.backToTop`):** cápsula circular fija en esquina inferior derecha que aparece con `.isVisible` tras `280px` de scroll.
+
+### Patrones de portada (`assets/css/home.css`)
+- **Hero centrado con trayectoria (`.homeHero` / `.heroStats`):** bloque principal centrado (`justify-items: center; text-align: center;`) compuesto por `.heroEyebrow` (pill de acento), `h1` con `--trackingDisplay`, descripción acotada a `--proseMax` y franja compacta `<dl class="heroStats glassSurface">` (`inline-grid` de 2 columnas con divisor `borderSubtle` desde `30rem`).
+- **Botones de acción (`.homeButton`, `.homeButtonPrimary`, `.homeButtonSecondary`):** enlaces tipo cápsula (`--radiusFull`, `min-block-size: 2.75rem`) combinados con `.pressable`. La variante primaria emplea `--colorAccent` / `--colorOnAccent`; la secundaria usa superficie sólida `--bgSurface` con borde `--borderDefault` para no apilar superficies translúcidas sobre tarjetas.
+- **Contenedor de portada estándar (`.coverFrame`):** proporción fija `aspect-ratio: 1 / 1.43` pensada para portadas de novelas ligeras (con `corner-shape: squircle` progresivo). En estado pendiente muestra fondo `--bgSubtle` y borde discontinuo `--borderDefault`.
+- **Grillas por contenedor (`@container homeSection`) y `subgrid`:** `.homeSection` declara `container: homeSection / inline-size` para adaptar sus grillas hijas sin acoplarlas al viewport:
+  - `.releasesGrid` (`.releaseCard`): 1 columna horizontal compacta en `< 44rem` y 2 columnas desde `44rem`.
+  - `.novelsGrid` (`.novelCard`): tarjetas verticales con la portada (`1 / 1.43`) como elemento principal en todo ancho disponible (`1` columna en `< 28rem`, `2` columnas desde `28rem` y `3` columnas desde `38rem`), usando `grid-template-rows: subgrid` (`span 4`) desde `28rem` y truncado a 2 líneas en `.novelTitle` (`-webkit-line-clamp: 2` + `line-clamp: 2` + `overflow: hidden`). Incluye `.sectionActions` con los enlaces centrados a `/novelas/` y `/ranking/`.
+  - `.supportGrid` (`.supportCard`): 2 columnas desde `44rem` con `subgrid` de 3 filas (`header`, descripción flexible `1fr`, `footer`) para alinear ambos botones al pie.
+  - `.socialBanner`: contenedor `.glassSurface` que apila en móvil y pasa a disposición horizontal desde `44rem` para enlazar a la cuenta de X.

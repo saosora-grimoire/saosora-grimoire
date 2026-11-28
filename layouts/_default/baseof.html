@@ -7,6 +7,7 @@
 {{- $currentPath := .RelPermalink -}}
 {{- $navItems := slice
   (dict "label" "Novelas" "url" ("/novelas/" | relURL) "prefix" "/novelas/")
+  (dict "label" "Ranking" "url" ("/ranking/" | relURL) "prefix" "/ranking/")
   (dict "label" "Comisiones" "url" ("/comisiones/" | relURL) "prefix" "/comisiones/")
   (dict "label" "Donaciones" "url" ("/donaciones/" | relURL) "prefix" "/donaciones/")
 -}}
@@ -102,14 +103,17 @@
           href="{{ "/" | relURL }}"
           {{- if .IsHome }} aria-current="page"{{ end -}}
         >
-          <img
-            class="brandIcon"
-            src="{{ "img/icon/apple-icon.png" | relURL }}"
-            alt="{{ site.Title }}"
-            width="36"
-            height="36"
-            decoding="async"
-          />
+          <picture>
+            <source srcset="{{ "img/logo.avif" | relURL }}" type="image/avif" />
+            <img
+              class="brandIcon"
+              src="{{ "img/logo.jpg" | relURL }}"
+              alt="{{ site.Title }}"
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </picture>
         </a>
 
         <nav class="primaryNav" aria-label="Principal">
@@ -172,15 +176,18 @@
         <div class="footerGrid">
           <div class="footerBrand">
             <a class="footerLogoLink pressable" href="{{ "/" | relURL }}">
-              <img
-                class="footerLogoIcon"
-                src="{{ "img/icon/apple-icon.png" | relURL }}"
-                alt="{{ site.Title }}"
-                width="44"
-                height="44"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source srcset="{{ "img/logo.avif" | relURL }}" type="image/avif" />
+                <img
+                  class="footerLogoIcon"
+                  src="{{ "img/logo.jpg" | relURL }}"
+                  alt="{{ site.Title }}"
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </a>
             <p class="footerDescription">
               Maquetador de novelas ligeras al formato ePub (libro electrónico), miembro de Zeepubs.

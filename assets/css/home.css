@@ -1,0 +1,609 @@
+@layer components {
+  .homePage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--space7), 5.5vw, var(--space8));
+    padding-block-start: clamp(var(--space3), 2.5vw, var(--space6));
+  }
+
+  /* ========================================================================
+     1. Hero principal
+     ======================================================================== */
+  .homeHero {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space4);
+    padding-block: clamp(var(--space3), 2vw, var(--space5));
+  }
+
+  .heroEyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--space1);
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  .heroTitle {
+    font-size: clamp(2.25rem, 1.7rem + 2.3vw, 3.5rem);
+    font-weight: 700;
+    line-height: var(--leadingTight);
+    letter-spacing: var(--trackingDisplay);
+    color: var(--textPrimary);
+  }
+
+  .heroDescription {
+    max-inline-size: var(--proseMax);
+    font-size: clamp(var(--textBase), 0.95rem + 0.35vw, var(--textLg));
+    line-height: var(--leadingRelaxed);
+  }
+
+  .heroStats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space3);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-block-start: var(--space1);
+    padding-block: var(--space3);
+    padding-inline: var(--space4);
+    border-radius: var(--radiusLg);
+  }
+
+  .heroStatItem {
+    display: grid;
+    justify-items: center;
+    gap: 0.1875rem;
+  }
+
+  .heroStatItem + .heroStatItem {
+    padding-block-start: var(--space3);
+    border-block-start: 1px solid var(--borderSubtle);
+  }
+
+  .heroStatLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--textXs);
+    font-weight: 500;
+    color: var(--textSecondary);
+  }
+
+  .heroStatIcon {
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .heroStatValue {
+    font-size: var(--textBase);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .heroStatValueNumeric {
+    font-family: var(--fontMono);
+  }
+
+  @media (width >= 30rem) {
+    .heroStats {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: var(--space5);
+    }
+
+    .heroStatItem + .heroStatItem {
+      padding-block-start: 0;
+      border-block-start: 0;
+      padding-inline-start: var(--space5);
+      border-inline-start: 1px solid var(--borderSubtle);
+    }
+  }
+
+  .sectionActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space3);
+    margin-block-start: var(--space1);
+  }
+
+  /* Botones de navegación reutilizables en portada */
+  .homeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline: var(--space5);
+    border-radius: var(--radiusFull);
+    font-size: var(--textSm);
+    font-weight: 600;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .homeButtonPrimary {
+    background-color: var(--colorAccent);
+    color: var(--colorOnAccent);
+    box-shadow: var(--shadowXs);
+  }
+
+  .homeButtonPrimary:active {
+    background-color: var(--colorAccentActive);
+  }
+
+  .homeButtonSecondary {
+    background-color: var(--bgSurface);
+    color: var(--textPrimary);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+  }
+
+  .homeButtonSecondary:active {
+    background-color: var(--bgActive);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .homeButtonPrimary:hover {
+      background-color: var(--colorAccentHover);
+      box-shadow: var(--shadowSm);
+    }
+
+    .homeButtonSecondary:hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderStrong);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .buttonIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+    pointer-events: none;
+  }
+
+  /* ========================================================================
+     Cabecera compartida de secciones
+     ======================================================================== */
+  .homeSection {
+    container: homeSection / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .sectionHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2) var(--space4);
+  }
+
+  .sectionTitle {
+    font-size: var(--text2xl);
+    font-weight: 700;
+    letter-spacing: var(--trackingHeading);
+    color: var(--textPrimary);
+  }
+
+  .sectionLead {
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  .statusPill {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderSubtle);
+    color: var(--textSecondary);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  /* ========================================================================
+     Portadas compartidas (relación de aspecto 1 / 1.43)
+     ======================================================================== */
+  .coverFrame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1 / 1.43;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgSubtle);
+    border: 1px dashed var(--borderDefault);
+    color: var(--textSecondary);
+    overflow: hidden;
+  }
+
+  .coverPlaceholderIcon {
+    opacity: 0.6;
+  }
+
+  .pendingBadge {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.1875rem;
+    padding-inline: var(--space2);
+    border-radius: var(--radiusXs);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderSubtle);
+    color: var(--textSecondary);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  /* ========================================================================
+     3. Últimos lanzamientos (2 volúmenes)
+     ======================================================================== */
+  .releasesGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  @container homeSection (inline-size >= 44rem) {
+    .releasesGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .releaseCard {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 7.5rem) minmax(0, 1fr);
+    gap: var(--space4);
+    align-items: center;
+    padding: var(--space4);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+  }
+
+  .releaseBody {
+    display: grid;
+    gap: var(--space2);
+    min-inline-size: 0;
+  }
+
+  .releaseMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space2);
+  }
+
+  .volumeBadge {
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 600;
+    color: var(--colorAccent);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    padding-block: 0.1875rem;
+    padding-inline: var(--space2);
+    border-radius: var(--radiusXs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .releaseTitle {
+    font-size: var(--textXl);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .releaseDate {
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+  }
+
+  /* ========================================================================
+     4. Novelas destacadas (3 portadas con título a 2 líneas)
+     ======================================================================== */
+  .novelsGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .novelCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    gap: var(--space2);
+    align-content: start;
+    padding: var(--space4);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+  }
+
+  .novelCover {
+    margin-block-end: var(--space1);
+  }
+
+  .coverPendingTag {
+    position: absolute;
+    inset-block-start: var(--space2);
+    inset-inline-start: var(--space2);
+    background-color: var(--bgElevated);
+  }
+
+  .novelTitle {
+    min-inline-size: 0;
+    font-size: var(--textLg);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .novelAuthor,
+  .novelVolumes {
+    min-inline-size: 0;
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+  }
+
+  .novelVolumes {
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+  }
+
+  @container homeSection (inline-size >= 28rem) {
+    .novelsGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto auto auto;
+    }
+
+    .novelCard {
+      grid-row: span 4;
+      grid-template-rows: auto auto auto auto;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  @container homeSection (inline-size >= 38rem) {
+    .novelsGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ========================================================================
+     5. Comisiones y donaciones
+     ======================================================================== */
+  .supportGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .supportCard {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space4);
+    padding: var(--space6);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+  }
+
+  @container homeSection (inline-size >= 44rem) {
+    .supportGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .supportCard {
+      grid-row: span 3;
+      grid-template-rows: auto 1fr auto;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  .supportHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space3);
+  }
+
+  .supportIconWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .supportIcon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .supportTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .supportDescription {
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  .supportFooter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-block-start: var(--space1);
+  }
+
+  /* ========================================================================
+     6. Sección X
+     ======================================================================== */
+  .socialBanner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space5);
+    padding: clamp(var(--space5), 3vw, var(--space6));
+    border-radius: var(--radiusLg);
+  }
+
+  @container homeSection (inline-size >= 44rem) {
+    .socialBanner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .socialIdentity {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space4);
+    min-inline-size: 0;
+  }
+
+  @container homeSection (inline-size >= 44rem) {
+    .socialIdentity {
+      align-items: center;
+    }
+  }
+
+  .socialBrandMark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgElevated);
+    border: 1px solid var(--borderDefault);
+    color: var(--textPrimary);
+    box-shadow: var(--shadowXs);
+    flex: none;
+  }
+
+  .socialIcon {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+  }
+
+  .socialCopy {
+    display: grid;
+    gap: var(--space1);
+    min-inline-size: 0;
+  }
+
+  .socialTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .socialDescription {
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  .socialButton {
+    flex-shrink: 0;
+  }
+
+  /* Suavizado squircle progresivo */
+  @supports (corner-shape: squircle) {
+    .heroStats,
+    .releaseCard,
+    .novelCard,
+    .supportCard,
+    .socialBanner,
+    .supportIconWrap,
+    .socialBrandMark,
+    .coverFrame {
+      corner-shape: squircle;
+    }
+  }
+
+  /* Preferencias de accesibilidad y alto contraste */
+  @media (prefers-reduced-motion: reduce) {
+    .homeButton {
+      transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .heroEyebrow,
+    .heroStats,
+    .statusPill,
+    .pendingBadge,
+    .volumeBadge,
+    .releaseCard,
+    .novelCard,
+    .supportCard,
+    .socialBanner,
+    .coverFrame,
+    .homeButton {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .homeButtonPrimary {
+      background-color: ButtonFace;
+      color: ButtonText;
+    }
+  }
+}

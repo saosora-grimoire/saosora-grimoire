@@ -1,56 +1,210 @@
-{{ define "main" }}
-<style>
-  .testSection {
-    display: grid;
-    gap: var(--space6);
-    padding-block: var(--space6);
-  }
+{{- define "css" -}}
+  {{- $homeCSS := resources.Get "css/home.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $homeCSS.Permalink }}" />
+{{- end -}}
 
-  .testCard {
-    padding: var(--space6);
-    border-radius: var(--radiusLg);
-    background-color: var(--bgSurface);
-    border: 1px solid var(--borderSubtle);
-    box-shadow: var(--shadowSm);
-  }
+{{- define "main" -}}
+{{- $homeSprite := "img/svg/home.svg" | relURL -}}
+{{- $mainSprite := "img/svg/main.svg" | relURL -}}
 
-  .testCard h1 {
-    font-size: var(--text3xl);
-    margin-block-end: var(--space3);
-  }
-
-  .testCard h2 {
-    font-size: var(--textXl);
-    margin-block-end: var(--space2);
-  }
-
-  .testCard p {
-    max-inline-size: var(--proseMax);
-    color: var(--textSecondary);
-  }
-
-  .testSpacer {
-    min-block-size: 38vh;
-    display: grid;
-    place-items: center;
-    padding: var(--space6);
-    border-radius: var(--radiusLg);
-    border: 1px dashed var(--borderDefault);
-    color: var(--textTertiary);
-  }
-</style>
-
-<div class="containerLayout testSection">
-  <section class="testCard">
-    <h1>Saosora Grimoire</h1>
-    <p>
-      Página temporal de prueba para comprobar la barra flotante de cristal líquido, el cambio de tema
-      (sistema, oscuro y claro), el menú móvil, el pie de página de cuatro columnas y el botón de volver arriba.
+<div class="containerLayout homePage">
+  <!-- 1. Hero principal y datos sutiles de Saosora -->
+  <section class="homeHero">
+    <p class="heroEyebrow">{{ site.Params.zeepubsName | default "Zeepubs" }} · Maquetación ePub</p>
+    <h1 class="heroTitle">{{ site.Title }}</h1>
+    <p class="heroDescription textSecondary">
+      Novelas ligeras maquetadas al formato ePub por {{ site.Params.author | default "Saosora" }}, miembro de
+      {{ site.Params.zeepubsName | default "Zeepubs" }}. Ediciones cuidadas y listas para leer en cualquier lector electrónico.
     </p>
+    <dl class="heroStats glassSurface">
+      <div class="heroStatItem">
+        <dt class="heroStatLabel">
+          <svg class="heroStatIcon" width="15" height="15" aria-hidden="true">
+            <use href="{{ $homeSprite }}#iconCalendar"></use>
+          </svg>
+          <span>Activo desde</span>
+        </dt>
+        <dd class="heroStatValue">
+          <time datetime="2023-09">Septiembre 2023</time>
+        </dd>
+      </div>
+
+      <div class="heroStatItem">
+        <dt class="heroStatLabel">
+          <svg class="heroStatIcon" width="15" height="15" aria-hidden="true">
+            <use href="{{ $homeSprite }}#iconCollection"></use>
+          </svg>
+          <span>ePubs realizados</span>
+        </dt>
+        <dd class="heroStatValue heroStatValueNumeric">+400</dd>
+      </div>
+    </dl>
   </section>
 
-  <div class="testSpacer">Bloque de prueba 1 (desplázate para probar el cristal líquido y volver arriba)</div>
-  <div class="testSpacer">Bloque de prueba 2</div>
-  <div class="testSpacer">Bloque de prueba 3</div>
+  <!-- 3. Últimos lanzamientos (estructura pendiente de catálogo) -->
+  <section class="homeSection">
+    <div class="sectionHeader">
+      <h2 class="sectionTitle">Últimos lanzamientos</h2>
+      <span class="statusPill">Próximamente</span>
+    </div>
+    <p class="sectionLead textSecondary">
+      Aquí se mostrarán los dos volúmenes publicados más recientemente junto con su portada, número de volumen y fecha.
+    </p>
+
+    <div class="releasesGrid">
+      {{- range slice 1 2 }}
+      <article class="releaseCard isPending">
+        <div class="coverFrame releaseCover" aria-hidden="true">
+          <svg class="coverPlaceholderIcon" width="28" height="28">
+            <use href="{{ $homeSprite }}#iconBook"></use>
+          </svg>
+        </div>
+        <div class="releaseBody">
+          <div class="releaseMeta">
+            <span class="volumeBadge">Vol. —</span>
+            <span class="pendingBadge">Pendiente</span>
+          </div>
+          <h3 class="releaseTitle">Lanzamiento en preparación</h3>
+          <p class="releaseDate textSecondary">Fecha por anunciar</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <!-- 4. Novelas destacadas (estructura pendiente de fichas) -->
+  <section class="homeSection">
+    <div class="sectionHeader">
+      <h2 class="sectionTitle">Novelas destacadas</h2>
+      <span class="statusPill">Próximamente</span>
+    </div>
+    <p class="sectionLead textSecondary">
+      Selección de tres obras destacadas del catálogo cuando las fichas de novelas estén disponibles.
+    </p>
+
+    <div class="novelsGrid">
+      {{- range slice 1 2 3 }}
+      <article class="novelCard isPending">
+        <div class="coverFrame novelCover" aria-hidden="true">
+          <svg class="coverPlaceholderIcon" width="32" height="32">
+            <use href="{{ $homeSprite }}#iconBook"></use>
+          </svg>
+          <span class="pendingBadge coverPendingTag">Pendiente</span>
+        </div>
+        <h3 class="novelTitle">Ficha de novela ligera pendiente de publicación</h3>
+        <p class="novelAuthor textSecondary">Autor por confirmar</p>
+        <p class="novelVolumes textSecondary">Volúmenes pendientes</p>
+      </article>
+      {{- end }}
+    </div>
+
+    <div class="sectionActions">
+      <a class="homeButton homeButtonPrimary pressable" href="{{ "/novelas/" | relURL }}">
+        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $homeSprite }}#iconBook"></use>
+        </svg>
+        <span>Ver todas las novelas</span>
+        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $homeSprite }}#iconArrowRight"></use>
+        </svg>
+      </a>
+      <a class="homeButton homeButtonSecondary pressable" href="{{ "/ranking/" | relURL }}">
+        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $homeSprite }}#iconRanking"></use>
+        </svg>
+        <span>Ranking de popularidad</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Comisiones y donaciones -->
+  <section class="homeSection">
+    <div class="sectionHeader">
+      <h2 class="sectionTitle">Comisiones y donaciones</h2>
+    </div>
+    <p class="sectionLead textSecondary">
+      Opciones para solicitar maquetaciones personalizadas o contribuir al mantenimiento del proyecto.
+    </p>
+
+    <div class="supportGrid">
+      <article class="supportCard">
+        <header class="supportHeader">
+          <div class="supportIconWrap" aria-hidden="true">
+            <svg class="supportIcon" width="20" height="20">
+              <use href="{{ $homeSprite }}#iconCommission"></use>
+            </svg>
+          </div>
+          <h3 class="supportTitle">Comisiones</h3>
+        </header>
+        <p class="supportDescription textSecondary">
+          ¿Necesitas maquetar una novela ligera en específico? Encarga la elaboración de archivos ePub bajo pedido con
+          acabado limpio y adaptado a tu lector.
+        </p>
+        <footer class="supportFooter">
+          <a class="homeButton homeButtonPrimary pressable" href="{{ "/comisiones/" | relURL }}">
+            <span>Ver comisiones</span>
+            <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $homeSprite }}#iconArrowRight"></use>
+            </svg>
+          </a>
+        </footer>
+      </article>
+
+      <article class="supportCard">
+        <header class="supportHeader">
+          <div class="supportIconWrap" aria-hidden="true">
+            <svg class="supportIcon" width="20" height="20">
+              <use href="{{ $homeSprite }}#iconHeart"></use>
+            </svg>
+          </div>
+          <h3 class="supportTitle">Donaciones</h3>
+        </header>
+        <p class="supportDescription textSecondary">
+          Si disfrutas de las publicaciones y quieres apoyar el proyecto, cualquier aporte voluntario ayuda a seguir
+          maquetando nuevas entregas.
+        </p>
+        <footer class="supportFooter">
+          <a class="homeButton homeButtonSecondary pressable" href="{{ "/donaciones/" | relURL }}">
+            <span>Apoyar el proyecto</span>
+            <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $homeSprite }}#iconArrowRight"></use>
+            </svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Sección X -->
+  <section class="homeSection">
+    <div class="socialBanner glassSurface">
+      <div class="socialIdentity">
+        <div class="socialBrandMark" aria-hidden="true">
+          <svg class="socialIcon" width="24" height="24">
+            <use href="{{ $mainSprite }}#iconSocialX"></use>
+          </svg>
+        </div>
+        <div class="socialCopy">
+          <h2 class="socialTitle">Novedades en X</h2>
+          <p class="socialDescription textSecondary">
+            Sigue a {{ site.Params.author | default "Saosora" }} en {{ site.Params.xHandle | default "@Saosora_" }} para enterarte de nuevos lanzamientos, avances y avisos del catálogo.
+          </p>
+        </div>
+      </div>
+
+      <a
+        class="homeButton homeButtonPrimary pressable socialButton"
+        href="{{ site.Params.xURL | default "https://x.com/Saosora_" }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Ir a {{ site.Params.xHandle | default "@Saosora_" }}</span>
+        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $homeSprite }}#iconArrowUpRight"></use>
+        </svg>
+        <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+      </a>
+    </div>
+  </section>
 </div>
-{{ end }}
+{{- end -}}

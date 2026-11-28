@@ -9,10 +9,12 @@ Sitio estático en **Hugo (`v0.170.1`)** para publicar novelas ligeras maquetada
 ### Nomenclatura (`camelCase`)
 - **Todo identificador nuevo debe escribirse en `camelCase`**, salvo nombres de archivos/carpetas y nombres exigidos por estándares externos.
 - **Usan `camelCase`:**
-  - Clases CSS: `.siteHeader`, `.headerInner`, `.glassSurface`, `.navLink`, `.footerGrid`, `.backToTop`, `.isScrolled`, `.isVisible`, `.isSwitching`.
+  - Clases CSS: `.siteHeader`, `.headerInner`, `.glassSurface`, `.navLink`, `.footerGrid`, `.backToTop`, `.isScrolled`, `.isVisible`, `.isSwitching`, así como las clases específicas de vista (p. ej. `.homePage`, `.homeHero`, `.heroStats`, `.coverFrame`, `.releaseCard`, `.novelCard`, `.supportCard`, `.socialBanner`).
   - Variables CSS en `:root`: `--colorAccent`, `--bgCanvas`, `--glassBg`, `--textPrimary`, `--easeOut`, `--space4`, etc.
   - IDs HTML: `#siteHeader`, `#mainContent`, `#navMenu`, `#themeToggle`, `#menuButton`, `#backToTop`.
-  - IDs de símbolos SVG en `static/img/svg/main.svg`: `#iconMenu`, `#iconClose`, `#iconThemeDark`, `#iconThemeLight`, `#iconArrowUp`, `#iconSocialX`, `#iconSocialYoutube`.
+  - IDs de símbolos SVG:
+    - En `static/img/svg/main.svg` (globales y redes): `#iconMenu`, `#iconClose`, `#iconThemeDark`, `#iconThemeLight`, `#iconArrowUp`, `#iconSocialX`, `#iconSocialYoutube`.
+    - En `static/img/svg/home.svg` (portada): `#iconBook`, `#iconRanking`, `#iconArrowRight`, `#iconArrowUpRight`, `#iconCalendar`, `#iconCollection`, `#iconCommission`, `#iconHeart`.
   - Variables, funciones, constantes y eventos personalizados en JS (`storageKey`, `themeController`, `toggleTheme`, `updateScrollUi`), además de parámetros personalizados en `hugo.toml` (`zeepubsName`, `xHandle`, `xURL`, `youtubeURL`).
 - **Excepciones obligatorias por especificación:**
   - Nombres de archivos y directorios (`baseof.html`, `main.css`, `theme.js`, `main.js`, `apple-icon.png`).
@@ -35,7 +37,9 @@ Antes de modificar o añadir interfaces, consultar y respetar las pautas ubicada
 ├── hugo.toml                       # Configuración global (baseURL, locale='es', [params])
 ├── archetypes/default.md           # Plantilla base para nuevo contenido Markdown
 ├── assets/
-│   ├── css/main.css                # Estilos comunes (@layer + :root tokens + View Transitions)
+│   ├── css/
+│   │   ├── main.css                # Estilos comunes (@layer + :root tokens + View Transitions)
+│   │   └── home.css                # Estilos específicos de la portada (@layer components)
 │   └── js/
 │       ├── theme.js                # Carga síncrona en <head> (cero FOUC)
 │       └── main.js                 # Carga diferida (popover polyfill, menú móvil, scroll UI)
@@ -43,14 +47,19 @@ Antes de modificar o añadir interfaces, consultar y respetar las pautas ubicada
 │   └── novelas/                    # Contenido futuro del catálogo de novelas ligeras
 ├── layouts/
 │   ├── _default/baseof.html        # Plantilla base común a todas las páginas
-│   └── index.html                  # Página temporal de prueba (eliminar al crear la portada real)
+│   └── index.html                  # Portada principal (hero con trayectoria, lanzamientos, destacadas, comisiones/donaciones y X)
 └── static/
     ├── fonts/                      # Fuentes WOFF2 autoalojadas: Inter Variable (opsz normal/italic) y Geist Mono Variable (latin + latin-ext)
     ├── robots.txt
     ├── humans.txt
     └── img/
+        ├── logo.avif               # Logo principal de marca (usado en navbar y footer con fallback JPG)
+        ├── logo.jpg                # Fallback del logo de marca (200x200)
+        ├── logo_full.jpg           # Versión original de alta resolución del logo
         ├── icon/                   # apple-icon.png (180x180), favicon-16.png, favicon-32.png, favicon.ico, og.jpg (1200x447)
-        └── svg/main.svg            # Sprite SVG único del proyecto (<defs><symbol>...)
+        └── svg/
+            ├── main.svg            # Sprite SVG global del proyecto (no añadir iconos específicos de página)
+            └── home.svg            # Sprite SVG específico de la portada (<defs><symbol>...)
 ```
 
 ---
@@ -68,7 +77,9 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 - `fonts/inter-latin-opsz-normal.woff2` y `fonts/geist-mono-latin-wght-normal.woff2` → precargadas en `<head>` con `<link rel="preload" as="font" type="font/woff2" crossorigin>` (`fetchpriority="low"` en `geist-mono` para no competir con la fuente principal); `latin-ext` e itálica cargan bajo demanda mediante `unicode-range` en `@font-face`.
 - `assets/js/theme.js` → cargado de forma **síncrona** en `<head>` inmediatamente después de `<meta name="color-scheme">` para evitar FOUC y estabilizar el tema antes de View Transitions.
 - `assets/css/main.css` → compilado con `minify | fingerprint` en `<head>` antes de `{{ block "css" . }}{{ end }}`.
+- `assets/css/home.css` → compilado con `minify | fingerprint` únicamente en `layouts/index.html` vía `{{ define "css" }}` (la portada no requiere JS específico, por lo que no utiliza `home.js`).
 - `assets/js/main.js` → compilado con `minify | fingerprint` en `<head>` con atributo `defer`.
+- Logos de navbar y footer (`baseof.html`) → renderizados mediante `<picture>` con `static/img/logo.avif` como fuente principal y `static/img/logo.jpg` como fallback (`36×36` en navbar y `44×44` con `loading="lazy"` en footer).
 
 ### Configuración en `hugo.toml`
 - `baseURL = 'https://maquetaciones-saosora.pages.dev'` (Cloudflare Pages).
@@ -78,7 +89,7 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 
 ### Rutas planificadas
 - Inicio: `/`
-- Navegación principal: `/novelas/`, `/comisiones/`, `/donaciones/`
+- Navegación principal: `/novelas/`, `/ranking/`, `/comisiones/`, `/donaciones/`
 - Legal (footer): `/dmca/`, `/privacidad/`
 - Enlaces sociales externos: `https://x.com/Saosora_` y `https://www.youtube.com/@Saosora97` (`target="_blank" rel="noopener noreferrer"`).
 
@@ -111,17 +122,15 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
   - `scrollY > 280`: añade `.isVisible` a `#backToTop`.
 - Si `#backToTop` pierde visibilidad mientras tiene el foco de teclado, el foco se traslada a `#mainContent` con `{ preventScroll: true }`.
 
-### D. Sprite SVG (`static/img/svg/main.svg`)
-Todo icono nuevo debe añadirse dentro de `<defs>` en `static/img/svg/main.svg` con su propio `viewBox` y usando `currentColor` en `fill` o `stroke` para adaptarse automáticamente a los modos claro y oscuro.
+### D. Sprites SVG (`static/img/svg/main.svg` y `static/img/svg/home.svg`)
+Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usando `currentColor` en `fill` o `stroke` para adaptarse automáticamente a los modos claro y oscuro.
+- **`static/img/svg/main.svg`:** reservado exclusivamente para iconos globales del layout y marcas oficiales (`iconMenu`, `iconClose`, `iconThemeDark`, `iconThemeLight`, `iconArrowUp`, `iconSocialX`, `iconSocialYoutube`). No modificar este archivo con iconos específicos de una sola página; crear un sprite dedicado por vista cuando haga falta.
+- **`static/img/svg/home.svg`:** sprite específico de la portada (`iconBook`, `iconRanking`, `iconArrowRight`, `iconArrowUpRight`, `iconCalendar`, `iconCollection`, `iconCommission`, `iconHeart`).
 
-Símbolos registrados actualmente:
-- UI: `iconMenu`, `iconClose`, `iconThemeDark`, `iconThemeLight`, `iconArrowUp`.
-- Marcas oficiales: `iconSocialX`, `iconSocialYoutube`.
-
-### E. View Transitions API y particularidad de `tdewolff/minify`
+### E. View Transitions API, `@container` y particularidad de `tdewolff/minify`
 - Cross-document View Transitions está habilitado con `@view-transition { navigation: auto; }` dentro de `@media (prefers-reduced-motion: no-preference)` (desactivado en `reduce`).
 - `<link rel="expect" href="#mainContent" blocking="render" />` en `baseof.html` asegura que el navegador parsee `<main>` antes de capturar la instantánea de transición.
-- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** `tdewolff` convierte a minúsculas los nombres dentro de pseudo-elementos funcionales como `::view-transition-group(...)` (p. ej. `siteHeader` → `siteheader`), mientras preserva mayúsculas en la propiedad `view-transition-name:`. Dado que `view-transition-name` es sensible a mayúsculas, cualquier identificador usado junto a `::view-transition-*(nombre)` debe escribirse en una sola palabra minúscula (como `header`, usado en `.siteHeader`). Para portadas de novelas ligeras futuras, usar identificadores en minúsculas únicos por obra (por ejemplo `view-transition-name: novelcover-{{ .File.ContentBaseName | lower }}`).
+- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** `tdewolff` convierte a minúsculas los nombres dentro de pseudo-elementos funcionales como `::view-transition-group(...)` (p. ej. `siteHeader` → `siteheader`), mientras preserva mayúsculas en la propiedad `view-transition-name:`. Dado que `view-transition-name` es sensible a mayúsculas, cualquier identificador usado junto a `::view-transition-*(nombre)` debe escribirse en una sola palabra minúscula (como `header`, usado en `.siteHeader`). Para portadas de novelas ligeras futuras, usar identificadores en minúsculas únicos por obra (por ejemplo `view-transition-name: novelcover-{{ .File.ContentBaseName | lower }}`). En contraste, los nombres de contenedores `camelCase` usados en `container:` / `@container` (como `homeSection`) sí conservan su capitalización tras minificar.
 
 ---
 
@@ -140,6 +149,6 @@ Símbolos registrados actualmente:
 ---
 
 ## 6. Pendientes Técnicos Conocidos
-- Eliminar el estilo en línea temporal de `layouts/index.html` cuando se implemente la página de inicio definitiva.
-- Crear plantillas para las secciones y taxonomías (`/novelas/`, `/comisiones/`, `/donaciones/`, `/dmca/`, `/privacidad/` y taxonomías de Hugo para eliminar el aviso `found no layout file for "html" for kind "taxonomy"`).
+- Conectar con datos reales las secciones pendientes de `layouts/index.html` (**Últimos lanzamientos** con 2 volúmenes y **Novelas destacadas** con 3 novelas) cuando existan las fichas en `content/novelas/`.
+- Crear plantillas para las secciones y taxonomías (`/novelas/`, `/ranking/`, `/comisiones/`, `/donaciones/`, `/dmca/`, `/privacidad/` y taxonomías de Hugo para eliminar el aviso `found no layout file for "html" for kind "taxonomy"`).
 - Completar `static/robots.txt` y `static/humans.txt` cuando corresponda.
