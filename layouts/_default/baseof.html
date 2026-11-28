@@ -1,0 +1,270 @@
+{{- $lang := site.Language.Lang | default "es" -}}
+{{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
+{{- $metaDescription := or .Description .Summary site.Params.description -}}
+{{- $ogImage := .Params.image | default "img/icon/og.jpg" -}}
+{{- $ogImageURL := $ogImage | absURL -}}
+{{- $svgSprite := "img/svg/main.svg" | relURL -}}
+{{- $currentPath := .RelPermalink -}}
+{{- $navItems := slice
+  (dict "label" "Novelas" "url" ("/novelas/" | relURL) "prefix" "/novelas/")
+  (dict "label" "Comisiones" "url" ("/comisiones/" | relURL) "prefix" "/comisiones/")
+  (dict "label" "Donaciones" "url" ("/donaciones/" | relURL) "prefix" "/donaciones/")
+-}}
+{{- $legalItems := slice
+  (dict "label" "DMCA" "url" ("/dmca/" | relURL) "prefix" "/dmca/")
+  (dict "label" "Privacidad" "url" ("/privacidad/" | relURL) "prefix" "/privacidad/")
+-}}
+{{- $schemaData := dict
+  "@context" "https://schema.org"
+  "@type" (cond .IsHome "WebSite" "WebPage")
+  "name" $pageTitle
+  "description" $metaDescription
+  "url" .Permalink
+  "inLanguage" $lang
+  "author" (dict "@type" "Person" "name" (site.Params.author | default "Saosora"))
+-}}
+<!doctype html>
+<html lang="{{ $lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    {{ $themeJS := resources.Get "js/theme.js" | minify | fingerprint }}
+    <script src="{{ $themeJS.Permalink }}"></script>
+    <meta name="theme-color" content="#F5F5F7" />
+
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}" />
+    <meta name="author" content="{{ site.Params.author | default "Saosora" }}" />
+    <meta name="robots" content="{{ if .Params.noindex }}noindex, nofollow{{ else }}index, follow{{ end }}" />
+    <link rel="canonical" href="{{ .Permalink }}" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ $pageTitle }}" />
+    <meta property="og:description" content="{{ $metaDescription }}" />
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:site_name" content="{{ site.Title }}" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content="{{ $ogImageURL }}" />
+    {{- if not .Params.image }}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="447" />
+    {{- end }}
+    <meta property="og:image:alt" content="{{ $pageTitle }}" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    {{- with site.Params.xHandle }}
+    <meta name="twitter:site" content="{{ . }}" />
+    <meta name="twitter:creator" content="{{ . }}" />
+    {{- end }}
+    <meta name="twitter:title" content="{{ $pageTitle }}" />
+    <meta name="twitter:description" content="{{ $metaDescription }}" />
+    <meta name="twitter:image" content="{{ $ogImageURL }}" />
+
+    <!-- Favicons -->
+    <link rel="icon" href="{{ "img/icon/favicon.ico" | relURL }}" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ "img/icon/favicon-32.png" | relURL }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ "img/icon/favicon-16.png" | relURL }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ "img/icon/apple-icon.png" | relURL }}" />
+
+    <!-- Estabilidad de View Transitions antes del renderizado inicial -->
+    <link rel="expect" href="#mainContent" blocking="render" />
+
+    <!-- CSS común -->
+    {{ $mainCSS := resources.Get "css/main.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $mainCSS.Permalink }}" />
+
+    <!-- Bloque para CSS específicos -->
+    {{ block "css" . }}{{ end }}
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json">{{ $schemaData | jsonify | safeJS }}</script>
+
+    {{ block "head" . }}{{ end }}
+
+    <!-- JS común -->
+    {{ $mainJS := resources.Get "js/main.js" | minify | fingerprint }}
+    <script src="{{ $mainJS.Permalink }}" defer></script>
+  </head>
+  <body>
+    <a class="skipLink visuallyHidden" href="#mainContent">Saltar al contenido principal</a>
+
+    <header id="siteHeader" class="siteHeader">
+      <div class="headerInner glassPill">
+        <a
+          class="brandLink pressable"
+          href="{{ "/" | relURL }}"
+          {{- if .IsHome }} aria-current="page"{{ end -}}
+        >
+          <img
+            class="brandIcon"
+            src="{{ "img/icon/apple-icon.png" | relURL }}"
+            alt="{{ site.Title }}"
+            width="36"
+            height="36"
+            decoding="async"
+          />
+        </a>
+
+        <nav class="primaryNav" aria-label="Principal">
+          <ul id="navMenu" class="navList" popover="auto">
+            {{- range $navItems }}
+            {{- $isCurrent := or (eq $currentPath .url) (hasPrefix $currentPath .prefix) -}}
+            <li>
+              <a
+                class="navLink pressable"
+                href="{{ .url }}"
+                {{- if $isCurrent }} aria-current="page"{{ end -}}
+              >{{ .label }}</a>
+            </li>
+            {{- end }}
+          </ul>
+        </nav>
+
+        <div class="headerControls">
+          <button
+            id="themeToggle"
+            class="iconButton themeToggle pressable"
+            type="button"
+            aria-label="Cambiar tema"
+          >
+            <svg class="iconSvg themeIcon themeIconDark" width="20" height="20" aria-hidden="true">
+              <use href="{{ $svgSprite }}#iconThemeDark"></use>
+            </svg>
+            <svg class="iconSvg themeIcon themeIconLight" width="20" height="20" aria-hidden="true">
+              <use href="{{ $svgSprite }}#iconThemeLight"></use>
+            </svg>
+          </button>
+
+          <button
+            id="menuButton"
+            class="iconButton menuButton pressable"
+            type="button"
+            popovertarget="navMenu"
+            popovertargetaction="toggle"
+            aria-controls="navMenu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <svg class="iconSvg menuIconOpen" width="20" height="20" aria-hidden="true">
+              <use href="{{ $svgSprite }}#iconMenu"></use>
+            </svg>
+            <svg class="iconSvg menuIconClose" width="20" height="20" aria-hidden="true">
+              <use href="{{ $svgSprite }}#iconClose"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="siteMain" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    <footer class="siteFooter">
+      <div class="containerLayout">
+        <div class="footerGrid">
+          <div class="footerBrand">
+            <a class="footerLogoLink pressable" href="{{ "/" | relURL }}">
+              <img
+                class="footerLogoIcon"
+                src="{{ "img/icon/apple-icon.png" | relURL }}"
+                alt="{{ site.Title }}"
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <p class="footerDescription">
+              Maquetador de novelas ligeras al formato ePub (libro electrónico), miembro de Zeepubs.
+            </p>
+          </div>
+
+          <section aria-labelledby="footerNavHeading">
+            <h2 id="footerNavHeading" class="footerHeading">Navegación</h2>
+            <ul class="footerList">
+              {{- range $navItems }}
+              {{- $isCurrent := or (eq $currentPath .url) (hasPrefix $currentPath .prefix) -}}
+              <li>
+                <a
+                  class="footerLink"
+                  href="{{ .url }}"
+                  {{- if $isCurrent }} aria-current="page"{{ end -}}
+                >{{ .label }}</a>
+              </li>
+              {{- end }}
+            </ul>
+          </section>
+
+          <section aria-labelledby="footerLegalHeading">
+            <h2 id="footerLegalHeading" class="footerHeading">Legal</h2>
+            <ul class="footerList">
+              {{- range $legalItems }}
+              {{- $isCurrent := or (eq $currentPath .url) (hasPrefix $currentPath .prefix) -}}
+              <li>
+                <a
+                  class="footerLink"
+                  href="{{ .url }}"
+                  {{- if $isCurrent }} aria-current="page"{{ end -}}
+                >{{ .label }}</a>
+              </li>
+              {{- end }}
+            </ul>
+          </section>
+
+          <section aria-labelledby="footerSocialHeading">
+            <h2 id="footerSocialHeading" class="footerHeading">Redes</h2>
+            <ul class="footerList">
+              <li>
+                <a
+                  class="footerLink"
+                  href="{{ site.Params.xURL | default "https://x.com/Saosora_" }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="footerSocialIcon" width="17" height="17" aria-hidden="true">
+                    <use href="{{ $svgSprite }}#iconSocialX"></use>
+                  </svg>
+                  <span>X</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="footerLink"
+                  href="{{ site.Params.youtubeURL | default "https://www.youtube.com/@Saosora97" }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="footerSocialIcon" width="17" height="17" aria-hidden="true">
+                    <use href="{{ $svgSprite }}#iconSocialYoutube"></use>
+                  </svg>
+                  <span>YouTube</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="footerBottom">
+          <p class="footerCopyright">&copy; {{ now.Year }} {{ site.Title }}.</p>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="backToTop"
+      class="backToTop glassPill pressable"
+      type="button"
+      aria-label="Volver arriba"
+    >
+      <svg class="iconSvg" width="20" height="20" aria-hidden="true">
+        <use href="{{ $svgSprite }}#iconArrowUp"></use>
+      </svg>
+    </button>
+
+    {{ block "js" . }}{{ end }}
+  </body>
+</html>

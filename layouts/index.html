@@ -1,0 +1,56 @@
+{{ define "main" }}
+<style>
+  .testSection {
+    display: grid;
+    gap: var(--space6);
+    padding-block: var(--space6);
+  }
+
+  .testCard {
+    padding: var(--space6);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+  }
+
+  .testCard h1 {
+    font-size: var(--text3xl);
+    margin-block-end: var(--space3);
+  }
+
+  .testCard h2 {
+    font-size: var(--textXl);
+    margin-block-end: var(--space2);
+  }
+
+  .testCard p {
+    max-inline-size: var(--proseMax);
+    color: var(--textSecondary);
+  }
+
+  .testSpacer {
+    min-block-size: 38vh;
+    display: grid;
+    place-items: center;
+    padding: var(--space6);
+    border-radius: var(--radiusLg);
+    border: 1px dashed var(--borderDefault);
+    color: var(--textTertiary);
+  }
+</style>
+
+<div class="containerLayout testSection">
+  <section class="testCard">
+    <h1>Maquetaciones Saosora</h1>
+    <p>
+      Página temporal de prueba para comprobar la barra flotante de cristal líquido, el cambio de tema
+      (sistema, oscuro y claro), el menú móvil, el pie de página de cuatro columnas y el botón de volver arriba.
+    </p>
+  </section>
+
+  <div class="testSpacer">Bloque de prueba 1 (desplázate para probar el cristal líquido y volver arriba)</div>
+  <div class="testSpacer">Bloque de prueba 2</div>
+  <div class="testSpacer">Bloque de prueba 3</div>
+</div>
+{{ end }}
