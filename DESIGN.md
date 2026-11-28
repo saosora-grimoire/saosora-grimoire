@@ -1,6 +1,6 @@
 # DESIGN.md — Sistema de Diseño
 
-Documentación completa del lenguaje visual, tokens de `:root`, clases reutilizables y reglas de movimiento del proyecto **Maquetaciones Saosora**. Contiene todas las variables definidas en `assets/css/main.css` para que cualquier agente o desarrollador pueda construir nuevas vistas sin necesidad de inspeccionar el archivo CSS original.
+Documentación completa del lenguaje visual, tokens de `:root`, clases reutilizables y reglas de movimiento del proyecto **Saosora Grimoire**. Contiene todas las variables definidas en `assets/css/main.css` para que cualquier agente o desarrollador pueda construir nuevas vistas sin necesidad de inspeccionar el archivo CSS original.
 
 ---
 

@@ -1,7 +1,7 @@
 baseURL = 'https://maquetaciones-saosora.pages.dev'
 defaultContentLanguage = 'es'
 locale = 'es'
-title = 'Maquetaciones Saosora'
+title = 'Saosora Grimoire'
 
 [params]
   description = 'Maquetación de novelas ligeras al formato ePub (libro electrónico) por Saosora, miembro de Zeepubs.'
