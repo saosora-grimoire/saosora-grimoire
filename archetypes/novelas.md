@@ -34,4 +34,5 @@ descargas:
           maquetador: "Saosora"
         drive: ""
         mediafire: ""
+        # patreon: ""                 # Opcional: enlace directo a la publicación en Patreon (reemplaza drive/mediafire)
 ---

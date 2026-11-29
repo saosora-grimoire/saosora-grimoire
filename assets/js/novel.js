@@ -1,4 +1,99 @@
 (() => {
+  const novelSynopsis = document.querySelector(".novelSynopsis");
+  const synopsisContent = document.getElementById("novelSynopsisContent");
+  const synopsisToggle = document.getElementById("novelSynopsisToggle");
+  const synopsisToggleLabel = synopsisToggle?.querySelector(
+    ".novelSynopsisToggleLabel",
+  );
+
+  // Acordeón condicional para sinopsis que superen el límite de líneas definido en CSS.
+  function setSynopsisExpanded(expanded) {
+    if (!novelSynopsis || !synopsisToggle) return;
+    novelSynopsis.classList.toggle("isExpanded", expanded);
+    synopsisToggle.setAttribute("aria-expanded", String(expanded));
+    if (synopsisToggleLabel) {
+      synopsisToggleLabel.textContent = expanded ? "Mostrar menos" : "Leer más";
+    }
+  }
+
+  function syncSynopsisOverflow() {
+    if (!novelSynopsis || !synopsisContent || !synopsisToggle) return;
+
+    const contentStyle = window.getComputedStyle(synopsisContent);
+    const lineHeight = Number.parseFloat(contentStyle.lineHeight);
+    if (!Number.isFinite(lineHeight) || lineHeight <= 0) {
+      novelSynopsis.classList.add("isReady");
+      return;
+    }
+
+    const maxLines =
+      Number.parseFloat(
+        window
+          .getComputedStyle(novelSynopsis)
+          .getPropertyValue("--synopsisMaxLines"),
+      ) || 7;
+    const maxCollapsedHeight = lineHeight * maxLines;
+    const overflowTolerance = Math.max(4, lineHeight * 0.25);
+
+    const needsCollapse =
+      synopsisContent.scrollHeight > maxCollapsedHeight + overflowTolerance;
+
+    novelSynopsis.classList.toggle("isCollapsible", needsCollapse);
+    synopsisToggle.hidden = !needsCollapse;
+
+    if (!needsCollapse) {
+      setSynopsisExpanded(false);
+    }
+
+    novelSynopsis.classList.add("isReady");
+  }
+
+  if (novelSynopsis && synopsisContent && synopsisToggle) {
+    if (!novelSynopsis.classList.contains("isReady")) {
+      syncSynopsisOverflow();
+    }
+
+    synopsisToggle.addEventListener("click", () => {
+      if (!novelSynopsis.classList.contains("isCollapsible")) return;
+      novelSynopsis.classList.add("isAnimated");
+      const isExpanded = novelSynopsis.classList.contains("isExpanded");
+      setSynopsisExpanded(!isExpanded);
+    });
+
+    if ("ResizeObserver" in window) {
+      let lastInlineSize = synopsisContent.clientWidth;
+      const synopsisObserver = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        const nextInlineSize = entry
+          ? Math.round(
+              entry.contentBoxSize?.[0]?.inlineSize ??
+                entry.contentRect.width,
+            )
+          : synopsisContent.clientWidth;
+
+        if (nextInlineSize === lastInlineSize) return;
+        lastInlineSize = nextInlineSize;
+        novelSynopsis.classList.remove("isAnimated");
+        syncSynopsisOverflow();
+      });
+      synopsisObserver.observe(synopsisContent);
+    } else {
+      window.addEventListener(
+        "resize",
+        () => {
+          novelSynopsis.classList.remove("isAnimated");
+          syncSynopsisOverflow();
+        },
+        { passive: true },
+      );
+    }
+
+    document.fonts?.ready?.then(() => {
+      novelSynopsis.classList.remove("isAnimated");
+      syncSynopsisOverflow();
+    });
+  }
+
   const downloadsSection = document.querySelector(".downloadsSection");
   const sortVolumesButton = document.getElementById("sortVolumesButton");
   const sortStatus = document.getElementById("sortStatus");
@@ -7,14 +102,17 @@
   const downloadModal = document.getElementById("downloadModal");
   const downloadModalClose = document.getElementById("downloadModalClose");
   const downloadModalTitle = document.getElementById("downloadModalTitle");
+  const modalPatreonBadge = document.getElementById("modalPatreonBadge");
   const downloadModalGroup = document.getElementById("downloadModalGroup");
   const modalTranslator = document.getElementById("modalTranslator");
   const modalScan = document.getElementById("modalScan");
   const modalTypesetter = document.getElementById("modalTypesetter");
   const modalUpdated = document.getElementById("modalUpdated");
+  const modalPatreonNote = document.getElementById("modalPatreonNote");
   const modalActions = document.getElementById("modalActions");
   const modalDriveLink = document.getElementById("modalDriveLink");
   const modalMediafireLink = document.getElementById("modalMediafireLink");
+  const modalPatreonLink = document.getElementById("modalPatreonLink");
   const modalEmptyLinks = document.getElementById("modalEmptyLinks");
 
   // Reordenamiento de volúmenes conservando los nodos DOM existentes.
@@ -146,22 +244,33 @@
 
     downloadModal.removeAttribute("data-closing");
 
+    const patreonUrl = (trigger.dataset.patreon || "").trim();
+    const isPatreon = Boolean(patreonUrl);
+
     if (downloadModalTitle) {
       const volumeBase = trigger.dataset.volumeBase || "";
       const volumeVariant = trigger.dataset.volumeVariant || "";
+      const titleText =
+        volumeBase && volumeVariant
+          ? volumeBase
+          : trigger.dataset.volumeLabel || volumeBase || "Volumen";
+      const titleNodes = [document.createTextNode(titleText)];
 
       if (volumeBase && volumeVariant) {
         const variantBadge = document.createElement("span");
         variantBadge.className = "volumeVariantBadge modalVariantBadge";
         variantBadge.textContent = volumeVariant;
-        downloadModalTitle.replaceChildren(
-          document.createTextNode(`${volumeBase} `),
-          variantBadge,
-        );
-      } else {
-        downloadModalTitle.textContent =
-          trigger.dataset.volumeLabel || volumeBase || "Volumen";
+        titleNodes.push(document.createTextNode(" "), variantBadge);
       }
+
+      if (modalPatreonBadge) {
+        modalPatreonBadge.hidden = !isPatreon;
+        if (isPatreon) {
+          titleNodes.push(document.createTextNode(" "), modalPatreonBadge);
+        }
+      }
+
+      downloadModalTitle.replaceChildren(...titleNodes);
     }
     if (downloadModalGroup) {
       downloadModalGroup.textContent = trigger.dataset.groupName || "";
@@ -188,16 +297,23 @@
       modalUpdated.textContent = updatedLabel;
     }
 
+    const hasPatreon = configureDownloadLink(
+      modalPatreonLink,
+      isPatreon ? patreonUrl : "",
+    );
     const hasDrive = configureDownloadLink(
       modalDriveLink,
-      trigger.dataset.drive,
+      isPatreon ? "" : trigger.dataset.drive,
     );
     const hasMediafire = configureDownloadLink(
       modalMediafireLink,
-      trigger.dataset.mediafire,
+      isPatreon ? "" : trigger.dataset.mediafire,
     );
-    const hasAnyLink = hasDrive || hasMediafire;
+    const hasAnyLink = hasPatreon || hasDrive || hasMediafire;
 
+    if (modalPatreonNote) {
+      modalPatreonNote.hidden = !hasPatreon;
+    }
     if (modalActions) {
       modalActions.hidden = !hasAnyLink;
     }

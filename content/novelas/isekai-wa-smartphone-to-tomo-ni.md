@@ -1,0 +1,40 @@
+---
+title: "Isekai wa Smartphone to Tomo ni"
+description: "Lee Isekai wa Smartphone to Tomo ni en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y ciencia ficción. Maquetación de calidad por Saosora."
+id: "031"
+nombreJapones: "Isekai wa Smartphone to Tomo ni"
+nombreIngles: "In Another World With My Smartphone"
+autor: "Patora Fuyuhara"
+ilustrador: "Eiji Usatsuka"
+demografia: "Shounen (Juvenil, Chicos)"
+generos:
+  - "Acción"
+  - "Aventura"
+  - "Ciencia ficción"
+  - "Comedia"
+  - "Fantasía"
+  - "Recuentos de la vida"
+  - "Romance"
+  - "Sobrenatural"
+portada: "hirolsn-tls/v01"
+sinopsis: |
+  Después de un extraño accidente en el que algunos vientos  relampagueantes lo mataron, Mochizuki Touya, de 15 años, se despierta para encontrarse cara a cara con Dios.
+
+  “Temo decir que he cometido un error…”, se lamenta el viejo. ¡Pero no todo está perdido! Dios dice que él puede reencarnar a Touya en un mundo de fantasía, y como un bonus, él puede llevar su smartphone junto con él!
+
+  Así comienza la aventura de Touya en un nuevo mundo pseudo-medieval anacrónico. ¡Amigos! Risas! ¡Lágrimas! ¡Inexplicable Deus ex Machina! Comienza un viaje lleno de asombro mientras viaja distraídamente de un lugar a otro, siguiendo cualquier objetivo que le atraiga.
+
+  ¡Las cortinas se levantan en un cuento épico de espadas, hechicería, y aplicaciones de smartphone!
+descargas:
+  - grupo: "HiroLsn TLs"
+    volumenes:
+      - numero: 1
+        estado: "publicado"
+        fechaActualizacion: "2025-09-26"
+        creditos:
+          traductor: "Dante"
+          grupo: "HiroLsn TLs"
+          maquetador: "Saosora"
+        drive: "#"
+        mediafire: "#"
+---

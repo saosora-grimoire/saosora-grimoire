@@ -1,0 +1,84 @@
+---
+title: "Mushoku Tensei - Old Dragon’s Tale WN"
+description: "Lee Mushoku Tensei - Old Dragon’s Tale WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora."
+id: "054"
+nombreJapones: "Mushoku Tensei - Old Dragon’s Tale WN"
+nombreIngles: "Mushoku Tensei: Old Dragon’s Tale"
+autor: "Rifujin na Magonote"
+ilustrador: ""
+demografia: "Seinen (Maduro, Adultos)"
+generos:
+  - "Acción"
+  - "Aventura"
+  - "Comedia"
+  - "Drama"
+  - "Erótico"
+  - "Fantasía"
+  - "Romance"
+portada: "lucius-seneca/v01-chj-spa"
+sinopsis: |
+  En la Montaña Dragon Road, vive un antiguo dragón en forma humana.
+
+  A su lado, una chica se encargaba de sus necesidades diarias.
+
+  Un día, la chica le pidió al antiguo dragón: “Por favor, cuéntame sobre ti”.
+
+  El dragón respondió: “Muy bien, pero será una historia larga”.
+
+  La chica asintió, y el dragón comenzó a hablar.
+
+  Era una historia de hace mucho, mucho tiempo, de la era de los mitos…
+
+  Autor: Rifujin na Magonote.
+descargas:
+  - grupo: "Lucius Seneca"
+    volumenes:
+      - numero: 1
+        variante: "CHJ · SPA"
+        orden: 1.1
+        sufijoPortada: "-chj-spa"
+        estado: "publicado"
+        fechaActualizacion: "2026-08-22"
+        creditos:
+          traductor: "Lucius Seneca"
+          grupo: "Lucius Seneca"
+          maquetador: "Saosora"
+        drive: "#"
+        mediafire: "#"
+      - numero: 1
+        variante: "SHJ · SPA"
+        orden: 1.2
+        sufijoPortada: "-shj-spa"
+        estado: "publicado"
+        fechaActualizacion: "2026-08-22"
+        creditos:
+          traductor: "Lucius Seneca"
+          grupo: "Lucius Seneca"
+          maquetador: "Saosora"
+        drive: "#"
+        mediafire: "#"
+      - numero: 1
+        variante: "JH · ENG"
+        orden: 1.8
+        sufijoPortada: "-jh-eng"
+        estado: "publicado"
+        fechaActualizacion: "2026-08-22"
+        creditos:
+          traductor: "Lucius Seneca"
+          grupo: "Lucius Seneca"
+          maquetador: "Saosora"
+        drive: "#"
+        mediafire: "#"
+      - numero: 1
+        variante: "NJH · ENG"
+        orden: 1.9
+        sufijoPortada: "-njh-eng"
+        estado: "publicado"
+        fechaActualizacion: "2026-08-22"
+        creditos:
+          traductor: "Lucius Seneca"
+          grupo: "Lucius Seneca"
+          maquetador: "Saosora"
+        drive: "#"
+        mediafire: "#"
+---

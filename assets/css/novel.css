@@ -1,4 +1,11 @@
 @layer components {
+  :root {
+    --colorPatreon: light-dark(#c6202f, #ff7a85);
+    --colorPatreonSoft: light-dark(rgb(255 66 77 / 0.11), rgb(255 92 102 / 0.16));
+    --colorPatreonHoverBg: light-dark(rgb(255 66 77 / 0.17), rgb(255 92 102 / 0.24));
+    --colorPatreonBorder: light-dark(rgb(198 32 47 / 0.32), rgb(255 122 133 / 0.38));
+  }
+
   /* Bloqueo de scroll cuando la modal de descarga está abierta (respaldado por scrollbar-gutter: stable en :root) */
   :root:has(#downloadModal[open]) {
     overflow: hidden;
@@ -83,12 +90,98 @@
   }
 
   .novelSynopsis {
+    --synopsisMaxLines: 7;
+    interpolate-size: allow-keywords;
     display: grid;
     gap: var(--space3);
+    justify-items: start;
     max-inline-size: var(--proseMax);
     margin-block-start: var(--space1);
     font-size: var(--textBase);
     line-height: var(--leadingRelaxed);
+  }
+
+  .novelSynopsisContent {
+    display: grid;
+    gap: var(--space3);
+    align-content: start;
+    inline-size: 100%;
+    contain: layout;
+  }
+
+  :root[data-theme] .novelSynopsis:not(.isReady) .novelSynopsisContent {
+    max-block-size: calc(var(--synopsisMaxLines) * 1lh);
+    overflow: clip;
+  }
+
+  .novelSynopsis.isCollapsible .novelSynopsisContent {
+    block-size: auto;
+    overflow: clip;
+  }
+
+  .novelSynopsis.isCollapsible.isAnimated .novelSynopsisContent {
+    transition: block-size var(--durationNormal) var(--easeOut);
+  }
+
+  .novelSynopsis.isCollapsible:not(.isExpanded) .novelSynopsisContent {
+    block-size: calc(var(--synopsisMaxLines) * 1lh);
+    mask-image: linear-gradient(to top, transparent, black 2.25lh);
+  }
+
+  .novelSynopsisToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-block-size: 2.5rem;
+    padding-block: 0.375rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    font-size: var(--textSm);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--textSecondary);
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (pointer: coarse) {
+    .novelSynopsisToggle {
+      min-block-size: 2.75rem;
+      padding-inline: var(--space4);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .novelSynopsisToggle:hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderStrong);
+      color: var(--textPrimary);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .novelSynopsisToggle:active {
+    background-color: var(--bgActive);
+  }
+
+  .novelSynopsisToggleIcon {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--colorAccent);
+    flex: none;
+    transition: transform var(--durationFast) var(--easeOut);
+  }
+
+  .novelSynopsis.isExpanded .novelSynopsisToggleIcon {
+    transform: rotate(180deg);
   }
 
   @container novelPage (inline-size >= 40rem) {
@@ -296,6 +389,14 @@
     .volumeTrigger:not(:disabled):hover .volumeNumber {
       color: var(--colorAccent);
     }
+
+    .volumeTrigger.isPatreon:not(:disabled):hover {
+      border-color: var(--colorPatreonBorder);
+    }
+
+    .volumeTrigger.isPatreon:not(:disabled):hover .volumeNumber {
+      color: var(--colorPatreon);
+    }
   }
 
   .volumeTrigger.isUnpublished,
@@ -358,6 +459,7 @@
   .volumeStatusBadge {
     display: inline-flex;
     align-items: center;
+    gap: 0.25rem;
     padding-block: 0.125rem;
     padding-inline: var(--space2);
     border-radius: var(--radiusXs);
@@ -367,6 +469,18 @@
     font-size: var(--textXs);
     font-weight: 600;
     line-height: 1.3;
+  }
+
+  .volumeStatusBadge.isPatreon {
+    background-color: var(--colorPatreonSoft);
+    border-color: var(--colorPatreonBorder);
+    color: var(--colorPatreon);
+  }
+
+  .volumeStatusIcon {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    flex: none;
   }
 
   /* ========================================================================
@@ -554,6 +668,10 @@
     letter-spacing: 0.015em;
   }
 
+  .modalPatreonBadge {
+    letter-spacing: 0.015em;
+  }
+
   .modalSubtitle {
     font-size: var(--textSm);
     font-weight: 500;
@@ -616,6 +734,27 @@
     flex: none;
   }
 
+  .modalPatreonNote {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space2);
+    padding: var(--space3) var(--space4);
+    border-radius: var(--radiusMd);
+    background-color: var(--colorPatreonSoft);
+    border: 1px solid var(--colorPatreonBorder);
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+    color: var(--textPrimary);
+  }
+
+  .modalPatreonNoteIcon {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--colorPatreon);
+    flex: none;
+    margin-block-start: 0.2rem;
+  }
+
   .modalActions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -666,6 +805,23 @@
     }
   }
 
+  .modalButtonPatreon {
+    grid-column: 1 / -1;
+    background-color: var(--colorPatreonSoft);
+    border-color: var(--colorPatreonBorder);
+  }
+
+  .modalButtonPatreon .buttonIcon {
+    color: var(--colorPatreon);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .modalButtonPatreon:hover {
+      background-color: var(--colorPatreonHoverBg);
+      border-color: var(--colorPatreon);
+    }
+  }
+
   .buttonIcon,
   .buttonIconExternal {
     flex: none;
@@ -699,7 +855,8 @@
     .volumeTrigger,
     .detailsGrid,
     .downloadModal,
-    .modalMetaList {
+    .modalMetaList,
+    .modalPatreonNote {
       corner-shape: squircle;
     }
   }
@@ -717,6 +874,12 @@
       view-transition-name: none !important;
     }
 
+    .novelSynopsis.isCollapsible.isAnimated .novelSynopsisContent,
+    .novelSynopsisToggleIcon {
+      transition: none;
+    }
+
+    .novelSynopsisToggle,
     .sortToggleButton,
     .volumeTrigger,
     .volumeNumber,
@@ -735,6 +898,7 @@
 
   @media (forced-colors: active) {
     .coverFrame,
+    .novelSynopsisToggle,
     .novelNote,
     .sortToggleButton,
     .volumeTrigger,
@@ -744,6 +908,7 @@
     .genreTag,
     .downloadModal,
     .modalMetaList,
+    .modalPatreonNote,
     .modalButton {
       border: 1px solid CanvasText;
       box-shadow: none;

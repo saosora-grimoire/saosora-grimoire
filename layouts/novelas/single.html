@@ -26,7 +26,7 @@
 {{- end -}}
 
 {{- define "main" -}}
-{{- $novelsSprite := "img/svg/novelas.svg" | relURL -}}
+{{- $novelsSprite := "img/svg/novela.svg" | relURL -}}
 {{- $mainSprite := "img/svg/main.svg" | relURL -}}
 {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
 
@@ -86,8 +86,43 @@
 
       {{- with .Params.sinopsis -}}
       <div class="novelSynopsis textSecondary">
-        {{ . | $.Page.RenderString (dict "display" "block") }}
+        <div id="novelSynopsisContent" class="novelSynopsisContent">
+          {{ . | $.Page.RenderString (dict "display" "block") }}
+        </div>
+        <button
+          type="button"
+          id="novelSynopsisToggle"
+          class="novelSynopsisToggle pressable"
+          aria-expanded="false"
+          aria-controls="novelSynopsisContent"
+          hidden
+        >
+          <span class="novelSynopsisToggleLabel">Leer más</span>
+          <svg class="novelSynopsisToggleIcon" width="16" height="16" aria-hidden="true">
+            <use href="{{ $novelsSprite }}#iconChevronDown"></use>
+          </svg>
+        </button>
       </div>
+      <script>
+        (() => {
+          const synopsis = document.querySelector(".novelSynopsis");
+          const synopsisContent = document.getElementById("novelSynopsisContent");
+          const synopsisToggle = document.getElementById("novelSynopsisToggle");
+          if (!synopsis || !synopsisContent || !synopsisToggle) return;
+          const lineHeight = Number.parseFloat(getComputedStyle(synopsisContent).lineHeight);
+          if (!Number.isFinite(lineHeight) || lineHeight <= 0) {
+            synopsis.classList.add("isReady");
+            return;
+          }
+          const maxLines =
+            Number.parseFloat(getComputedStyle(synopsis).getPropertyValue("--synopsisMaxLines")) || 7;
+          const needsCollapse =
+            synopsisContent.scrollHeight > lineHeight * maxLines + Math.max(4, lineHeight * 0.25);
+          synopsis.classList.toggle("isCollapsible", needsCollapse);
+          synopsisToggle.hidden = !needsCollapse;
+          synopsis.classList.add("isReady");
+        })();
+      </script>
       {{- end -}}
     </div>
   </section>
@@ -189,6 +224,10 @@
 
             {{- $statusLower := lower (.estado | default "publicado") -}}
             {{- $isPublished := eq $statusLower "publicado" -}}
+            {{- $patreonUrl := strings.TrimSpace (.patreon | default "") -}}
+            {{- $isPatreon := and $isPublished (ne $patreonUrl "") -}}
+            {{- $driveUrl := cond $isPatreon "" (strings.TrimSpace (.drive | default "")) -}}
+            {{- $mediafireUrl := cond $isPatreon "" (strings.TrimSpace (.mediafire | default "")) -}}
 
             {{- $rawDate := .fechaActualizacion -}}
             {{- $isoDate := "" -}}
@@ -203,10 +242,10 @@
             {{- $scanCredit := .creditos.grupo | default $groupName -}}
             {{- $typesetter := .creditos.maquetador | default "No especificado" -}}
 
-          <article class="volumeCard{{ if not $isPublished }} isUnpublished{{ end }}" data-volume-order="{{ .sortKey }}">
+          <article class="volumeCard{{ if not $isPublished }} isUnpublished{{ else if $isPatreon }} isPatreon{{ end }}" data-volume-order="{{ .sortKey }}">
             <button
               type="button"
-              class="volumeTrigger{{ if $isPublished }} pressable{{ else }} isUnpublished{{ end }}"
+              class="volumeTrigger{{ if $isPublished }} pressable{{ else }} isUnpublished{{ end }}{{ if $isPatreon }} isPatreon{{ end }}"
               {{- if $isPublished }}
               data-volume-base="{{ $modalBaseText }}"
               data-volume-variant="{{ $modalVariantText }}"
@@ -217,9 +256,14 @@
               data-translator="{{ $translator }}"
               data-scan="{{ $scanCredit }}"
               data-typesetter="{{ $typesetter }}"
-              data-drive="{{ .drive | default "" }}"
-              data-mediafire="{{ .mediafire | default "" }}"
+              data-drive="{{ $driveUrl }}"
+              data-mediafire="{{ $mediafireUrl }}"
+              data-patreon="{{ $patreonUrl }}"
+              {{- if $isPatreon }}
+              aria-label="{{ $fullVolumeLabel }} de {{ $groupName }}, exclusivo de Patreon"
+              {{- else }}
               aria-label="Descargar {{ $fullVolumeLabel }} de {{ $groupName }}"
+              {{- end }}
               {{- else }}
               disabled
               aria-label="{{ $fullVolumeLabel }} de {{ $groupName }}, no publicado"
@@ -251,6 +295,13 @@
                 </span>
                 {{- if not $isPublished -}}
                 <span class="volumeStatusBadge">No publicado</span>
+                {{- else if $isPatreon -}}
+                <span class="volumeStatusBadge isPatreon">
+                  <svg class="volumeStatusIcon" width="12" height="12" aria-hidden="true">
+                    <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+                  </svg>
+                  <span>Patreon</span>
+                </span>
                 {{- end -}}
               </span>
             </button>
@@ -328,7 +379,15 @@
   <div class="downloadModalCard">
     <header class="modalHeader">
       <div class="modalHeadingGroup">
-        <h2 id="downloadModalTitle" class="modalTitle">Volumen</h2>
+        <h2 id="downloadModalTitle" class="modalTitle">
+          Volumen
+          <span id="modalPatreonBadge" class="volumeStatusBadge isPatreon modalPatreonBadge" hidden>
+            <svg class="volumeStatusIcon" width="12" height="12" aria-hidden="true">
+              <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+            </svg>
+            <span>Patreon</span>
+          </span>
+        </h2>
         <p id="downloadModalGroup" class="modalSubtitle textSecondary"></p>
       </div>
 
@@ -371,6 +430,13 @@
       </div>
     </dl>
 
+    <p id="modalPatreonNote" class="modalPatreonNote" hidden>
+      <svg class="modalPatreonNoteIcon" width="16" height="16" aria-hidden="true">
+        <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+      </svg>
+      <span>Contenido exclusivo de Patreon. El enlace te llevará directo a la publicación.</span>
+    </p>
+
     <div id="modalActions" class="modalActions">
       <a
         id="modalDriveLink"
@@ -400,6 +466,24 @@
           <use href="{{ $novelsSprite }}#iconDownload"></use>
         </svg>
         <span>MediaFire</span>
+        <svg class="buttonIconExternal" width="16" height="16" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconExternal"></use>
+        </svg>
+        <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+      </a>
+
+      <a
+        id="modalPatreonLink"
+        class="modalButton modalButtonPatreon pressable"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+        </svg>
+        <span>Ir a Patreon</span>
         <svg class="buttonIconExternal" width="16" height="16" aria-hidden="true">
           <use href="{{ $novelsSprite }}#iconExternal"></use>
         </svg>
