@@ -37,4 +37,13 @@ descargas:
           maquetador: "Saosora"
         drive: "#"
         mediafire: "#"
+      - numero: 2
+        estado: "publicado"
+        fechaActualizacion: "2025-09-26"
+        creditos:
+          traductor: "Dante"
+          grupo: "HiroLsn TLs"
+          maquetador: "Saosora"
+        drive: "#"
+        mediafire: "#"
 ---

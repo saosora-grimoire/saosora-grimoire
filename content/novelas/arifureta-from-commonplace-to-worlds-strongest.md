@@ -102,6 +102,15 @@ descargas:
           maquetador: "Saosora"
         drive: "#"
         mediafire: "#"
+      - numero: 9
+        estado: "publicado"
+        fechaActualizacion: "2025-01-24"
+        creditos:
+          traductor: "Jaden"
+          grupo: "True Flames Project"
+          maquetador: "Saosora"
+        drive: "#"
+        mediafire: "#"
   - grupo: "Bell Traducciones"
     volumenes:
       - numero: 14
