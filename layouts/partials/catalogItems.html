@@ -2,6 +2,7 @@
 {{- $items := slice -}}
 {{- $demoSet := dict -}}
 {{- $genreSet := dict -}}
+{{- $adultCount := 0 -}}
 
 {{- range .RegularPages -}}
   {{- $rawId := printf "%v" (.Params.id | default "") -}}
@@ -47,6 +48,11 @@
     {{- end -}}
   {{- end -}}
 
+  {{- $isAdult := eq (.Params.contenidoAdulto | default false) true -}}
+  {{- if $isAdult -}}
+    {{- $adultCount = add $adultCount 1 -}}
+  {{- end -}}
+
   {{- $items = $items | append (dict
     "id" $novelId
     "transitionName" (printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)))
@@ -57,6 +63,7 @@
     "autor" (strings.TrimSpace (.Params.autor | default ""))
     "demografia" $demografia
     "generos" $cleanGenres
+    "contenidoAdulto" $isAdult
     "coverPath" $coverPath
     "url" .RelPermalink
     "totalVolumenes" $publishedCount
@@ -91,4 +98,5 @@
   "items" $sortedItems
   "demografias" $demografias
   "generos" $generos
+  "hasAdultContent" (gt $adultCount 0)
 ) -}}

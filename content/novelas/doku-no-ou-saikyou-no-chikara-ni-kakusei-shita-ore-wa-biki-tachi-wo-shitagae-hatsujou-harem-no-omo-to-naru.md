@@ -15,6 +15,7 @@ generos:
   - "Fantasía"
   - "Sobrenatural"
 portada: "gambarimasu-translations/v01"
+contenidoAdulto: true
 sinopsis: |
   Hace trece años, un terrible monstruo conocido como la Reina del Veneno atacó el Reino de Jade. Un valiente grupo de aventureros logró derrotarla, pero en el proceso, uno de ellos fue alcanzado por una maldición. Para sobrevivir, tuvo que transferirla a su propio hijo.
 

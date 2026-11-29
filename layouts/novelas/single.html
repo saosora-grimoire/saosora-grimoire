@@ -40,6 +40,7 @@
 {{- $heroCoverAvif := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.avif" $coversBase $heroCoverPath) "" -}}
 {{- $heroCoverJpg := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.jpg" $coversBase $heroCoverPath) "" -}}
 {{- $transitionName := printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)) -}}
+{{- $isAdult := eq (.Params.contenidoAdulto | default false) true -}}
 
 <div class="containerLayout novelPage">
   <!-- 1. Cabecera: portada principal, título, autor/ilustrador y sinopsis -->
@@ -65,6 +66,11 @@
 
     <div class="novelHeroBody">
       <h1 id="novelTitleHeading" class="novelTitle">{{ .Title }}</h1>
+      {{- if $isAdult -}}
+      <p class="novelMetaBadges">
+        <span class="novelAdultBadge">+18 · Contenido adulto</span>
+      </p>
+      {{- end -}}
 
       {{- $author := .Params.autor | default "" -}}
       {{- $illustrator := .Params.ilustrador | default "" -}}
@@ -355,6 +361,13 @@
       <div class="detailItem">
         <dt class="detailLabel">Demografía</dt>
         <dd class="detailValue">{{ . }}</dd>
+      </div>
+      {{- end -}}
+
+      {{- if $isAdult -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Clasificación</dt>
+        <dd class="detailValue">+18 (Contenido adulto)</dd>
       </div>
       {{- end -}}
 

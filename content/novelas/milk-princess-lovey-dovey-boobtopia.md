@@ -12,6 +12,7 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "gambarimasu-translations/v01"
+contenidoAdulto: true
 sinopsis: |
   El joven Akira se convirtió de repente en un héroe tras salvar a las hermanas princesas que estaban cautivas. En el Reino de Courrèges, donde la leche sale de los pechos de las mujeres adultas, dar de beber leche materna directamente del pecho es la forma más alta de hospitalidad; por ello, ¡Akira recibirá leche ordeñada directamente de los pechos de la seductora reina Christina, de la fría y bella sirvienta Sherris, y de las hermosas hermanas princesas Stella y Rosemary!
 

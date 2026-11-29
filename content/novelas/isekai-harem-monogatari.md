@@ -13,6 +13,7 @@ generos:
   - "Romance"
   - "Sobrenatural"
 portada: "gambarimasu-translations/v01"
+contenidoAdulto: true
 sinopsis: |
   ¡La novelización del superpopular doujin Isekai Harem Monogatari!
 

@@ -14,6 +14,7 @@ generos:
   - "Misterio"
   - "Psicológico"
 portada: "domen-translations/v01"
+contenidoAdulto: true
 sinopsis: |
   Un día, mi hermana menor me vio jugando a un eroge. Es mi hermanita y no suele hacer muchas cosas. Pensé que se enfadaría. Las palabras que salieron de la boca de mi hermanita fueron inesperadas.
 

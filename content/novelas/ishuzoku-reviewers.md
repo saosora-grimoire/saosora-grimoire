@@ -13,6 +13,7 @@ generos:
   - "Erótico"
   - "Recuentos de la vida"
 portada: "onigiri-novels/v01"
+contenidoAdulto: true
 sinopsis: |
   En un mundo donde conviven una variedad infinita de especies humanoides, ¡hay una variedad igual de infinita de locales eróticos que sin duda satisfarán todos tus deseos carnales!
 

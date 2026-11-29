@@ -10,6 +10,7 @@ ilustrador: ""
 demografia: ""
 generos: []
 portada: ""
+# contenidoAdulto: true             # Opcional: indica si la obra contiene material +18
 # nota: |
 #   Nota opcional sobre la obra o traducción.
 sinopsis: |

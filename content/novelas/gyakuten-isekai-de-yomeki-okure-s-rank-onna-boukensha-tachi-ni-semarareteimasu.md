@@ -13,6 +13,7 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "gambarimasu-translations/v01"
+contenidoAdulto: true
 sinopsis: |
   Ryou es un oficinista de aspecto aburrido que trabaja para el Gremio de Aventureros de Ciudad Cassandra. Cuando rescata a una misteriosa hada atrapada en un vial, descubre que ha sido trasladado a un mundo paralelo.
 

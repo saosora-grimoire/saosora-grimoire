@@ -14,6 +14,7 @@ generos:
   - "Romance"
   - "Sobrenatural"
 portada: "gambarimasu-translations/v01"
+contenidoAdulto: true
 sinopsis: |
   Saria, una caballero, tomó la firme decisión de hacerse un nombre cazando demonios que dañan a la gente. Sin embargo, estropea el trabajo y acaba siendo salvada por Anya, que es un demonio. Para devolverle el favor, Saria empieza a vivir con Anya. A medida que conoce a Anya y sus cuerpos se unen, el corazón de Saria se acelera sin control…
 

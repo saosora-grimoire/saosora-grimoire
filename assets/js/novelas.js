@@ -52,6 +52,7 @@
     query: "",
     demographics: new Set(),
     genres: new Set(),
+    onlyAdult: false,
     sort: sortSelect ? sortSelect.value || "titleAsc" : "titleAsc",
     page: 1,
   };
@@ -80,6 +81,7 @@
         demografia: item.demografia || "",
         generos,
         genreSet: new Set(generos),
+        contenidoAdulto: Boolean(item.contenidoAdulto),
         coverPath: item.coverPath || "",
         url: item.url || "#",
         totalVolumenes: Number(item.totalVolumenes) || 0,
@@ -180,6 +182,19 @@
       coverFrame.append(picture);
     }
 
+    if (item.contenidoAdulto) {
+      const adultBadge = document.createElement("span");
+      adultBadge.className = "catalogAdultBadge";
+      adultBadge.textContent = "+18";
+
+      const hiddenNote = document.createElement("span");
+      hiddenNote.className = "visuallyHidden";
+      hiddenNote.textContent = " (Contenido adulto)";
+      adultBadge.append(hiddenNote);
+
+      coverFrame.append(adultBadge);
+    }
+
     const meta = document.createElement("span");
     meta.className = "catalogCardMeta";
 
@@ -259,6 +274,10 @@
         }
       }
 
+      if (catalogState.onlyAdult && !item.contenidoAdulto) {
+        return false;
+      }
+
       return true;
     });
 
@@ -316,6 +335,9 @@
 
     const tags = [];
 
+    if (catalogState.onlyAdult) {
+      tags.push({ type: "contenidoAdulto", value: "Solo +18" });
+    }
     for (const demo of catalogState.demographics) {
       tags.push({ type: "demografia", value: demo });
     }
@@ -353,7 +375,9 @@
 
   function syncFilterUi() {
     const activeCount =
-      catalogState.demographics.size + catalogState.genres.size;
+      catalogState.demographics.size +
+      catalogState.genres.size +
+      (catalogState.onlyAdult ? 1 : 0);
 
     if (filterToggleButton) {
       filterToggleButton.classList.toggle("hasActiveFilters", activeCount > 0);
@@ -441,6 +465,8 @@
         checkbox.checked = catalogState.demographics.has(checkbox.value);
       } else if (checkbox.name === "genero") {
         checkbox.checked = catalogState.genres.has(checkbox.value);
+      } else if (checkbox.name === "contenidoAdulto") {
+        checkbox.checked = catalogState.onlyAdult;
       }
     }
   }
@@ -448,6 +474,7 @@
   function clearFilters({ clearSearch = false } = {}) {
     catalogState.demographics.clear();
     catalogState.genres.clear();
+    catalogState.onlyAdult = false;
     syncCheckboxesFromState();
     syncFilterUi();
 
@@ -534,6 +561,8 @@
         } else {
           catalogState.genres.delete(checkbox.value);
         }
+      } else if (checkbox.name === "contenidoAdulto") {
+        catalogState.onlyAdult = checkbox.checked;
       }
 
       syncFilterUi();
@@ -558,6 +587,8 @@
         catalogState.demographics.delete(filterValue);
       } else if (filterType === "genero") {
         catalogState.genres.delete(filterValue);
+      } else if (filterType === "contenidoAdulto") {
+        catalogState.onlyAdult = false;
       }
 
       syncCheckboxesFromState();

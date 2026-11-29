@@ -13,6 +13,7 @@ generos:
   - "Recuentos de la vida"
   - "Romance"
 portada: "gambarimasu-translations/v01"
+contenidoAdulto: true
 sinopsis: |
   ¿Quieres un baño? ¿Quieres una comida? ¿O tal vez un elfo?
 

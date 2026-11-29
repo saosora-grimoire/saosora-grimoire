@@ -10,6 +10,7 @@
     "autor" .autor
     "demografia" .demografia
     "generos" .generos
+    "contenidoAdulto" .contenidoAdulto
     "coverPath" .coverPath
     "url" .url
     "totalVolumenes" .totalVolumenes

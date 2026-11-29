@@ -129,6 +129,18 @@
         </button>
       </div>
 
+      {{- if $catalog.hasAdultContent -}}
+      <fieldset class="filterGroup">
+        <legend class="filterGroupLegend">Clasificación</legend>
+        <div class="filterOptions">
+          <label class="filterChip">
+            <input class="filterCheckbox" type="checkbox" name="contenidoAdulto" value="+18" />
+            <span class="filterChipLabel">Solo +18</span>
+          </label>
+        </div>
+      </fieldset>
+      {{- end -}}
+
       {{- if gt (len $catalog.demografias) 0 -}}
       <fieldset class="filterGroup">
         <legend class="filterGroupLegend">Demografía</legend>
@@ -204,6 +216,11 @@
                 decoding="async"
               />
             </picture>
+            {{- end -}}
+            {{- if $item.contenidoAdulto -}}
+            <span class="catalogAdultBadge">
+              +18<span class="visuallyHidden"> (Contenido adulto)</span>
+            </span>
             {{- end -}}
           </span>
           <span class="catalogCardMeta">
