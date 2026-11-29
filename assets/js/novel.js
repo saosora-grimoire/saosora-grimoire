@@ -147,7 +147,21 @@
     downloadModal.removeAttribute("data-closing");
 
     if (downloadModalTitle) {
-      downloadModalTitle.textContent = trigger.dataset.volumeLabel || "Volumen";
+      const volumeBase = trigger.dataset.volumeBase || "";
+      const volumeVariant = trigger.dataset.volumeVariant || "";
+
+      if (volumeBase && volumeVariant) {
+        const variantBadge = document.createElement("span");
+        variantBadge.className = "volumeVariantBadge modalVariantBadge";
+        variantBadge.textContent = volumeVariant;
+        downloadModalTitle.replaceChildren(
+          document.createTextNode(`${volumeBase} `),
+          variantBadge,
+        );
+      } else {
+        downloadModalTitle.textContent =
+          trigger.dataset.volumeLabel || volumeBase || "Volumen";
+      }
     }
     if (downloadModalGroup) {
       downloadModalGroup.textContent = trigger.dataset.groupName || "";

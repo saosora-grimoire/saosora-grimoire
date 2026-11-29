@@ -16,13 +16,21 @@ sinopsis: |
   Sinopsis de la novela.
 descargas:
   - grupo: "Nombre del Scan"
+    # Especificar slugGrupo explícito en kebab-case ASCII siempre que el nombre visible difiera
+    # de la carpeta en portadas/<id>/<slugGrupo>/ (p. ej. "Domen Translations" -> "gambarimasu-translations",
+    # "Vlady Pasos" -> "anime-y-traducciones", o nombres con "&", apóstrofos o tildes).
+    # slugGrupo: "nombre-del-scan"
     volumenes:
       - numero: 1
+        # variante: "Ex"              # Opcional: "+", "++", "Ex", "Parte 2 · ENG", "CHJ · B&N", etc.
+        # orden: 1.01                 # Opcional: clave decimal de orden para desempatar variantes del mismo numero
+        # sufijoPortada: "-ex"        # Opcional (con guion inicial): resuelve v01-ex (.avif/.jpg)
+        # archivoPortada: "v01-esp"   # Opcional (sin extensión): sustituye vXX/vXX.Y cuando cambia la base
         estado: "publicado"
         fechaActualizacion: "{{ now.Format "2006-01-02" }}"
         creditos:
           traductor: ""
-          grupo: "Nombre del Scan"
+          # grupo: "Nombre del Scan"  # Opcional: hereda descargas[].grupo si se omite
           maquetador: "Saosora"
         drive: ""
         mediafire: ""

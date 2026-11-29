@@ -321,7 +321,7 @@
   }
 
   .volumeTrigger.isUnpublished .volumeCover,
-  .volumeTrigger.isUnpublished .volumeNumber {
+  .volumeTrigger.isUnpublished .volumeHeading {
     opacity: 0.55;
   }
 
@@ -335,6 +335,14 @@
     padding-inline: var(--space1);
   }
 
+  .volumeHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    min-inline-size: 0;
+  }
+
   .volumeNumber {
     font-size: var(--textSm);
     font-weight: 600;
@@ -342,6 +350,22 @@
     color: var(--textPrimary);
     font-variant-numeric: tabular-nums;
     transition: color var(--durationFast) var(--easeOut);
+  }
+
+  .volumeVariantBadge {
+    display: inline-flex;
+    align-items: center;
+    max-inline-size: 100%;
+    padding-block: 0.0625rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radiusXs);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderDefault);
+    color: var(--textSecondary);
+    font-size: var(--textXs);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
   }
 
   .volumeStatusBadge {
@@ -525,11 +549,22 @@
   }
 
   .modalTitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space2);
     font-size: var(--textXl);
     font-weight: 700;
     line-height: var(--leadingSnug);
     color: var(--textPrimary);
     font-variant-numeric: tabular-nums;
+  }
+
+  .modalVariantBadge {
+    padding-block: 0.125rem;
+    padding-inline: var(--space2);
+    font-size: var(--textXs);
+    letter-spacing: 0.015em;
   }
 
   .modalSubtitle {
@@ -716,6 +751,7 @@
     .novelNote,
     .sortToggleButton,
     .volumeTrigger,
+    .volumeVariantBadge,
     .volumeStatusBadge,
     .detailsGrid,
     .genreTag,

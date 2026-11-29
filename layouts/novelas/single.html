@@ -3,18 +3,6 @@
   <link rel="stylesheet" href="{{ $novelCSS.Permalink }}" />
 {{- end -}}
 
-{{- define "head" -}}
-  {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
-  {{- $rawId := printf "%v" (.Params.id | default "") -}}
-  {{- $idClean := strings.TrimLeft "0" $rawId -}}
-  {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
-  {{- $heroCoverShort := strings.TrimLeft "/" (.Params.portada | default "") -}}
-  {{- if and (ne $coversBase "") (ne $novelId "") (ne $heroCoverShort "") -}}
-    {{- $heroCoverAvif := printf "%s/%s/%s.avif" $coversBase $novelId $heroCoverShort -}}
-    <link rel="preload" as="image" href="{{ $heroCoverAvif }}" type="image/avif" fetchpriority="high" />
-  {{- end -}}
-{{- end -}}
-
 {{- define "main" -}}
 {{- $novelsSprite := "img/svg/novelas.svg" | relURL -}}
 {{- $mainSprite := "img/svg/main.svg" | relURL -}}
@@ -24,7 +12,8 @@
 {{- $idClean := strings.TrimLeft "0" $rawId -}}
 {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
 
-{{- $heroCoverShort := strings.TrimLeft "/" (.Params.portada | default "") -}}
+{{- $heroCoverShort := strings.TrimLeft "/" (strings.TrimSpace (.Params.portada | default "")) -}}
+{{- $heroCoverShort = strings.TrimSuffix ".jpg" (strings.TrimSuffix ".avif" $heroCoverShort) -}}
 {{- $heroCoverPath := cond (and (ne $novelId "") (ne $heroCoverShort "")) (printf "%s/%s" $novelId $heroCoverShort) "" -}}
 {{- $heroCoverAvif := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.avif" $coversBase $heroCoverPath) "" -}}
 {{- $heroCoverJpg := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.jpg" $coversBase $heroCoverPath) "" -}}
@@ -134,13 +123,18 @@
     <div class="scanGroups">
       {{- range .Params.descargas -}}
         {{- $groupName := .grupo -}}
-        {{- $groupSlug := .slugGrupo | default ($groupName | urlize) -}}
+        {{- $defaultGroupSlug := replaceRE "^-+|-+$" "" (replaceRE "-+" "-" ($groupName | urlize)) -}}
+        {{- $groupSlug := strings.TrimLeft "/" (strings.TrimRight "/" (strings.TrimSpace (.slugGrupo | default $defaultGroupSlug))) -}}
         {{- $groupHeadingId := printf "scan-%s" $groupSlug -}}
 
         {{- $sortedVolumes := slice -}}
         {{- range .volumenes -}}
-          {{- $numStr := printf "%v" .numero -}}
-          {{- $sortKey := float $numStr -}}
+          {{- $numStr := printf "%v" (.numero | default 0) -}}
+          {{- $rawOrder := $numStr -}}
+          {{- if and (isset . "orden") (ne .orden nil) (ne (printf "%v" .orden) "") -}}
+            {{- $rawOrder = printf "%v" .orden -}}
+          {{- end -}}
+          {{- $sortKey := float $rawOrder -}}
           {{- $sortedVolumes = $sortedVolumes | append (merge . (dict "sortKey" $sortKey "numStr" $numStr)) -}}
         {{- end -}}
         {{- $sortedVolumes = sort $sortedVolumes "sortKey" "asc" -}}
@@ -154,14 +148,33 @@
             {{- $intStr := strings.TrimLeft "0" (index $parts 0) -}}
             {{- $intVal := cond (eq $intStr "") 0 (int $intStr) -}}
             {{- $volPadded := printf "%02d" $intVal -}}
-            {{- $volFile := printf "v%s" $volPadded -}}
+            {{- $volBaseFile := printf "v%s" $volPadded -}}
             {{- if gt (len $parts) 1 -}}
-              {{- $volFile = printf "v%s.%s" $volPadded (index $parts 1) -}}
+              {{- $volBaseFile = printf "v%s.%s" $volPadded (index $parts 1) -}}
             {{- end -}}
 
-            {{- $volCoverPath := cond (ne $novelId "") (printf "%s/%s/%s" $novelId $groupSlug $volFile) "" -}}
+            {{- $coverSuffix := strings.TrimSpace (.sufijoPortada | default "") -}}
+            {{- $customFile := strings.TrimLeft "/" (strings.TrimSpace (.archivoPortada | default "")) -}}
+            {{- $customFile = strings.TrimSuffix ".jpg" (strings.TrimSuffix ".avif" $customFile) -}}
+            {{- $volFile := cond (ne $customFile "") $customFile (printf "%s%s" $volBaseFile $coverSuffix) -}}
+
+            {{- $volCoverPath := cond (and (ne $novelId "") (ne $groupSlug "") (ne $volFile "")) (printf "%s/%s/%s" $novelId $groupSlug $volFile) "" -}}
             {{- $volCoverAvif := cond (and (ne $coversBase "") (ne $volCoverPath "")) (printf "%s/%s.avif" $coversBase $volCoverPath) "" -}}
             {{- $volCoverJpg := cond (and (ne $coversBase "") (ne $volCoverPath "")) (printf "%s/%s.jpg" $coversBase $volCoverPath) "" -}}
+
+            {{- $variant := strings.TrimSpace (.variante | default (.etiqueta | default "")) -}}
+            {{- $isAttachedVariant := hasPrefix $variant "+" -}}
+            {{- $cardNumberText := cond $isAttachedVariant (printf "Vol. %s%s" .numStr $variant) (printf "Vol. %s" .numStr) -}}
+            {{- $modalBaseText := cond $isAttachedVariant (printf "Volumen %s%s" .numStr $variant) (printf "Volumen %s" .numStr) -}}
+            {{- $modalVariantText := cond $isAttachedVariant "" $variant -}}
+            {{- $fullVolumeLabel := $modalBaseText -}}
+            {{- if ne $modalVariantText "" -}}
+              {{- if or (eq (lower $modalVariantText) "ex") (hasPrefix $modalVariantText "(") -}}
+                {{- $fullVolumeLabel = printf "%s %s" $modalBaseText $modalVariantText -}}
+              {{- else -}}
+                {{- $fullVolumeLabel = printf "%s (%s)" $modalBaseText $modalVariantText -}}
+              {{- end -}}
+            {{- end -}}
 
             {{- $statusLower := lower (.estado | default "publicado") -}}
             {{- $isPublished := eq $statusLower "publicado" -}}
@@ -184,7 +197,9 @@
               type="button"
               class="volumeTrigger{{ if $isPublished }} pressable{{ else }} isUnpublished{{ end }}"
               {{- if $isPublished }}
-              data-volume-label="Volumen {{ .numStr }}"
+              data-volume-base="{{ $modalBaseText }}"
+              data-volume-variant="{{ $modalVariantText }}"
+              data-volume-label="{{ $fullVolumeLabel }}"
               data-group-name="{{ $groupName }}"
               data-updated="{{ $isoDate }}"
               data-updated-label="{{ $formattedDate }}"
@@ -193,10 +208,10 @@
               data-typesetter="{{ $typesetter }}"
               data-drive="{{ .drive | default "" }}"
               data-mediafire="{{ .mediafire | default "" }}"
-              aria-label="Descargar Volumen {{ .numStr }} de {{ $groupName }}"
+              aria-label="Descargar {{ $fullVolumeLabel }} de {{ $groupName }}"
               {{- else }}
               disabled
-              aria-label="Volumen {{ .numStr }} de {{ $groupName }}, no publicado"
+              aria-label="{{ $fullVolumeLabel }} de {{ $groupName }}, no publicado"
               {{- end }}
             >
               {{- if and (ne $volCoverAvif "") (ne $volCoverJpg "") -}}
@@ -223,7 +238,12 @@
               {{- end -}}
 
               <span class="volumeCaption">
-                <span class="volumeNumber">Vol. {{ .numStr }}</span>
+                <span class="volumeHeading">
+                  <span class="volumeNumber">{{ $cardNumberText }}</span>
+                  {{- with $modalVariantText }}
+                  <span class="volumeVariantBadge">{{ . }}</span>
+                  {{- end }}
+                </span>
                 {{- if not $isPublished -}}
                 <span class="volumeStatusBadge">No publicado</span>
                 {{- end -}}
