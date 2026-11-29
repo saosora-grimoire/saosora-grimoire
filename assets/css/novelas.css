@@ -693,29 +693,6 @@
     overflow: hidden;
   }
 
-  .catalogAdultBadge {
-    position: absolute;
-    inset-block-start: var(--space2);
-    inset-inline-end: var(--space2);
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding-block: 0.125rem;
-    padding-inline: 0.4375rem;
-    border-radius: var(--radiusXs);
-    background-color: light-dark(rgb(185 28 28 / 0.92), rgb(153 27 27 / 0.92));
-    border: 1px solid rgb(255 255 255 / 0.28);
-    box-shadow: var(--shadowXs);
-    color: #ffffff;
-    font-family: var(--fontMono);
-    font-size: var(--textXs);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
-    pointer-events: none;
-  }
-
   .coverFrame picture,
   .coverImage {
     inline-size: 100%;
@@ -762,6 +739,24 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .catalogAdultBadge {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    margin-block-start: var(--space1);
+    padding-block: 0.125rem;
+    padding-inline: var(--space2);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorDangerSoft);
+    border: 1px solid var(--colorDangerBorder);
+    color: var(--colorDanger);
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -960,7 +955,6 @@
       background-color: Canvas;
       color: CanvasText;
       border: 1px solid CanvasText;
-      box-shadow: none;
     }
 
     .paginationTab[aria-current="page"],

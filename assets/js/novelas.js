@@ -182,19 +182,6 @@
       coverFrame.append(picture);
     }
 
-    if (item.contenidoAdulto) {
-      const adultBadge = document.createElement("span");
-      adultBadge.className = "catalogAdultBadge";
-      adultBadge.textContent = "+18";
-
-      const hiddenNote = document.createElement("span");
-      hiddenNote.className = "visuallyHidden";
-      hiddenNote.textContent = " (Contenido adulto)";
-      adultBadge.append(hiddenNote);
-
-      coverFrame.append(adultBadge);
-    }
-
     const meta = document.createElement("span");
     meta.className = "catalogCardMeta";
 
@@ -208,6 +195,19 @@
       author.className = "catalogCardAuthor textSecondary";
       author.textContent = item.autor;
       meta.append(author);
+    }
+
+    if (item.contenidoAdulto) {
+      const adultBadge = document.createElement("span");
+      adultBadge.className = "catalogAdultBadge";
+      adultBadge.textContent = "+18";
+
+      const hiddenNote = document.createElement("span");
+      hiddenNote.className = "visuallyHidden";
+      hiddenNote.textContent = " (Contenido adulto)";
+      adultBadge.append(hiddenNote);
+
+      meta.append(adultBadge);
     }
 
     link.append(coverFrame, meta);

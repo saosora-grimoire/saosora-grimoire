@@ -4,8 +4,6 @@
     --colorPatreonSoft: light-dark(rgb(255 66 77 / 0.11), rgb(255 92 102 / 0.16));
     --colorPatreonHoverBg: light-dark(rgb(255 66 77 / 0.17), rgb(255 92 102 / 0.24));
     --colorPatreonBorder: light-dark(rgb(198 32 47 / 0.32), rgb(255 122 133 / 0.38));
-    --colorDangerSoft: light-dark(rgb(185 28 28 / 0.11), rgb(248 113 113 / 0.16));
-    --colorDangerBorder: light-dark(rgb(185 28 28 / 0.32), rgb(248 113 113 / 0.38));
   }
 
   /* Bloqueo de scroll cuando la modal de descarga está abierta (respaldado por scrollbar-gutter: stable en :root) */
