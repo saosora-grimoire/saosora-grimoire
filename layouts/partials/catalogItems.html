@@ -1,0 +1,94 @@
+{{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+{{- $items := slice -}}
+{{- $demoSet := dict -}}
+{{- $genreSet := dict -}}
+
+{{- range .RegularPages -}}
+  {{- $rawId := printf "%v" (.Params.id | default "") -}}
+  {{- $idClean := strings.TrimLeft "0" $rawId -}}
+  {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
+
+  {{- $heroCoverShort := strings.TrimLeft "/" (strings.TrimSpace (.Params.portada | default "")) -}}
+  {{- $heroCoverShort = strings.TrimSuffix ".jpg" (strings.TrimSuffix ".avif" $heroCoverShort) -}}
+  {{- $coverPath := cond (and (ne $novelId "") (ne $heroCoverShort "")) (printf "%s/%s" $novelId $heroCoverShort) "" -}}
+
+  {{- $demografiaRaw := strings.TrimSpace (.Params.demografia | default "") -}}
+  {{- $demografia := "" -}}
+  {{- if ne $demografiaRaw "" -}}
+    {{- $demografia = strings.TrimSpace (index (split $demografiaRaw "(") 0) -}}
+    {{- if ne $demografia "" -}}
+      {{- $demoSet = merge $demoSet (dict $demografia true) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $cleanGenres := slice -}}
+  {{- range (.Params.generos | default (slice)) -}}
+    {{- $genre := strings.TrimSpace (printf "%v" .) -}}
+    {{- if ne $genre "" -}}
+      {{- $cleanGenres = $cleanGenres | append $genre -}}
+      {{- $genreSet = merge $genreSet (dict $genre true) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $publishedCount := 0 -}}
+  {{- $latestDate := "" -}}
+  {{- range (.Params.descargas | default (slice)) -}}
+    {{- range (.volumenes | default (slice)) -}}
+      {{- $statusLower := lower (strings.TrimSpace (.estado | default "publicado")) -}}
+      {{- if eq $statusLower "publicado" -}}
+        {{- $publishedCount = add $publishedCount 1 -}}
+        {{- with .fechaActualizacion -}}
+          {{- $isoDate := (time.AsTime .).Format "2006-01-02" -}}
+          {{- if gt $isoDate $latestDate -}}
+            {{- $latestDate = $isoDate -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $items = $items | append (dict
+    "id" $novelId
+    "transitionName" (printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)))
+    "title" .Title
+    "sortTitle" (lower .Title)
+    "nombreJapones" (strings.TrimSpace (.Params.nombreJapones | default ""))
+    "nombreIngles" (strings.TrimSpace (.Params.nombreIngles | default ""))
+    "autor" (strings.TrimSpace (.Params.autor | default ""))
+    "demografia" $demografia
+    "generos" $cleanGenres
+    "coverPath" $coverPath
+    "url" .RelPermalink
+    "totalVolumenes" $publishedCount
+    "fechaReciente" $latestDate
+  ) -}}
+{{- end -}}
+
+{{- $sortedItems := sort $items "sortTitle" "asc" -}}
+
+{{- $demoList := slice -}}
+{{- range $name, $_ := $demoSet -}}
+  {{- $demoList = $demoList | append (dict "label" $name "sortKey" (lower $name)) -}}
+{{- end -}}
+{{- $sortedDemoMaps := sort $demoList "sortKey" "asc" -}}
+{{- $demografias := slice -}}
+{{- range $sortedDemoMaps -}}
+  {{- $demografias = $demografias | append .label -}}
+{{- end -}}
+
+{{- $genreList := slice -}}
+{{- range $name, $_ := $genreSet -}}
+  {{- $genreList = $genreList | append (dict "label" $name "sortKey" (lower $name)) -}}
+{{- end -}}
+{{- $sortedGenreMaps := sort $genreList "sortKey" "asc" -}}
+{{- $generos := slice -}}
+{{- range $sortedGenreMaps -}}
+  {{- $generos = $generos | append .label -}}
+{{- end -}}
+
+{{- return (dict
+  "coversBaseURL" $coversBase
+  "items" $sortedItems
+  "demografias" $demografias
+  "generos" $generos
+) -}}

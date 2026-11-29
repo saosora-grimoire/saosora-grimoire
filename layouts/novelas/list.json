@@ -1,0 +1,19 @@
+{{- $catalog := partialCached "catalogItems.html" . "novelas-catalog" -}}
+{{- $jsonItems := slice -}}
+{{- range $catalog.items -}}
+  {{- $jsonItems = $jsonItems | append (dict
+    "id" .id
+    "transitionName" .transitionName
+    "title" .title
+    "nombreJapones" .nombreJapones
+    "nombreIngles" .nombreIngles
+    "autor" .autor
+    "demografia" .demografia
+    "generos" .generos
+    "coverPath" .coverPath
+    "url" .url
+    "totalVolumenes" .totalVolumenes
+    "fechaReciente" .fechaReciente
+  ) -}}
+{{- end -}}
+{{- dict "coversBaseURL" $catalog.coversBaseURL "items" $jsonItems | jsonify -}}

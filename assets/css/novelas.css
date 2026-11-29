@@ -1,0 +1,941 @@
+@layer components {
+  .catalogPage {
+    container: catalogPage / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space5);
+    padding-block-start: clamp(var(--space3), 2.5vw, var(--space6));
+  }
+
+  /* ========================================================================
+     1. Cabecera del catálogo
+     ======================================================================== */
+  .catalogHeader {
+    display: grid;
+    gap: var(--space2);
+  }
+
+  .catalogTitleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space3);
+  }
+
+  .catalogTitle {
+    font-size: var(--text3xl);
+    font-weight: 700;
+    line-height: var(--leadingTight);
+    letter-spacing: var(--trackingDisplay);
+    color: var(--textPrimary);
+  }
+
+  .catalogCountBadge {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .catalogSummary {
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========================================================================
+     2. Barra de búsqueda, filtros y ordenamiento
+     ======================================================================== */
+  .catalogToolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space3);
+  }
+
+  .catalogSearch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+  }
+
+  .catalogSearchIcon {
+    position: absolute;
+    inset-inline-start: var(--space4);
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--textTertiary);
+    pointer-events: none;
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  .catalogSearch:focus-within .catalogSearchIcon {
+    color: var(--colorAccent);
+  }
+
+  .catalogSearchInput {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline-start: 2.75rem;
+    padding-inline-end: 2.75rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    color: var(--textPrimary);
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+    transition:
+      border-color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut);
+  }
+
+  .catalogSearchInput::placeholder {
+    color: var(--textTertiary);
+  }
+
+  .catalogSearchInput::-webkit-search-decoration,
+  .catalogSearchInput::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .catalogSearchInput:focus-visible {
+    outline: 2px solid var(--colorAccent);
+    outline-offset: 2px;
+    border-color: var(--colorAccent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .catalogSearchInput:hover {
+      border-color: var(--borderStrong);
+    }
+  }
+
+  .catalogSearchClear {
+    position: absolute;
+    inset-inline-end: 0.375rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--radiusFull);
+    color: var(--textTertiary);
+    transition:
+      color var(--durationFast) var(--easeOut),
+      background-color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .catalogSearchClear:hover {
+      color: var(--textPrimary);
+      background-color: var(--bgHover);
+    }
+  }
+
+  .catalogToolbarActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space2);
+    flex: 0 1 auto;
+  }
+
+  .filterToggleButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline: var(--space4);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    color: var(--textPrimary);
+    font-size: var(--textSm);
+    font-weight: 600;
+    letter-spacing: var(--trackingUi);
+    white-space: nowrap;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .filterToggleButton[aria-expanded="true"],
+  .filterToggleButton.hasActiveFilters {
+    border-color: var(--colorAccentBorder);
+    background-color: var(--colorAccentSoft);
+    color: var(--colorAccent);
+  }
+
+  .filterToggleIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .filterActiveCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.375rem;
+    block-size: 1.375rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccent);
+    color: var(--colorOnAccent);
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filterToggleButton:hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderStrong);
+      box-shadow: var(--shadowSm);
+    }
+
+    .filterToggleButton.hasActiveFilters:hover {
+      background-color: var(--colorAccentSoft);
+      border-color: var(--colorAccent);
+    }
+  }
+
+  /* Selector de ordenamiento */
+  .sortControl {
+    interpolate-size: allow-keywords;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-inline-start: var(--space3);
+    padding-inline-end: var(--space1);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    transition:
+      border-color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sortControl:hover {
+      border-color: var(--borderStrong);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .sortControl:focus-within {
+    border-color: var(--colorAccent);
+  }
+
+  .sortLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--textSecondary);
+    font-size: var(--textSm);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .sortControlIcon {
+    inline-size: 1.0625rem;
+    block-size: 1.0625rem;
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .sortSelect {
+    min-block-size: 2.375rem;
+    padding-block: 0.25rem;
+    padding-inline-start: var(--space2);
+    padding-inline-end: var(--space3);
+    border: 0;
+    border-radius: var(--radiusFull);
+    background-color: transparent;
+    color: var(--textPrimary);
+    font-size: var(--textSm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sortSelect:focus-visible {
+    outline: 2px solid var(--colorAccent);
+    outline-offset: 2px;
+  }
+
+  .sortSelect option {
+    background-color: var(--bgElevated);
+    color: var(--textPrimary);
+  }
+
+  @supports (appearance: base-select) {
+    .sortSelect,
+    .sortSelect::picker(select) {
+      appearance: base-select;
+    }
+
+    .sortSelect {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space2);
+    }
+
+    .sortSelect::picker-icon {
+      color: var(--textSecondary);
+      transition: transform var(--durationFast) var(--easeOut);
+    }
+
+    .sortSelect:open::picker-icon {
+      transform: rotate(180deg);
+    }
+
+    .sortSelect::picker(select) {
+      margin-block-start: var(--space2);
+      padding: var(--space2);
+      border-radius: var(--radiusLg);
+      background-color: var(--bgElevated);
+      color: var(--textPrimary);
+      border: 1px solid var(--glassOuterBorder);
+      box-shadow: var(--shadowLg);
+      min-inline-size: max(anchor-size(width), 13rem);
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+      transition-property: display, overlay, opacity, transform;
+      transition-duration: var(--durationFast);
+      transition-timing-function: var(--easeOut);
+      transition-behavior: allow-discrete;
+    }
+
+    .sortSelect:open::picker(select) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+      .sortSelect:open::picker(select) {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.97);
+      }
+    }
+
+    .sortSelect option {
+      display: flex;
+      align-items: center;
+      gap: var(--space2);
+      min-block-size: 2.375rem;
+      padding-block: var(--space1);
+      padding-inline: var(--space3);
+      border-radius: var(--radiusSm);
+      background-color: transparent;
+      color: var(--textPrimary);
+      font-size: var(--textSm);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sortSelect option:checked {
+      background-color: var(--colorAccentSoft);
+      color: var(--colorAccent);
+      font-weight: 600;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sortSelect option:hover {
+        background-color: var(--bgHover);
+      }
+    }
+  }
+
+  /* ========================================================================
+     3. Panel popover de filtros (Liquid Glass + Anchor Positioning progresivo)
+     ======================================================================== */
+  @supports not selector(:popover-open) {
+    .filterPanel[popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .filterPanel {
+    inline-size: min(calc(100dvw - var(--gutter) * 2), 32rem);
+    max-block-size: min(72dvh, 34rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: auto;
+    padding: var(--space5);
+    border-radius: var(--radiusXl);
+    background-color: var(--glassBgStrong);
+    color: var(--textPrimary);
+    border: 1px solid var(--glassOuterBorder);
+    box-shadow: var(--glassHighlight), var(--shadowLg);
+    backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
+    -webkit-backdrop-filter: blur(var(--glassBlur))
+      saturate(var(--glassSaturate));
+    transform-origin: top center;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: var(--durationFast);
+    transition-timing-function: var(--easeOut);
+    transition-behavior: allow-discrete;
+  }
+
+  @supports (position-area: block-end) {
+    .filterPanel {
+      inset: auto;
+      margin: 0;
+      margin-block-start: var(--space2);
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  @supports (corner-shape: squircle) {
+    .filterPanel {
+      corner-shape: squircle;
+    }
+  }
+
+  .filterPanel:where(:popover-open, .\:popover-open) {
+    display: grid;
+    gap: var(--space4);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    .filterPanel:where(:popover-open, .\:popover-open) {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+  }
+
+  .filterPanel::backdrop {
+    background-color: transparent;
+  }
+
+  .filterPanelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space3);
+    padding-block-end: var(--space3);
+    border-block-end: 1px solid var(--borderSubtle);
+  }
+
+  .filterPanelTitle {
+    font-size: var(--textLg);
+    font-weight: 700;
+    color: var(--textPrimary);
+  }
+
+  .filterResetButton {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSubtle);
+    color: var(--textPrimary);
+    font-size: var(--textXs);
+    font-weight: 600;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filterResetButton:hover {
+      background-color: var(--bgHover);
+    }
+  }
+
+  .filterGroup {
+    display: grid;
+    gap: var(--space2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .filterGroupLegend {
+    padding: 0;
+    margin-block-end: var(--space1);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+    color: var(--textTertiary);
+  }
+
+  .filterGroupHint {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+
+  .filterOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space2);
+  }
+
+  .filterChip {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .filterCheckbox {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .filterChipLabel {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.125rem;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    color: var(--textSecondary);
+    font-size: var(--textXs);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .filterChip:active .filterChipLabel {
+    transform: scale(0.97);
+  }
+
+  .filterCheckbox:checked + .filterChipLabel {
+    background-color: var(--colorAccentSoft);
+    border-color: var(--colorAccent);
+    color: var(--colorAccent);
+  }
+
+  .filterCheckbox:focus-visible + .filterChipLabel {
+    outline: 2px solid var(--colorAccent);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filterChipLabel:hover {
+      border-color: var(--borderStrong);
+      color: var(--textPrimary);
+    }
+
+    .filterCheckbox:checked + .filterChipLabel:hover {
+      border-color: var(--colorAccentHover);
+      color: var(--colorAccentHover);
+    }
+  }
+
+  .filterPanelFooter {
+    display: flex;
+    justify-content: flex-end;
+    padding-block-start: var(--space2);
+    border-block-start: 1px solid var(--borderSubtle);
+  }
+
+  .filterDoneButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.5rem;
+    padding-inline: var(--space5);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccent);
+    color: var(--colorOnAccent);
+    font-size: var(--textSm);
+    font-weight: 600;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filterDoneButton:hover {
+      background-color: var(--colorAccentHover);
+    }
+  }
+
+  /* Barra de filtros activos bajo la barra de controles */
+  .activeFiltersBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space2);
+  }
+
+  .activeFilterTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: 2rem;
+    padding-block: 0.1875rem;
+    padding-inline-start: var(--space3);
+    padding-inline-end: var(--space2);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-size: var(--textXs);
+    font-weight: 600;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .activeFilterTag:hover {
+      border-color: var(--colorAccent);
+    }
+  }
+
+  .activeFilterRemoveIcon {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    flex: none;
+  }
+
+  /* ========================================================================
+     4. Cuadrícula de novelas (2 en pequeñas / 4 en grandes)
+     ======================================================================== */
+  .catalogSection {
+    container: catalogSection / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space6);
+  }
+
+  .catalogGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space3);
+  }
+
+  @container catalogSection (inline-size >= 52rem) {
+    .catalogGrid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space4);
+    }
+  }
+
+  .catalogCard {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .catalogCardLink {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    gap: var(--space3);
+    inline-size: 100%;
+    padding: var(--space3);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    text-decoration: none;
+    transition:
+      border-color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .coverFrame {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1 / 1.43;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderSubtle);
+    overflow: hidden;
+  }
+
+  .coverFrame picture,
+  .coverImage {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .coverImage {
+    display: block;
+    object-fit: cover;
+  }
+
+  @supports (corner-shape: squircle) {
+    .catalogCardLink,
+    .coverFrame {
+      corner-shape: squircle;
+    }
+  }
+
+  .catalogCardMeta {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+    min-inline-size: 0;
+    padding-inline: var(--space1);
+  }
+
+  .catalogCardTitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--textSm);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    overflow-wrap: break-word;
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  .catalogCardAuthor {
+    font-size: var(--textXs);
+    line-height: var(--leadingNormal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .catalogCardLink:hover {
+      border-color: var(--colorAccentBorder);
+      box-shadow: var(--shadowMd);
+    }
+
+    .catalogCardLink:hover .catalogCardTitle {
+      color: var(--colorAccent);
+    }
+  }
+
+  /* ========================================================================
+     5. Estado vacío sin resultados
+     ======================================================================== */
+  .catalogEmpty {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space3);
+    padding: clamp(var(--space6), 6vw, var(--space8)) var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px dashed var(--borderDefault);
+  }
+
+  .catalogEmptyIcon {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    color: var(--textTertiary);
+  }
+
+  .catalogEmptyTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    color: var(--textPrimary);
+  }
+
+  .catalogEmptyText {
+    max-inline-size: 42ch;
+    font-size: var(--textSm);
+  }
+
+  .catalogResetButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.75rem;
+    margin-block-start: var(--space1);
+    padding-inline: var(--space5);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccent);
+    color: var(--colorOnAccent);
+    font-size: var(--textSm);
+    font-weight: 600;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .catalogResetButton:hover {
+      background-color: var(--colorAccentHover);
+    }
+  }
+
+  /* ========================================================================
+     6. Pestañas / paginación del catálogo (máx. 20 por pestaña)
+     ======================================================================== */
+  .catalogPagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    padding-block-start: var(--space2);
+  }
+
+  .paginationTabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space1);
+  }
+
+  .paginationButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    color: var(--textSecondary);
+    font-size: var(--textSm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .paginationArrow {
+    padding-inline: 0;
+  }
+
+  .paginationIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+  }
+
+  .paginationTab[aria-current="page"] {
+    background-color: var(--colorAccentSoft);
+    border-color: var(--colorAccent);
+    color: var(--colorAccent);
+    box-shadow: none;
+  }
+
+  .paginationButton:disabled {
+    opacity: 0.45;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .paginationButton:not(:disabled, [aria-current="page"]):hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderStrong);
+      color: var(--textPrimary);
+    }
+  }
+
+  /* ========================================================================
+     7. Accesibilidad y preferencias de sistema
+     ======================================================================== */
+  @media (pointer: coarse) {
+    .catalogSearchClear,
+    .filterChipLabel,
+    .filterResetButton,
+    .activeFilterTag,
+    .paginationButton {
+      min-block-size: 2.75rem;
+    }
+
+    .catalogSearchClear,
+    .paginationButton {
+      min-inline-size: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .filterPanel {
+      background-color: var(--bgElevated);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .catalogCover {
+      view-transition-name: none !important;
+    }
+
+    .filterPanel,
+    .sortSelect::picker(select),
+    .sortSelect::picker-icon {
+      transform: none;
+      transition: opacity 120ms ease;
+    }
+
+    @starting-style {
+      .filterPanel:where(:popover-open, .\:popover-open),
+      .sortSelect:open::picker(select) {
+        opacity: 0;
+        transform: none;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .filterPanel {
+      background-color: Canvas;
+      border: 1px solid CanvasText;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .paginationTab[aria-current="page"],
+    .filterCheckbox:checked + .filterChipLabel {
+      outline: 2px solid Highlight;
+    }
+  }
+}

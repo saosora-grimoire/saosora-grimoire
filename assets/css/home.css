@@ -378,16 +378,10 @@
     overflow: hidden;
   }
 
-  .novelAuthor,
-  .novelVolumes {
+  .novelAuthor {
     min-inline-size: 0;
     font-size: var(--textSm);
     line-height: var(--leadingNormal);
-  }
-
-  .novelVolumes {
-    font-family: var(--fontMono);
-    font-size: var(--textXs);
   }
 
   @container homeSection (inline-size >= 28rem) {

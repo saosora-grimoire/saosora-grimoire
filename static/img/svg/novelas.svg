@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="iconSearch" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.75" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m16 16 4.25 4.25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="iconFilter" viewBox="0 0 24 24">
+      <path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="9" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="18" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+
+    <symbol id="iconClear" viewBox="0 0 24 24">
+      <path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="iconSort" viewBox="0 0 24 24">
+      <path d="M7 5v14M7 19l-3.25-3.25M7 19l3.25-3.25M17 19V5M17 5l-3.25 3.25M17 5l3.25 3.25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="iconChevronLeft" viewBox="0 0 24 24">
+      <path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="iconChevronRight" viewBox="0 0 24 24">
+      <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="iconEmptySearch" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m15.5 15.5 4.5 4.5M8.5 8.5l4 4M12.5 8.5l-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>

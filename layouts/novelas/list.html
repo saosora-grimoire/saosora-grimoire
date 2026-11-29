@@ -1,0 +1,282 @@
+{{- define "css" -}}
+  {{- $novelasCSS := resources.Get "css/novelas.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $novelasCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "head" -}}
+  {{- $catalog := partialCached "catalogItems.html" . "novelas-catalog" -}}
+  {{- $coversBase := $catalog.coversBaseURL -}}
+  {{- $coversOrigin := $coversBase -}}
+  {{- with urls.Parse $coversBase -}}
+    {{- if .Scheme -}}
+      {{- $coversOrigin = printf "%s://%s" .Scheme .Host -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne $coversOrigin "" -}}
+    <link rel="preconnect" href="{{ $coversOrigin }}" />
+  {{- end -}}
+  {{- with index $catalog.items 0 -}}
+    {{- if and (ne $coversBase "") (ne .coverPath "") -}}
+      {{- $firstCoverAvif := printf "%s/%s.avif" $coversBase .coverPath -}}
+      <link rel="preload" as="image" href="{{ $firstCoverAvif }}" type="image/avif" fetchpriority="high" />
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- define "main" -}}
+{{- $catalog := partialCached "catalogItems.html" . "novelas-catalog" -}}
+{{- $novelsSprite := "img/svg/novelas.svg" | relURL -}}
+{{- $coversBase := $catalog.coversBaseURL -}}
+{{- $jsonOutput := .OutputFormats.Get "json" -}}
+{{- $jsonUrl := cond (ne $jsonOutput nil) $jsonOutput.RelPermalink ("/novelas/index.json" | relURL) -}}
+{{- $pageSize := 20 -}}
+{{- $items := $catalog.items -}}
+{{- $totalCount := len $items -}}
+{{- $initialShown := cond (gt $totalCount $pageSize) $pageSize $totalCount -}}
+{{- $totalPages := cond (eq $totalCount 0) 1 (div (add $totalCount (sub $pageSize 1)) $pageSize) -}}
+
+<div
+  class="containerLayout catalogPage"
+  data-json-url="{{ $jsonUrl }}"
+  data-covers-base="{{ $coversBase }}"
+  data-sprite-url="{{ $novelsSprite }}"
+  data-page-size="{{ $pageSize }}"
+>
+  <header class="catalogHeader">
+    <div class="catalogTitleRow">
+      <h1 class="catalogTitle">{{ .Title }}</h1>
+      <span id="catalogCountBadge" class="catalogCountBadge">{{ $totalCount }} obras</span>
+    </div>
+    <p id="catalogSummary" class="catalogSummary textSecondary">
+      {{- if gt $totalCount 0 -}}
+      Mostrando 1–{{ $initialShown }} de {{ $totalCount }} novelas
+      {{- else -}}
+      No hay novelas registradas en el catálogo.
+      {{- end -}}
+    </p>
+  </header>
+
+  <section class="catalogToolbar" aria-label="Controles del catálogo">
+    <search class="catalogSearch">
+      <label class="visuallyHidden" for="catalogSearchInput">
+        Buscar novela por nombre en japonés o inglés
+      </label>
+      <svg class="catalogSearchIcon" width="18" height="18" aria-hidden="true">
+        <use href="{{ $novelsSprite }}#iconSearch"></use>
+      </svg>
+      <input
+        id="catalogSearchInput"
+        class="catalogSearchInput"
+        type="search"
+        placeholder="Buscar por nombre en japonés o inglés…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button
+        type="button"
+        id="catalogSearchClear"
+        class="catalogSearchClear pressable"
+        aria-label="Limpiar búsqueda"
+        hidden
+      >
+        <svg class="iconSvg" width="16" height="16" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconClear"></use>
+        </svg>
+      </button>
+    </search>
+
+    <div class="catalogToolbarActions">
+      <button
+        type="button"
+        id="filterToggleButton"
+        class="filterToggleButton pressable"
+        popovertarget="filterPanel"
+        popovertargetaction="toggle"
+        aria-controls="filterPanel"
+        aria-expanded="false"
+      >
+        <svg class="filterToggleIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconFilter"></use>
+        </svg>
+        <span>Filtros</span>
+        <span id="filterActiveCount" class="filterActiveCount" hidden>0</span>
+      </button>
+
+      <div class="sortControl">
+        <label class="sortLabel" for="sortSelect">
+          <svg class="sortControlIcon" width="17" height="17" aria-hidden="true">
+            <use href="{{ $novelsSprite }}#iconSort"></use>
+          </svg>
+          <span class="sortLabelText">Orden</span>
+        </label>
+        <select id="sortSelect" class="sortSelect" name="orden">
+          <button>
+            <selectedcontent></selectedcontent>
+          </button>
+          <option value="titleAsc" selected>Nombre (A–Z)</option>
+          <option value="titleDesc">Nombre (Z–A)</option>
+          <option value="recentDesc">Volumen más reciente</option>
+          <option value="volumesDesc">Más volúmenes</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="filterPanel" class="filterPanel" popover="auto" role="region" aria-label="Filtrar catálogo">
+      <div class="filterPanelHeader">
+        <h2 class="filterPanelTitle">Filtros</h2>
+        <button type="button" id="filterResetButton" class="filterResetButton pressable" hidden>
+          Limpiar filtros
+        </button>
+      </div>
+
+      {{- if gt (len $catalog.demografias) 0 -}}
+      <fieldset class="filterGroup">
+        <legend class="filterGroupLegend">Demografía</legend>
+        <div class="filterOptions">
+          {{- range $catalog.demografias }}
+          <label class="filterChip">
+            <input class="filterCheckbox" type="checkbox" name="demografia" value="{{ . }}" />
+            <span class="filterChipLabel">{{ . }}</span>
+          </label>
+          {{- end }}
+        </div>
+      </fieldset>
+      {{- end -}}
+
+      {{- if gt (len $catalog.generos) 0 -}}
+      <fieldset class="filterGroup">
+        <legend class="filterGroupLegend">
+          Géneros <span class="filterGroupHint">(coinciden todos)</span>
+        </legend>
+        <div class="filterOptions">
+          {{- range $catalog.generos }}
+          <label class="filterChip">
+            <input class="filterCheckbox" type="checkbox" name="genero" value="{{ . }}" />
+            <span class="filterChipLabel">{{ . }}</span>
+          </label>
+          {{- end }}
+        </div>
+      </fieldset>
+      {{- end -}}
+
+      <div class="filterPanelFooter">
+        <button
+          type="button"
+          id="filterDoneButton"
+          class="filterDoneButton pressable"
+          popovertarget="filterPanel"
+          popovertargetaction="hide"
+        >
+          Listo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div id="activeFiltersBar" class="activeFiltersBar" aria-label="Filtros activos" hidden></div>
+
+  <p id="catalogStatus" class="visuallyHidden" role="status"></p>
+
+  <section id="catalogSection" class="catalogSection" aria-labelledby="catalogGridHeading">
+    <h2 id="catalogGridHeading" class="visuallyHidden">Listado de novelas</h2>
+
+    <div id="catalogGrid" class="catalogGrid">
+      {{- range $index, $item := (first $pageSize $items) -}}
+        {{- $coverAvif := cond (and (ne $coversBase "") (ne $item.coverPath "")) (printf "%s/%s.avif" $coversBase $item.coverPath) "" -}}
+        {{- $coverJpg := cond (and (ne $coversBase "") (ne $item.coverPath "")) (printf "%s/%s.jpg" $coversBase $item.coverPath) "" -}}
+      <article class="catalogCard">
+        <a class="catalogCardLink pressable" href="{{ $item.url }}">
+          <span class="coverFrame catalogCover" style="view-transition-name: {{ $item.transitionName }};">
+            {{- if and (ne $coverAvif "") (ne $coverJpg "") -}}
+            <picture>
+              <source srcset="{{ $coverAvif }}" type="image/avif" />
+              <img
+                class="coverImage"
+                src="{{ $coverJpg }}"
+                alt="Portada de {{ $item.title }}"
+                width="300"
+                height="429"
+                {{- if lt $index 2 }}
+                fetchpriority="high"
+                {{- else if ge $index 4 }}
+                loading="lazy"
+                {{- end }}
+                decoding="async"
+              />
+            </picture>
+            {{- end -}}
+          </span>
+          <span class="catalogCardMeta">
+            <span class="catalogCardTitle">{{ $item.title }}</span>
+            {{- with $item.autor }}
+            <span class="catalogCardAuthor textSecondary">{{ . }}</span>
+            {{- end }}
+          </span>
+        </a>
+      </article>
+      {{- end -}}
+    </div>
+
+    <div id="catalogEmpty" class="catalogEmpty" hidden>
+      <svg class="catalogEmptyIcon" width="36" height="36" aria-hidden="true">
+        <use href="{{ $novelsSprite }}#iconEmptySearch"></use>
+      </svg>
+      <p class="catalogEmptyTitle">No se encontraron novelas</p>
+      <p class="catalogEmptyText textSecondary">
+        No hay obras que coincidan con tu búsqueda o con los filtros seleccionados.
+      </p>
+      <button type="button" id="catalogEmptyReset" class="catalogResetButton pressable">
+        Restablecer búsqueda y filtros
+      </button>
+    </div>
+
+    {{- if gt $totalPages 1 -}}
+    <nav id="catalogPagination" class="catalogPagination" aria-label="Pestañas del catálogo">
+      <button
+        type="button"
+        class="paginationButton paginationArrow pressable"
+        data-page="prev"
+        aria-label="Pestaña anterior"
+        disabled
+      >
+        <svg class="paginationIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconChevronLeft"></use>
+        </svg>
+      </button>
+
+      <div class="paginationTabs">
+        {{- range $pageNum := (seq 1 $totalPages) }}
+        <button
+          type="button"
+          class="paginationButton paginationTab pressable"
+          data-page="{{ $pageNum }}"
+          aria-label="Pestaña {{ $pageNum }}"
+          {{- if eq $pageNum 1 }} aria-current="page"{{ end -}}
+        >
+          {{ $pageNum }}
+        </button>
+        {{- end }}
+      </div>
+
+      <button
+        type="button"
+        class="paginationButton paginationArrow pressable"
+        data-page="next"
+        aria-label="Pestaña siguiente"
+      >
+        <svg class="paginationIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $novelsSprite }}#iconChevronRight"></use>
+        </svg>
+      </button>
+    </nav>
+    {{- else -}}
+    <nav id="catalogPagination" class="catalogPagination" aria-label="Pestañas del catálogo" hidden></nav>
+    {{- end -}}
+  </section>
+</div>
+{{- end -}}
+
+{{- define "js" -}}
+  {{- $novelasJS := resources.Get "js/novelas.js" | minify | fingerprint -}}
+  <script src="{{ $novelasJS.Permalink }}" defer></script>
+{{- end -}}
