@@ -220,14 +220,18 @@
           </span>
           <span class="catalogCardMeta">
             <span class="catalogCardTitle">{{ $item.title }}</span>
-            {{- with $item.autor }}
-            <span class="catalogCardAuthor textSecondary">{{ . }}</span>
-            {{- end }}
-            {{- if $item.contenidoAdulto -}}
-            <span class="catalogAdultBadge">
-              +18<span class="visuallyHidden"> (Contenido adulto)</span>
+            {{- if or (ne $item.autor "") $item.contenidoAdulto }}
+            <span class="catalogCardByline">
+              {{- with $item.autor }}
+              <span class="catalogCardAuthor textSecondary">{{ . }}</span>
+              {{- end }}
+              {{- if $item.contenidoAdulto -}}
+              <span class="catalogAdultBadge">
+                +18<span class="visuallyHidden"> (Contenido adulto)</span>
+              </span>
+              {{- end -}}
             </span>
-            {{- end -}}
+            {{- end }}
           </span>
         </a>
       </article>

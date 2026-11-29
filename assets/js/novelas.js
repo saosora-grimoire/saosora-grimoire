@@ -190,24 +190,31 @@
     title.textContent = item.title;
     meta.append(title);
 
-    if (item.autor) {
-      const author = document.createElement("span");
-      author.className = "catalogCardAuthor textSecondary";
-      author.textContent = item.autor;
-      meta.append(author);
-    }
+    if (item.autor || item.contenidoAdulto) {
+      const byline = document.createElement("span");
+      byline.className = "catalogCardByline";
 
-    if (item.contenidoAdulto) {
-      const adultBadge = document.createElement("span");
-      adultBadge.className = "catalogAdultBadge";
-      adultBadge.textContent = "+18";
+      if (item.autor) {
+        const author = document.createElement("span");
+        author.className = "catalogCardAuthor textSecondary";
+        author.textContent = item.autor;
+        byline.append(author);
+      }
 
-      const hiddenNote = document.createElement("span");
-      hiddenNote.className = "visuallyHidden";
-      hiddenNote.textContent = " (Contenido adulto)";
-      adultBadge.append(hiddenNote);
+      if (item.contenidoAdulto) {
+        const adultBadge = document.createElement("span");
+        adultBadge.className = "catalogAdultBadge";
+        adultBadge.textContent = "+18";
 
-      meta.append(adultBadge);
+        const hiddenNote = document.createElement("span");
+        hiddenNote.className = "visuallyHidden";
+        hiddenNote.textContent = " (Contenido adulto)";
+        adultBadge.append(hiddenNote);
+
+        byline.append(adultBadge);
+      }
+
+      meta.append(byline);
     }
 
     link.append(coverFrame, meta);

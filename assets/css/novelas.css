@@ -733,7 +733,17 @@
     transition: color var(--durationFast) var(--easeOut);
   }
 
+  .catalogCardByline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2);
+    min-inline-size: 0;
+  }
+
   .catalogCardAuthor {
+    min-inline-size: 0;
+    flex: 1 1 auto;
     font-size: var(--textXs);
     line-height: var(--leadingNormal);
     overflow: hidden;
@@ -742,12 +752,11 @@
   }
 
   .catalogAdultBadge {
-    justify-self: start;
+    flex: none;
     display: inline-flex;
     align-items: center;
-    margin-block-start: var(--space1);
-    padding-block: 0.125rem;
-    padding-inline: var(--space2);
+    padding-block: 0.0625rem;
+    padding-inline: 0.4375rem;
     border-radius: var(--radiusFull);
     background-color: var(--colorDangerSoft);
     border: 1px solid var(--colorDangerBorder);
