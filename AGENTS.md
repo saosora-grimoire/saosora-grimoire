@@ -15,7 +15,7 @@ Sitio estático en **Hugo (`v0.170.1`)** para publicar novelas ligeras maquetada
   - IDs de símbolos SVG:
     - En `static/img/svg/main.svg` (globales y redes): `#iconMenu`, `#iconClose`, `#iconThemeDark`, `#iconThemeLight`, `#iconArrowUp`, `#iconSocialX`, `#iconSocialYoutube`.
     - En `static/img/svg/home.svg` (portada): `#iconBook`, `#iconRanking`, `#iconArrowRight`, `#iconArrowUpRight`, `#iconCalendar`, `#iconCollection`, `#iconCommission`, `#iconHeart`, `#iconPlay`.
-    - En `static/img/svg/novelas.svg` (ficha de novela): `#iconBook`, `#iconNote`, `#iconSortAsc`, `#iconSortDesc`, `#iconCalendar`, `#iconDownload`, `#iconExternal`.
+    - En `static/img/svg/novelas.svg` (ficha de novela): `#iconNote`, `#iconSortAsc`, `#iconSortDesc`, `#iconCalendar`, `#iconDownload`, `#iconExternal`.
   - Variables, funciones, constantes y eventos personalizados en JS (`storageKey`, `themeController`, `toggleTheme`, `updateScrollUi`, `injectYoutubePreconnect`, `createVideoIframe`, `activateVideoFacade`, `upgradeVideoTrigger`, `initVideoFacades`, `applySortOrder`, `reorderContainer`, `openDownloadModal`, `closeDownloadModal`, `supportsTopLayerExit`), parámetros personalizados en `hugo.toml` (`xHandle`, `xURL`, `youtubeURL`, `coversBaseURL`) y claves personalizadas de front matter (`nombreJapones`, `nombreIngles`, `autor`, `ilustrador`, `demografia`, `generos`, `portada`, `nota`, `sinopsis`, `descargas`, `grupo`, `slugGrupo`, `volumenes`, `numero`, `variante`, `orden`, `sufijoPortada`, `archivoPortada`, `estado`, `fechaActualizacion`, `creditos`, `traductor`, `maquetador`, `drive`, `mediafire`).
 - **Excepciones obligatorias por especificación:**
   - Nombres de archivos y directorios (`baseof.html`, `main.css`, `theme.js`, `main.js`, `apple-icon.png`).
@@ -86,7 +86,7 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 - `assets/js/theme.js` → cargado de forma **síncrona** en `<head>` inmediatamente después de `<meta name="color-scheme">` para evitar FOUC y estabilizar el tema antes de View Transitions.
 - `assets/css/main.css` → compilado con `minify | fingerprint` en `<head>` antes de `{{ block "css" . }}{{ end }}`.
 - `assets/css/home.css` y `assets/js/home.js` → compilados con `minify | fingerprint` únicamente en `layouts/index.html` mediante `{{ define "css" }}` y `{{ define "js" }}` (`defer`).
-- `assets/css/novel.css` y `assets/js/novel.js` → compilados con `minify | fingerprint` únicamente en `layouts/novelas/single.html` mediante `{{ define "css" }}` y `{{ define "js" }}` (`defer`). La portada principal no inyecta `<link rel="preload">` en `head` para evitar 404 o descargas duplicadas entre `.avif` y `.jpg`, delegando la prioridad al atributo `fetchpriority="high"` de `<img>` dentro de `<picture>`.
+- `assets/css/novel.css` y `assets/js/novel.js` → compilados con `minify | fingerprint` únicamente en `layouts/novelas/single.html` mediante `{{ define "css" }}` y `{{ define "js" }}` (`defer`). En `{{ define "head" }}`, se emite `<link rel="preconnect">` al origen de `site.Params.coversBaseURL` y `<link rel="preload" as="image" type="image/avif" fetchpriority="high">` para la portada principal (View Transitions y LCP).
 - `assets/js/main.js` → compilado con `minify | fingerprint` en `<head>` con atributo `defer`.
 - Logos de navbar y footer (`baseof.html`) → renderizados mediante `<picture>` con `static/img/logo.avif` como fuente principal y `static/img/logo.jpg` como fallback (`36×36` en navbar y `44×44` con `loading="lazy"` en footer).
 
@@ -94,7 +94,7 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 - `baseURL = 'https://saosora-grimoire.pages.dev'` (Cloudflare Pages).
 - `defaultContentLanguage = 'es'` y `locale = 'es'`.
 - **Importante (Hugo ≥ 0.158):** no usar `languageCode` (obsoleto en esta versión; usar `locale`).
-- Metadatos en `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `coversBaseURL` (URL base del servidor externo de portadas; vacío `''` activa el placeholder `1 / 1.43`).
+- Metadatos en `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2 para portadas).
 
 ### Rutas planificadas
 - Inicio: `/`
@@ -135,7 +135,7 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usando `currentColor` en `fill` o `stroke` para adaptarse automáticamente a los modos claro y oscuro.
 - **`static/img/svg/main.svg`:** reservado exclusivamente para iconos globales del layout y marcas oficiales (`iconMenu`, `iconClose`, `iconThemeDark`, `iconThemeLight`, `iconArrowUp`, `iconSocialX`, `iconSocialYoutube`). No modificar este archivo con iconos específicos de una sola página; crear un sprite dedicado por vista cuando haga falta.
 - **`static/img/svg/home.svg`:** sprite específico de la portada (`iconBook`, `iconRanking`, `iconArrowRight`, `iconArrowUpRight`, `iconCalendar`, `iconCollection`, `iconCommission`, `iconHeart`, `iconPlay`).
-- **`static/img/svg/novelas.svg`:** sprite específico de las fichas de novela (`iconBook`, `iconNote`, `iconSortAsc`, `iconSortDesc`, `iconCalendar`, `iconDownload`, `iconExternal`).
+- **`static/img/svg/novelas.svg`:** sprite específico de las fichas de novela (`iconNote`, `iconSortAsc`, `iconSortDesc`, `iconCalendar`, `iconDownload`, `iconExternal`).
 
 ### E. View Transitions API, `@container` y particularidad de `tdewolff/minify`
 - Cross-document View Transitions está habilitado con `@view-transition { navigation: auto; }` dentro de `@media (prefers-reduced-motion: no-preference)` (desactivado en `reduce`).
@@ -153,9 +153,9 @@ Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usa
     - `variante` (ej. `"Ex"`, `"+"`, `"++"`, `"Parte 2 · ENG"`, `"CHJ · B&N"`; se acepta `etiqueta` como alias de respaldo): etiqueta legible de edición, parte o idioma. Las variantes que comienzan con `+` (`"+"`, `"++"`) se adjuntan directamente al número (`Vol. 14+` / `Volumen 14+`); el resto se muestra con `.volumeVariantBadge` junto al número en `.volumeCard` y en `#downloadModalTitle`, además de incluirse en `aria-label` y `data-volume-label` (`Volumen 5.5 Ex`, `Volumen 1 (CHJ · B&N)`).
     - `orden` (decimal opcional, ej. `5.51`, `14.1`, `14.2`, `12.2`): clave numérica para desempatar variantes que comparten el mismo `numero`.
 - **Resolución de portadas y variantes (`coversBaseURL`):**
-  - Portada principal: `<coversBaseURL>/<id>/<portada>.avif` con fallback `.jpg` (ej. `001/every-translation/v01.avif`) usando `<picture>` y `fetchpriority="high"` en `<img>` (sin `<link rel="preload">` en `head` para evitar 404 o descargas duplicadas entre formatos).
+  - Portada principal: `<coversBaseURL>/<id>/<portada>.avif` con fallback `.jpg` (ej. `001/onigiri-novels/v01.avif`) usando `<picture>`, `<link rel="preconnect">` al origen de R2 y `<link rel="preload" as="image" type="image/avif" fetchpriority="high">` en `{{ define "head" }}` más `fetchpriority="high"` en `<img>`.
   - Portada por volumen: `<coversBaseURL>/<id>/<grupoSlug>/<archivo>.avif` con fallback `.jpg`. Sin `archivoPortada`, la parte entera de `numero` se rellena a 2 dígitos conservando decimales (`1` → `v01`, `5.5` → `v05.5`, `8.5` → `v08.5`, `10.5` → `v10.5`) y se concatena `sufijoPortada` si existe. En pantalla se muestra `Vol. <numero>` (sin ceros a la izquierda) más la variante.
-  - Si `coversBaseURL` está vacío, las portadas muestran placeholder con proporción `1 / 1.43`.
+  - Las fichas cargan directamente las portadas desde `coversBaseURL` (`https://img.saosoragrimoire.com`) mediante `<picture>` (AVIF principal y JPG de respaldo).
 - **Ordenamiento e interacción:**
   - Para cada volumen, `sortKey` toma `float(orden)` cuando `orden` está presente (incluso `0`) y `float(numero)` en caso contrario. Hugo renderiza cada grupo ordenado inicialmente con `sort ... "sortKey" "asc"` y expone `data-volume-order="{{ .sortKey }}"` en cada `.volumeCard`.
   - `#sortVolumesButton` alterna ascendente ↔ descendente reordenando los nodos DOM existentes mediante `Element.prototype.moveBefore` (respaldo `append()`) usando `data-volume-order` y anuncia el cambio una sola vez en `#sortStatus` (`role="status"`).
@@ -185,7 +185,7 @@ Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usa
 ---
 
 ## 6. Pendientes Técnicos Conocidos
-- Sustituir las fichas de prueba (`001` y `002`) por las novelas definitivas en `content/novelas/` y definir `coversBaseURL` en `hugo.toml` cuando el servidor de portadas esté disponible.
+- Sustituir las fichas de prueba (`001` y `002`) por las novelas definitivas en `content/novelas/`.
 - Conectar con datos reales las secciones pendientes de `layouts/index.html` (**Últimos lanzamientos** con 2 volúmenes y **Novelas destacadas** con 3 novelas) tomando los datos de `content/novelas/`.
 - Crear plantillas para las secciones y taxonomías (`/novelas/` listado, `/ranking/`, `/comisiones/`, `/donaciones/`, `/dmca/`, `/privacidad/` y taxonomías de Hugo para eliminar el aviso `found no layout file for "html" for kind "taxonomy"`).
 - Completar `static/robots.txt` y `static/humans.txt` cuando corresponda.

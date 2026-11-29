@@ -17,22 +17,13 @@
      ======================================================================== */
   .coverFrame {
     position: relative;
-    display: grid;
-    place-items: center;
+    display: block;
     inline-size: 100%;
     aspect-ratio: 1 / 1.43;
     border-radius: var(--radiusMd);
     background-color: var(--bgSubtle);
-    color: var(--textSecondary);
-    overflow: hidden;
-  }
-
-  .coverFrame.isPlaceholder {
-    border: 1px dashed var(--borderDefault);
-  }
-
-  .coverFrame:not(.isPlaceholder) {
     border: 1px solid var(--borderSubtle);
+    overflow: hidden;
   }
 
   .coverFrame picture,
@@ -44,10 +35,6 @@
   .coverImage {
     display: block;
     object-fit: cover;
-  }
-
-  .coverPlaceholderIcon {
-    opacity: 0.6;
   }
 
   /* ========================================================================

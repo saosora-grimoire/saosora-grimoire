@@ -3,6 +3,28 @@
   <link rel="stylesheet" href="{{ $novelCSS.Permalink }}" />
 {{- end -}}
 
+{{- define "head" -}}
+  {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+  {{- $coversOrigin := $coversBase -}}
+  {{- with urls.Parse $coversBase -}}
+    {{- if .Scheme -}}
+      {{- $coversOrigin = printf "%s://%s" .Scheme .Host -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $rawId := printf "%v" (.Params.id | default "") -}}
+  {{- $idClean := strings.TrimLeft "0" $rawId -}}
+  {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
+  {{- $heroCoverShort := strings.TrimLeft "/" (strings.TrimSpace (.Params.portada | default "")) -}}
+  {{- $heroCoverShort = strings.TrimSuffix ".jpg" (strings.TrimSuffix ".avif" $heroCoverShort) -}}
+  {{- if ne $coversOrigin "" -}}
+    <link rel="preconnect" href="{{ $coversOrigin }}" />
+  {{- end -}}
+  {{- if and (ne $coversBase "") (ne $novelId "") (ne $heroCoverShort "") -}}
+    {{- $heroCoverAvif := printf "%s/%s/%s.avif" $coversBase $novelId $heroCoverShort -}}
+    <link rel="preload" as="image" href="{{ $heroCoverAvif }}" type="image/avif" fetchpriority="high" />
+  {{- end -}}
+{{- end -}}
+
 {{- define "main" -}}
 {{- $novelsSprite := "img/svg/novelas.svg" | relURL -}}
 {{- $mainSprite := "img/svg/main.svg" | relURL -}}
@@ -37,17 +59,6 @@
             decoding="async"
           />
         </picture>
-      </div>
-      {{- else -}}
-      <div
-        class="coverFrame novelHeroCover isPlaceholder"
-        style="view-transition-name: {{ $transitionName }};"
-        role="img"
-        aria-label="Portada pendiente de {{ .Title }}"
-      >
-        <svg class="coverPlaceholderIcon" width="44" height="44" aria-hidden="true">
-          <use href="{{ $novelsSprite }}#iconBook"></use>
-        </svg>
       </div>
       {{- end -}}
     </div>
@@ -228,12 +239,6 @@
                     decoding="async"
                   />
                 </picture>
-              </span>
-              {{- else -}}
-              <span class="coverFrame volumeCover isPlaceholder" aria-hidden="true">
-                <svg class="coverPlaceholderIcon" width="28" height="28">
-                  <use href="{{ $novelsSprite }}#iconBook"></use>
-                </svg>
               </span>
               {{- end -}}
 
