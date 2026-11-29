@@ -9,7 +9,10 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/inter-latin-ext-opsz-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -18,7 +21,10 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/inter-latin-opsz-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -27,7 +33,10 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/inter-latin-ext-opsz-italic.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -36,7 +45,10 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/inter-latin-opsz-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -45,7 +57,10 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/geist-mono-latin-ext-wght-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -54,7 +69,10 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 /* ==========================================================================
@@ -105,23 +123,38 @@
 
     --colorAccentHoverLight: #0052a3;
     --colorAccentHoverDark: #70b7ff;
-    --colorAccentHover: light-dark(var(--colorAccentHoverLight), var(--colorAccentHoverDark));
+    --colorAccentHover: light-dark(
+      var(--colorAccentHoverLight),
+      var(--colorAccentHoverDark)
+    );
 
     --colorAccentActiveLight: #004080;
     --colorAccentActiveDark: #2e8ef5;
-    --colorAccentActive: light-dark(var(--colorAccentActiveLight), var(--colorAccentActiveDark));
+    --colorAccentActive: light-dark(
+      var(--colorAccentActiveLight),
+      var(--colorAccentActiveDark)
+    );
 
     --colorAccentSoftLight: rgb(0 102 204 / 0.1);
     --colorAccentSoftDark: rgb(77 163 255 / 0.15);
-    --colorAccentSoft: light-dark(var(--colorAccentSoftLight), var(--colorAccentSoftDark));
+    --colorAccentSoft: light-dark(
+      var(--colorAccentSoftLight),
+      var(--colorAccentSoftDark)
+    );
 
     --colorAccentBorderLight: rgb(0 102 204 / 0.25);
     --colorAccentBorderDark: rgb(77 163 255 / 0.32);
-    --colorAccentBorder: light-dark(var(--colorAccentBorderLight), var(--colorAccentBorderDark));
+    --colorAccentBorder: light-dark(
+      var(--colorAccentBorderLight),
+      var(--colorAccentBorderDark)
+    );
 
     --colorOnAccentLight: #ffffff;
     --colorOnAccentDark: #061324;
-    --colorOnAccent: light-dark(var(--colorOnAccentLight), var(--colorOnAccentDark));
+    --colorOnAccent: light-dark(
+      var(--colorOnAccentLight),
+      var(--colorOnAccentDark)
+    );
 
     /* Colores semánticos de estado */
     --colorSuccess: light-dark(#15803d, #4ade80);
@@ -171,10 +204,16 @@
 
     --glassBgStrongLight: rgb(255 255 255 / 0.86);
     --glassBgStrongDark: rgb(24 28 38 / 0.86);
-    --glassBgStrong: light-dark(var(--glassBgStrongLight), var(--glassBgStrongDark));
+    --glassBgStrong: light-dark(
+      var(--glassBgStrongLight),
+      var(--glassBgStrongDark)
+    );
 
     --glassBorder: light-dark(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.14));
-    --glassOuterBorder: light-dark(rgb(15 23 42 / 0.09), rgb(255 255 255 / 0.1));
+    --glassOuterBorder: light-dark(
+      rgb(15 23 42 / 0.09),
+      rgb(255 255 255 / 0.1)
+    );
     --glassHighlight: light-dark(
       inset 0 1px 0 rgb(255 255 255 / 0.9),
       inset 0 1px 0 rgb(255 255 255 / 0.14)
@@ -263,7 +302,9 @@
     --gutter: clamp(1rem, 3vw, 2rem);
     --navHeight: 3.5rem;
     --navOffset: clamp(0.625rem, 1.5vw, 1rem);
-    --navClearance: calc(var(--navHeight) + var(--navOffset) * 2 + var(--space4));
+    --navClearance: calc(
+      var(--navHeight) + var(--navOffset) * 2 + var(--space4)
+    );
 
     --zFloating: 90;
     --zHeader: 100;
@@ -475,7 +516,8 @@
     border: 1px solid var(--glassOuterBorder);
     box-shadow: var(--glassHighlight), var(--shadowGlass);
     backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
-    -webkit-backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
+    -webkit-backdrop-filter: blur(var(--glassBlur))
+      saturate(var(--glassSaturate));
   }
 
   .glassPill {
@@ -484,7 +526,8 @@
     border-radius: var(--radiusFull);
     box-shadow: var(--glassHighlight), var(--shadowGlass);
     backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
-    -webkit-backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
+    -webkit-backdrop-filter: blur(var(--glassBlur))
+      saturate(var(--glassSaturate));
   }
 
   @supports (corner-shape: squircle) {
@@ -723,7 +766,9 @@
     .navList {
       position: fixed;
       inset: auto;
-      inset-block-start: calc(var(--navOffset) + var(--navHeight) + var(--space2));
+      inset-block-start: calc(
+        var(--navOffset) + var(--navHeight) + var(--space2)
+      );
       inset-block-start: anchor(--headerBar bottom);
       inset-inline: var(--gutter);
       margin-block: 0;
@@ -740,7 +785,8 @@
       border: 1px solid var(--glassOuterBorder);
       box-shadow: var(--glassHighlight), var(--shadowLg);
       backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
-      -webkit-backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
+      -webkit-backdrop-filter: blur(var(--glassBlur))
+        saturate(var(--glassSaturate));
       transform-origin: top center;
       opacity: 0;
       transform: translateY(-8px) scale(0.98);

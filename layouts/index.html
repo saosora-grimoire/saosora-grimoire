@@ -6,15 +6,20 @@
 {{- define "main" -}}
 {{- $homeSprite := "img/svg/home.svg" | relURL -}}
 {{- $mainSprite := "img/svg/main.svg" | relURL -}}
+{{- $profileVideoId := "okSH7IMoTwY" -}}
+{{- $profileVideoTitle := "Maquetación de ePub usando como base el PDF (sin comentarios)" -}}
+{{- $profileVideoUrl := printf "https://youtu.be/%s" $profileVideoId -}}
+{{- $profileThumbWebp := printf "https://i.ytimg.com/vi_webp/%s/sddefault.webp" $profileVideoId -}}
+{{- $profileThumbJpg := printf "https://i.ytimg.com/vi/%s/sddefault.jpg" $profileVideoId -}}
 
 <div class="containerLayout homePage">
   <!-- 1. Hero principal y datos sutiles de Saosora -->
   <section class="homeHero">
-    <p class="heroEyebrow">{{ site.Params.zeepubsName | default "Zeepubs" }} · Maquetación ePub</p>
+    <p class="heroEyebrow">Maquetador de ePub</p>
     <h1 class="heroTitle">{{ site.Title }}</h1>
     <p class="heroDescription textSecondary">
-      Novelas ligeras maquetadas al formato ePub por {{ site.Params.author | default "Saosora" }}, miembro de
-      {{ site.Params.zeepubsName | default "Zeepubs" }}. Ediciones cuidadas y listas para leer en cualquier lector electrónico.
+      Novelas ligeras maquetadas al formato ePub por Saosora. Ediciones cuidadas y
+      listas para leer en cualquier lector electrónico.
     </p>
     <dl class="heroStats glassSurface">
       <div class="heroStatItem">
@@ -175,7 +180,92 @@
     </div>
   </section>
 
-  <!-- 6. Sección X -->
+  <!-- 6. Perfil y proceso de maquetación -->
+  <section class="homeSection">
+    <div class="sectionHeader">
+      <h2 class="sectionTitle">Perfil</h2>
+    </div>
+
+    <article class="profileCard">
+      <figure class="videoStage">
+        <div
+          class="videoFacade"
+          data-video-id="{{ $profileVideoId }}"
+          data-video-title="{{ $profileVideoTitle }}"
+        >
+          <picture>
+            <source srcset="{{ $profileThumbWebp }}" type="image/webp" />
+            <img
+              class="videoPoster"
+              src="{{ $profileThumbJpg }}"
+              alt=""
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+
+          <a
+            class="videoTrigger"
+            href="{{ $profileVideoUrl }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="videoPlayBadge" aria-hidden="true">
+              <svg class="videoPlayIcon" width="24" height="24">
+                <use href="{{ $homeSprite }}#iconPlay"></use>
+              </svg>
+            </span>
+            <span class="visuallyHidden">
+              Ver en YouTube: {{ $profileVideoTitle }}, se abre en una nueva pestaña
+            </span>
+          </a>
+        </div>
+
+        <figcaption class="videoMetaBar">
+          <span class="videoTitle textSecondary">{{ $profileVideoTitle }}</span>
+          <a
+            class="videoExternalLink"
+            href="{{ $profileVideoUrl }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="videoYoutubeIcon" width="16" height="16" aria-hidden="true">
+              <use href="{{ $mainSprite }}#iconSocialYoutube"></use>
+            </svg>
+            <span>Ver en YouTube</span>
+            <svg class="videoExternalIcon" width="14" height="14" aria-hidden="true">
+              <use href="{{ $homeSprite }}#iconArrowUpRight"></use>
+            </svg>
+            <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+          </a>
+        </figcaption>
+      </figure>
+
+      <div class="profileContent">
+        <h3 class="profileLead">
+          Maquetador de novelas ligeras en PDF al formato ePub (libro electrónico).
+        </h3>
+
+        <div class="profileBody textSecondary">
+          <p>
+            Trabajo bajo el nick <strong class="profileAccentText">#Saosora</strong> y formo parte del grupo de
+            maquetación de ePubs <strong class="profileAccentText">#Zeepubs</strong>. Cada obra que quedó
+            únicamente en PDF es maquetada manualmente archivo por archivo mediante código
+            <code class="profileCode">XHTML</code> y propiedades <code class="profileCode">CSS</code>,
+            cuidando la estructura interna para lograr una lectura fiel en cualquier lector electrónico.
+          </p>
+          <p>
+            No empleo conversores automáticos de PDF o DOCX a ePub, ni editores como Calibre, evitando las inserciones
+            de código variable e inconsistente que generan en el archivo final.
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 7. Sección X -->
   <section class="homeSection">
     <div class="socialBanner glassSurface">
       <div class="socialIdentity">
@@ -207,4 +297,9 @@
     </div>
   </section>
 </div>
+{{- end -}}
+
+{{- define "js" -}}
+  {{- $homeJS := resources.Get "js/home.js" | minify | fingerprint -}}
+  <script src="{{ $homeJS.Permalink }}" defer></script>
 {{- end -}}

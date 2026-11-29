@@ -1,15 +1,15 @@
 (() => {
-  const storageKey = 'themePreference';
-  const validThemes = ['dark', 'light'];
+  const storageKey = "themePreference";
+  const validThemes = ["dark", "light"];
   const themeColors = {
-    light: '#F5F5F7',
-    dark: '#0B0D11'
+    light: "#F5F5F7",
+    dark: "#0B0D11",
   };
 
   const root = document.documentElement;
   const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  const prefersDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  const prefersDarkMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
   function readStoredTheme() {
     try {
@@ -29,39 +29,41 @@
   }
 
   function getSystemTheme() {
-    return prefersDarkMedia.matches ? 'dark' : 'light';
+    return prefersDarkMedia.matches ? "dark" : "light";
   }
 
   function applyTheme(theme, shouldPersist = true) {
-    const resolvedTheme = validThemes.includes(theme) ? theme : getSystemTheme();
+    const resolvedTheme = validThemes.includes(theme)
+      ? theme
+      : getSystemTheme();
 
     if (shouldPersist) {
       writeStoredTheme(resolvedTheme);
     }
 
-    root.setAttribute('data-theme', resolvedTheme);
+    root.setAttribute("data-theme", resolvedTheme);
 
     if (metaColorScheme) {
-      metaColorScheme.setAttribute('content', resolvedTheme);
+      metaColorScheme.setAttribute("content", resolvedTheme);
     }
 
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', themeColors[resolvedTheme]);
+      metaThemeColor.setAttribute("content", themeColors[resolvedTheme]);
     }
 
     window.dispatchEvent(
-      new CustomEvent('themechange', {
+      new CustomEvent("themechange", {
         detail: {
-          theme: resolvedTheme
-        }
-      })
+          theme: resolvedTheme,
+        },
+      }),
     );
 
     return resolvedTheme;
   }
 
   function getTheme() {
-    const current = root.getAttribute('data-theme');
+    const current = root.getAttribute("data-theme");
     if (validThemes.includes(current)) {
       return current;
     }
@@ -69,7 +71,7 @@
   }
 
   function toggleTheme() {
-    const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+    const nextTheme = getTheme() === "dark" ? "light" : "dark";
     return applyTheme(nextTheme, true);
   }
 
@@ -77,7 +79,7 @@
   const initialTheme = readStoredTheme() ?? getSystemTheme();
   applyTheme(initialTheme, true);
 
-  window.addEventListener('storage', (event) => {
+  window.addEventListener("storage", (event) => {
     if (event.key === storageKey || event.key === null) {
       const stored = readStoredTheme();
       if (stored) {
@@ -89,6 +91,6 @@
   window.themeController = {
     getTheme,
     setTheme: (theme) => applyTheme(theme, true),
-    toggleTheme
+    toggleTheme,
   };
 })();

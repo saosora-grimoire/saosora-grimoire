@@ -9,14 +9,14 @@ Sitio estático en **Hugo (`v0.170.1`)** para publicar novelas ligeras maquetada
 ### Nomenclatura (`camelCase`)
 - **Todo identificador nuevo debe escribirse en `camelCase`**, salvo nombres de archivos/carpetas y nombres exigidos por estándares externos.
 - **Usan `camelCase`:**
-  - Clases CSS: `.siteHeader`, `.headerInner`, `.glassSurface`, `.navLink`, `.footerGrid`, `.backToTop`, `.isScrolled`, `.isVisible`, `.isSwitching`, las clases de portada (`.homePage`, `.homeHero`, `.heroStats`, `.coverFrame`, `.releaseCard`, `.novelCard`, `.supportCard`, `.socialBanner`) y las de ficha de novela (`.novelPage`, `.novelHero`, `.novelNote`, `.downloadsSection`, `.scanGroup`, `.volumesGrid`, `.volumeCard`, `.volumeTrigger`, `.volumeStatusBadge`, `.novelDetails`, `.downloadModal`).
+  - Clases CSS: `.siteHeader`, `.headerInner`, `.glassSurface`, `.navLink`, `.footerGrid`, `.backToTop`, `.isScrolled`, `.isVisible`, `.isSwitching`, las clases de portada (`.homePage`, `.homeHero`, `.heroStats`, `.coverFrame`, `.releaseCard`, `.novelCard`, `.supportCard`, `.profileCard`, `.videoStage`, `.videoFacade`, `.videoPoster`, `.videoTrigger`, `.videoPlayBadge`, `.videoEmbed`, `.videoMetaBar`, `.videoExternalLink`, `.profileContent`, `.profileTags`, `.profileTag`, `.profileLead`, `.profileBody`, `.profileAccentText`, `.profileCode`, `.socialBanner`) y las de ficha de novela (`.novelPage`, `.novelHero`, `.novelNote`, `.downloadsSection`, `.scanGroup`, `.volumesGrid`, `.volumeCard`, `.volumeTrigger`, `.volumeStatusBadge`, `.novelDetails`, `.downloadModal`).
   - Variables CSS en `:root`: `--colorAccent`, `--bgCanvas`, `--glassBg`, `--textPrimary`, `--easeOut`, `--space4`, etc.
   - IDs HTML: `#siteHeader`, `#mainContent`, `#navMenu`, `#themeToggle`, `#menuButton`, `#backToTop`, `#sortVolumesButton`, `#sortStatus`, `#downloadModal`, `#downloadModalClose`, `#downloadModalTitle`, `#downloadModalGroup`, `#modalTranslator`, `#modalScan`, `#modalTypesetter`, `#modalUpdated`, `#modalActions`, `#modalDriveLink`, `#modalMediafireLink`, `#modalEmptyLinks`.
   - IDs de símbolos SVG:
     - En `static/img/svg/main.svg` (globales y redes): `#iconMenu`, `#iconClose`, `#iconThemeDark`, `#iconThemeLight`, `#iconArrowUp`, `#iconSocialX`, `#iconSocialYoutube`.
-    - En `static/img/svg/home.svg` (portada): `#iconBook`, `#iconRanking`, `#iconArrowRight`, `#iconArrowUpRight`, `#iconCalendar`, `#iconCollection`, `#iconCommission`, `#iconHeart`.
+    - En `static/img/svg/home.svg` (portada): `#iconBook`, `#iconRanking`, `#iconArrowRight`, `#iconArrowUpRight`, `#iconCalendar`, `#iconCollection`, `#iconCommission`, `#iconHeart`, `#iconPlay`.
     - En `static/img/svg/novelas.svg` (ficha de novela): `#iconBook`, `#iconNote`, `#iconSortAsc`, `#iconSortDesc`, `#iconCalendar`, `#iconDownload`, `#iconExternal`.
-  - Variables, funciones, constantes y eventos personalizados en JS (`storageKey`, `themeController`, `toggleTheme`, `updateScrollUi`, `applySortOrder`, `reorderContainer`, `openDownloadModal`, `closeDownloadModal`, `supportsTopLayerExit`), parámetros personalizados en `hugo.toml` (`zeepubsName`, `xHandle`, `xURL`, `youtubeURL`, `coversBaseURL`) y claves personalizadas de front matter (`nombreJapones`, `nombreIngles`, `autor`, `ilustrador`, `demografia`, `generos`, `portada`, `nota`, `sinopsis`, `descargas`, `grupo`, `slugGrupo`, `volumenes`, `numero`, `estado`, `fechaActualizacion`, `creditos`, `traductor`, `maquetador`, `drive`, `mediafire`).
+  - Variables, funciones, constantes y eventos personalizados en JS (`storageKey`, `themeController`, `toggleTheme`, `updateScrollUi`, `injectYoutubePreconnect`, `createVideoIframe`, `activateVideoFacade`, `upgradeVideoTrigger`, `initVideoFacades`, `applySortOrder`, `reorderContainer`, `openDownloadModal`, `closeDownloadModal`, `supportsTopLayerExit`), parámetros personalizados en `hugo.toml` (`xHandle`, `xURL`, `youtubeURL`, `coversBaseURL`) y claves personalizadas de front matter (`nombreJapones`, `nombreIngles`, `autor`, `ilustrador`, `demografia`, `generos`, `portada`, `nota`, `sinopsis`, `descargas`, `grupo`, `slugGrupo`, `volumenes`, `numero`, `estado`, `fechaActualizacion`, `creditos`, `traductor`, `maquetador`, `drive`, `mediafire`).
 - **Excepciones obligatorias por especificación:**
   - Nombres de archivos y directorios (`baseof.html`, `main.css`, `theme.js`, `main.js`, `apple-icon.png`).
   - Atributos estándar HTML/ARIA (`aria-label`, `aria-current`, `aria-expanded`, `aria-controls`, `aria-hidden`, `popovertarget`, `popovertargetaction`, `data-theme`, metadatos `og:*`, `twitter:*`, JSON-LD).
@@ -47,13 +47,14 @@ Antes de modificar o añadir interfaces, consultar y respetar las pautas ubicada
 │   └── js/
 │       ├── theme.js                # Carga síncrona en <head> (cero FOUC)
 │       ├── main.js                 # Carga diferida (popover polyfill, menú móvil, scroll UI)
+│       ├── home.js                 # Patrón façade para el video de YouTube en portada (carga diferida al clic)
 │       └── novel.js                # Ordenamiento de volúmenes y modal de descarga en fichas
 ├── content/
 │   └── novelas/                    # Fichas Markdown (YAML) de novelas ligeras (incluye fichas de prueba)
 ├── layouts/
 │   ├── _default/baseof.html        # Plantilla base común a todas las páginas
 │   ├── novelas/single.html         # Ficha individual de novela (cabecera, nota, descargas por grupo, detalles, modal)
-│   └── index.html                  # Portada principal (hero con trayectoria, lanzamientos, destacadas, comisiones/donaciones y X)
+│   └── index.html                  # Portada principal (hero, lanzamientos, destacadas, comisiones/donaciones, perfil con fachada de YouTube y X)
 └── static/
     ├── fonts/                      # Fuentes WOFF2 autoalojadas: Inter Variable (opsz normal/italic) y Geist Mono Variable (latin + latin-ext)
     ├── robots.txt
@@ -84,7 +85,7 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 - `fonts/inter-latin-opsz-normal.woff2` y `fonts/geist-mono-latin-wght-normal.woff2` → precargadas en `<head>` con `<link rel="preload" as="font" type="font/woff2" crossorigin>` (`fetchpriority="low"` en `geist-mono` para no competir con la fuente principal); `latin-ext` e itálica cargan bajo demanda mediante `unicode-range` en `@font-face`.
 - `assets/js/theme.js` → cargado de forma **síncrona** en `<head>` inmediatamente después de `<meta name="color-scheme">` para evitar FOUC y estabilizar el tema antes de View Transitions.
 - `assets/css/main.css` → compilado con `minify | fingerprint` en `<head>` antes de `{{ block "css" . }}{{ end }}`.
-- `assets/css/home.css` → compilado con `minify | fingerprint` únicamente en `layouts/index.html` vía `{{ define "css" }}` (la portada no requiere JS específico, por lo que no utiliza `home.js`).
+- `assets/css/home.css` y `assets/js/home.js` → compilados con `minify | fingerprint` únicamente en `layouts/index.html` mediante `{{ define "css" }}` y `{{ define "js" }}` (`defer`).
 - `assets/css/novel.css` y `assets/js/novel.js` → compilados con `minify | fingerprint` únicamente en `layouts/novelas/single.html` mediante `{{ define "css" }}` y `{{ define "js" }}` (`defer`). Cuando `site.Params.coversBaseURL` tiene valor, `{{ define "head" }}` inyecta `<link rel="preload" as="image" type="image/avif" fetchpriority="high">` para la portada principal.
 - `assets/js/main.js` → compilado con `minify | fingerprint` en `<head>` con atributo `defer`.
 - Logos de navbar y footer (`baseof.html`) → renderizados mediante `<picture>` con `static/img/logo.avif` como fuente principal y `static/img/logo.jpg` como fallback (`36×36` en navbar y `44×44` con `loading="lazy"` en footer).
@@ -93,7 +94,7 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 - `baseURL = 'https://saosora-grimoire.pages.dev'` (Cloudflare Pages).
 - `defaultContentLanguage = 'es'` y `locale = 'es'`.
 - **Importante (Hugo ≥ 0.158):** no usar `languageCode` (obsoleto en esta versión; usar `locale`).
-- Metadatos en `[params]`: `description`, `author`, `zeepubsName`, `xHandle`, `xURL`, `youtubeURL`, `coversBaseURL` (URL base del servidor externo de portadas; vacío `''` activa el placeholder `1 / 1.43`).
+- Metadatos en `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `coversBaseURL` (URL base del servidor externo de portadas; vacío `''` activa el placeholder `1 / 1.43`).
 
 ### Rutas planificadas
 - Inicio: `/`
@@ -133,7 +134,7 @@ Cualquier plantilla que herede de `baseof.html` dispone de cuatro bloques:
 ### D. Sprites SVG (`static/img/svg/main.svg`, `home.svg` y `novelas.svg`)
 Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usando `currentColor` en `fill` o `stroke` para adaptarse automáticamente a los modos claro y oscuro.
 - **`static/img/svg/main.svg`:** reservado exclusivamente para iconos globales del layout y marcas oficiales (`iconMenu`, `iconClose`, `iconThemeDark`, `iconThemeLight`, `iconArrowUp`, `iconSocialX`, `iconSocialYoutube`). No modificar este archivo con iconos específicos de una sola página; crear un sprite dedicado por vista cuando haga falta.
-- **`static/img/svg/home.svg`:** sprite específico de la portada (`iconBook`, `iconRanking`, `iconArrowRight`, `iconArrowUpRight`, `iconCalendar`, `iconCollection`, `iconCommission`, `iconHeart`).
+- **`static/img/svg/home.svg`:** sprite específico de la portada (`iconBook`, `iconRanking`, `iconArrowRight`, `iconArrowUpRight`, `iconCalendar`, `iconCollection`, `iconCommission`, `iconHeart`, `iconPlay`).
 - **`static/img/svg/novelas.svg`:** sprite específico de las fichas de novela (`iconBook`, `iconNote`, `iconSortAsc`, `iconSortDesc`, `iconCalendar`, `iconDownload`, `iconExternal`).
 
 ### E. View Transitions API, `@container` y particularidad de `tdewolff/minify`
@@ -155,6 +156,12 @@ Todo icono nuevo debe añadirse dentro de `<defs>` con su propio `viewBox` y usa
   - `#sortVolumesButton` alterna ascendente ↔ descendente reordenando los nodos DOM existentes mediante `Element.prototype.moveBefore` (respaldo `append()`) y anuncia el cambio una sola vez en `#sortStatus` (`role="status"`).
   - Los volúmenes con `estado: "no publicado"` permanecen visibles con botón `disabled` y el badge `No publicado` junto al número de volumen debajo de la portada.
   - Al pulsar cualquier volumen publicado se abre el `<dialog id="downloadModal">` nativo (`showModal()`, `closedby="any"` + respaldo `pointerdown`/`pointerup`, bloqueo de scroll con `:root:has(#downloadModal[open]) { overflow: hidden; }` respaldado por `scrollbar-gutter: stable` en `:root`, `overscroll-behavior: contain` y cierre animado con respaldo `[data-closing]` cuando faltan `overlay` o transición discreta de `display`).
+
+### G. Sección Perfil y Fachada Ligera de YouTube (`layouts/index.html` + `assets/js/home.js`)
+- La sección **Perfil** en portada (entre *Comisiones y donaciones* y *Novedades en X*) evita cargar `<iframe>` ni scripts de YouTube al abrir la página utilizando el patrón **Façade**.
+- El ID del video (`okSH7IMoTwY`) está definido directamente en `layouts/index.html`. La fachada mantiene proporción `16 / 9` (`aspect-ratio: 16 / 9`, `max-inline-size: 36rem`) con miniatura diferida (`sddefault.webp` con respaldo `sddefault.jpg` desde `i.ytimg.com`, `loading="lazy"`, `decoding="async"`, `width="640"`, `height="480"`).
+- Las capas de la fachada (`.videoFacade picture`, `.videoPoster`, `.videoEmbed`) se posicionan con `position: absolute; inset: 0;` y la miniatura aplica `object-fit: cover; transform: scale(1.01)` para recortar las franjas negras superior e inferior incluidas por YouTube en `sddefault`.
+- **Mejora progresiva:** en el HTML estático `.videoTrigger` es un enlace `<a href="https://youtu.be/okSH7IMoTwY" ...>`. Al ejecutarse `assets/js/home.js`, lo sustituye por `<button type="button" class="videoTrigger">`, inyecta `<link rel="preconnect" href="https://www.youtube-nocookie.com">` bajo demanda (`pointerdown` o `focusin`) y, al activar, reemplaza la fachada por `<iframe class="videoEmbed" src="https://www.youtube-nocookie.com/embed/<id>?autoplay=1&rel=0" ...>` transfiriendo el foco al reproductor (`focus({ preventScroll: true })`).
 
 ---
 

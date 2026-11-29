@@ -487,7 +487,226 @@
   }
 
   /* ========================================================================
-     6. Sección X
+     6. Perfil y proceso de maquetación
+     ======================================================================== */
+  .profileCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+    padding: clamp(var(--space4), 2.5vw, var(--space5));
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+  }
+
+  .videoStage,
+  .profileContent {
+    inline-size: 100%;
+    max-inline-size: 36rem;
+    margin-inline: auto;
+  }
+
+  .videoStage {
+    display: grid;
+    gap: var(--space3);
+  }
+
+  .videoFacade {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    overflow: clip;
+  }
+
+  .videoFacade picture,
+  .videoPoster,
+  .videoEmbed {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .videoPoster {
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.01);
+    transition: transform var(--durationNormal) var(--easeOut);
+  }
+
+  .videoEmbed {
+    border: 0;
+  }
+
+  .videoTrigger {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    display: grid;
+    place-items: center;
+    padding: var(--space4);
+    background-color: rgb(11 13 17 / 0.16);
+    text-decoration: none;
+    transition: background-color var(--durationFast) var(--easeOut);
+  }
+
+  .videoTrigger:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .videoPlayBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--glassBgStrong);
+    border: 1px solid var(--glassOuterBorder);
+    box-shadow: var(--glassHighlight), var(--shadowMd);
+    backdrop-filter: blur(var(--glassBlur)) saturate(var(--glassSaturate));
+    -webkit-backdrop-filter: blur(var(--glassBlur))
+      saturate(var(--glassSaturate));
+    color: var(--textPrimary);
+    transition:
+      transform var(--durationPress) var(--easeOut),
+      background-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut);
+  }
+
+  .videoPlayIcon {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    flex: none;
+    pointer-events: none;
+  }
+
+  .videoMetaBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2) var(--space4);
+  }
+
+  .videoTitle {
+    font-size: var(--textSm);
+    line-height: var(--leadingSnug);
+  }
+
+  .videoExternalLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: 2.25rem;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgCanvas);
+    border: 1px solid var(--borderDefault);
+    color: var(--textPrimary);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      background-color var(--durationFast) var(--easeOut);
+  }
+
+  .videoYoutubeIcon,
+  .videoExternalIcon {
+    flex: none;
+    pointer-events: none;
+  }
+
+  .videoYoutubeIcon {
+    color: var(--colorAccent);
+  }
+
+  .profileContent {
+    display: grid;
+    gap: var(--space3);
+    padding-block-start: var(--space4);
+    border-block-start: 1px solid var(--borderSubtle);
+  }
+
+  .profileLead {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .profileBody {
+    display: grid;
+    gap: var(--space3);
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingRelaxed);
+  }
+
+  .profileAccentText {
+    font-weight: 600;
+    color: var(--textPrimary);
+  }
+
+  .profileCode {
+    padding-block: 0.0625rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radiusXs);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderSubtle);
+    color: var(--textPrimary);
+    font-size: 0.9em;
+    font-weight: 500;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .videoTrigger:hover {
+      background-color: rgb(11 13 17 / 0.24);
+    }
+
+    .videoTrigger:hover .videoPlayBadge {
+      color: var(--colorAccent);
+      border-color: var(--colorAccentBorder);
+    }
+
+    .videoExternalLink:hover {
+      color: var(--colorAccent);
+      border-color: var(--colorAccentBorder);
+      background-color: var(--colorAccentSoft);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .videoTrigger:hover .videoPlayBadge {
+      transform: scale(1.05);
+    }
+
+    .videoFacade:hover .videoPoster {
+      transform: scale(1.025);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .videoTrigger:active .videoPlayBadge {
+      transform: scale(0.95);
+    }
+  }
+
+  /* ========================================================================
+     7. Sección X
      ======================================================================== */
   .socialBanner {
     display: flex;
@@ -567,11 +786,26 @@
     .releaseCard,
     .novelCard,
     .supportCard,
+    .profileCard,
+    .videoFacade,
     .socialBanner,
     .supportIconWrap,
     .socialBrandMark,
     .coverFrame {
       corner-shape: squircle;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .videoExternalLink {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .videoPlayBadge {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
   }
 
@@ -582,6 +816,17 @@
         background-color 120ms ease,
         border-color 120ms ease,
         color 120ms ease;
+    }
+
+    .videoPoster {
+      transition: none;
+    }
+
+    .videoPlayBadge {
+      transition:
+        background-color 120ms ease,
+        color 120ms ease,
+        border-color 120ms ease;
     }
   }
 
@@ -594,11 +839,23 @@
     .releaseCard,
     .novelCard,
     .supportCard,
+    .profileCard,
+    .videoFacade,
+    .videoExternalLink,
+    .profileCode,
     .socialBanner,
     .coverFrame,
     .homeButton {
       border: 1px solid CanvasText;
       box-shadow: none;
+    }
+
+    .videoPlayBadge {
+      background-color: ButtonFace;
+      color: ButtonText;
+      border: 1px solid ButtonText;
+      box-shadow: none;
+      backdrop-filter: none;
     }
 
     .homeButtonPrimary {
