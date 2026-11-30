@@ -1,0 +1,146 @@
+{{- define "css" -}}
+  {{- $rankingCSS := resources.Get "css/ranking.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $rankingCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "head" -}}
+  {{- $novelsSection := site.GetPage "/novelas" -}}
+  {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+  {{- $itemsById := dict -}}
+  {{- with $novelsSection -}}
+    {{- $catalog := partialCached "catalogItems.html" . "novelas-catalog" -}}
+    {{- $coversBase = $catalog.coversBaseURL -}}
+    {{- $itemsById = $catalog.itemsById -}}
+  {{- end -}}
+
+  {{- $coversOrigin := $coversBase -}}
+  {{- with urls.Parse $coversBase -}}
+    {{- if .Scheme -}}
+      {{- $coversOrigin = printf "%s://%s" .Scheme .Host -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne $coversOrigin "" -}}
+    <link rel="preconnect" href="{{ $coversOrigin }}" />
+  {{- end -}}
+
+  {{- with hugo.Data.ranking -}}
+    {{- with .periods.days7 -}}
+      {{- with index . 0 -}}
+        {{- if gt (int (.views | default 0)) 0 -}}
+          {{- $firstId := printf "%v" (.novelId | default "") -}}
+          {{- with index $itemsById $firstId -}}
+            {{- if and (ne $coversBase "") (ne .coverPath "") -}}
+              {{- $firstCoverAvif := printf "%s/%s.avif" $coversBase .coverPath -}}
+              <link rel="preload" as="image" href="{{ $firstCoverAvif }}" type="image/avif" fetchpriority="high" />
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- define "main" -}}
+{{- $novelsSection := site.GetPage "/novelas" -}}
+{{- $rankingSprite := "img/svg/ranking.svg" | relURL -}}
+{{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+{{- $itemsById := dict -}}
+{{- with $novelsSection -}}
+  {{- $catalog := partialCached "catalogItems.html" . "novelas-catalog" -}}
+  {{- $coversBase = $catalog.coversBaseURL -}}
+  {{- $itemsById = $catalog.itemsById -}}
+{{- end -}}
+
+{{- $novelsMeta := dict -}}
+{{- range $id, $item := $itemsById -}}
+  {{- $novelsMeta = merge $novelsMeta (dict $id (dict
+    "id" $item.id
+    "title" $item.title
+    "autor" $item.autor
+    "coverPath" $item.coverPath
+    "url" $item.url
+    "transitionName" $item.transitionName
+    "contenidoAdulto" $item.contenidoAdulto
+  )) -}}
+{{- end -}}
+
+{{- $hasRankingData := ne hugo.Data.ranking nil -}}
+
+<div
+  class="containerLayout rankingPage"
+  data-covers-base="{{ $coversBase }}"
+  data-sprite-url="{{ $rankingSprite }}"
+>
+  <header class="rankingHeader">
+    <div class="rankingTitleRow">
+      <h1 class="rankingTitle">{{ .Title }}</h1>
+      <span id="rankingCountBadge" class="rankingCountBadge" hidden>0 obras</span>
+    </div>
+    <p id="rankingUpdated" class="rankingUpdated textSecondary" hidden>
+      <svg class="rankingUpdatedIcon" width="16" height="16" aria-hidden="true">
+        <use href="{{ $rankingSprite }}#iconCalendar"></use>
+      </svg>
+      <span>Actualizado el <time id="rankingUpdatedDate"></time></span>
+    </p>
+    <p id="rankingSummary" class="rankingSummary textSecondary">
+      {{- if $hasRankingData -}}
+      Cargando clasificación…
+      {{- else -}}
+      Aún no se ha generado el archivo de ranking.
+      {{- end -}}
+    </p>
+  </header>
+
+  <section class="rankingToolbar" aria-label="Controles del ranking">
+    <div class="rankingControlGroup" role="group" aria-label="Rango de tiempo">
+      <button type="button" class="rankingSegmentButton pressable" data-period="days7" aria-pressed="true">
+        7 días
+      </button>
+      <button type="button" class="rankingSegmentButton pressable" data-period="days21" aria-pressed="false">
+        21 días
+      </button>
+      <button type="button" class="rankingSegmentButton pressable" data-period="days30" aria-pressed="false">
+        30 días
+      </button>
+    </div>
+
+    <div class="rankingControlGroup" role="group" aria-label="Cantidad a mostrar">
+      <button type="button" class="rankingSegmentButton pressable" data-limit="top10" aria-pressed="true">
+        Top 10
+      </button>
+      <button type="button" class="rankingSegmentButton pressable" data-limit="all" aria-pressed="false">
+        Todas
+      </button>
+    </div>
+  </section>
+
+  <p id="rankingStatus" class="visuallyHidden" role="status"></p>
+
+  <section id="rankingSection" class="rankingSection" aria-labelledby="rankingListHeading">
+    <h2 id="rankingListHeading" class="visuallyHidden">Clasificación de novelas</h2>
+
+    <div id="rankingTopGrid" class="rankingTopGrid" hidden></div>
+    <div id="rankingRestGrid" class="rankingRestGrid" hidden></div>
+
+    <div id="rankingEmpty" class="rankingEmpty"{{ if $hasRankingData }} hidden{{ end }}>
+      <svg class="rankingEmptyIcon" width="36" height="36" aria-hidden="true">
+        <use href="{{ $rankingSprite }}#iconEmptyRanking"></use>
+      </svg>
+      <p class="rankingEmptyTitle">Sin datos de ranking disponibles</p>
+      <p id="rankingEmptyText" class="rankingEmptyText textSecondary">
+        Todavía no se ha generado el archivo data/ranking.json con las estadísticas de Cloudflare.
+      </p>
+    </div>
+
+    <nav id="rankingPagination" class="rankingPagination" aria-label="Pestañas del ranking" hidden></nav>
+  </section>
+</div>
+
+<script id="rankingData" type="application/json">{{ hugo.Data.ranking | jsonify | safeJS }}</script>
+<script id="rankingNovelsData" type="application/json">{{ $novelsMeta | jsonify | safeJS }}</script>
+{{- end -}}
+
+{{- define "js" -}}
+  {{- $rankingJS := resources.Get "js/ranking.js" | minify | fingerprint -}}
+  <script src="{{ $rankingJS.Permalink }}" defer></script>
+{{- end -}}

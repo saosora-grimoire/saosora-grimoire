@@ -16,6 +16,8 @@ generos:
   - "Escolar"
   - "Romance"
 portada: "dark-guild-fansub/v01"
+relacionadas:
+  - "104"
 sinopsis: |
   ¡La primera colección de relatos cortos repleta de las especiales (y desastrosas) lecciones de magia del bueno-para-nada Glenn!
 
