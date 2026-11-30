@@ -3,9 +3,30 @@
   <link rel="stylesheet" href="{{ $homeCSS.Permalink }}" />
 {{- end -}}
 
+{{- define "head" -}}
+  {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+  {{- $coversOrigin := $coversBase -}}
+  {{- with urls.Parse $coversBase -}}
+    {{- if .Scheme -}}
+      {{- $coversOrigin = printf "%s://%s" .Scheme .Host -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne $coversOrigin "" -}}
+    <link rel="preconnect" href="{{ $coversOrigin }}" />
+  {{- end -}}
+{{- end -}}
+
 {{- define "main" -}}
 {{- $homeSprite := "img/svg/home.svg" | relURL -}}
 {{- $mainSprite := "img/svg/main.svg" | relURL -}}
+{{- $novelsSection := site.GetPage "/novelas" -}}
+{{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+{{- $releaseItems := slice -}}
+{{- if ne $novelsSection nil -}}
+  {{- $releasesData := partialCached "latestReleases.html" $novelsSection "latest-releases" -}}
+  {{- $coversBase = $releasesData.coversBaseURL | default $coversBase -}}
+  {{- $releaseItems = first 2 ($releasesData.items | default (slice)) -}}
+{{- end -}}
 {{- $profileVideoId := "okSH7IMoTwY" -}}
 {{- $profileVideoTitle := "Maquetación de ePub usando como base el PDF (sin comentarios)" -}}
 {{- $profileVideoUrl := printf "https://youtu.be/%s" $profileVideoId -}}
@@ -46,18 +67,85 @@
     </dl>
   </section>
 
-  <!-- 3. Últimos lanzamientos (estructura pendiente de catálogo) -->
-  <section class="homeSection">
+  <!-- 3. Últimos lanzamientos -->
+  {{- $hasReleases := gt (len $releaseItems) 0 -}}
+  <section class="homeSection" aria-labelledby="latestReleasesHeading">
     <div class="sectionHeader">
-      <h2 class="sectionTitle">Últimos lanzamientos</h2>
+      <h2 id="latestReleasesHeading" class="sectionTitle">Últimos lanzamientos</h2>
+      {{- if not $hasReleases }}
       <span class="statusPill">Próximamente</span>
+      {{- end }}
     </div>
     <p class="sectionLead textSecondary">
+      {{- if $hasReleases -}}
+      Los volúmenes maquetados y publicados más recientemente en el catálogo.
+      {{- else -}}
       Aquí se mostrarán los dos volúmenes publicados más recientemente junto con su portada, número de volumen y fecha.
+      {{- end -}}
     </p>
 
     <div class="releasesGrid">
-      {{- range slice 1 2 }}
+      {{- if $hasReleases -}}
+        {{- range $releaseItems -}}
+          {{- $coverAvif := cond (and (ne $coversBase "") (ne .coverPath "")) (printf "%s/%s.avif" $coversBase .coverPath) "" -}}
+          {{- $coverJpg := cond (and (ne $coversBase "") (ne .coverPath "")) (printf "%s/%s.jpg" $coversBase .coverPath) "" -}}
+      <article class="releaseCard">
+        <a class="releaseCardLink pressable" href="{{ .novelUrl }}">
+          <span class="coverFrame releaseCover">
+            {{- if and (ne $coverAvif "") (ne $coverJpg "") -}}
+            <picture>
+              <source srcset="{{ $coverAvif }}" type="image/avif" />
+              <img
+                class="coverImage"
+                src="{{ $coverJpg }}"
+                alt=""
+                width="300"
+                height="429"
+                decoding="async"
+              />
+            </picture>
+            {{- else -}}
+            <svg class="coverPlaceholderIcon" width="28" height="28" aria-hidden="true">
+              <use href="{{ $homeSprite }}#iconBook"></use>
+            </svg>
+            {{- end -}}
+          </span>
+
+          <div class="releaseBody">
+            <div class="releaseMeta">
+              <div class="releaseBadges">
+                <span class="volumeBadge">{{ .volumeLabel }}</span>
+                {{- with .variantBadge }}
+                <span class="releaseVariantBadge">{{ . }}</span>
+                {{- end }}
+              </div>
+              <time class="releaseDate textSecondary" datetime="{{ .isoDate }}">{{ .formattedDate }}</time>
+            </div>
+
+            <h3 class="releaseTitle">{{ .novelTitle }}</h3>
+
+            {{- if or (ne .author "") (ne .scanGroup "") }}
+            <dl class="releaseCredits textSecondary">
+              {{- with .author }}
+              <div class="releaseCreditItem">
+                <dt class="releaseCreditLabel">Autor:</dt>
+                <dd class="releaseCreditValue">{{ . }}</dd>
+              </div>
+              {{- end }}
+              {{- with .scanGroup }}
+              <div class="releaseCreditItem">
+                <dt class="releaseCreditLabel">Grupo:</dt>
+                <dd class="releaseCreditValue">{{ . }}</dd>
+              </div>
+              {{- end }}
+            </dl>
+            {{- end }}
+          </div>
+        </a>
+      </article>
+        {{- end -}}
+      {{- else -}}
+        {{- range slice 1 2 }}
       <article class="releaseCard isPending">
         <div class="coverFrame releaseCover" aria-hidden="true">
           <svg class="coverPlaceholderIcon" width="28" height="28">
@@ -73,7 +161,8 @@
           <p class="releaseDate textSecondary">Fecha por anunciar</p>
         </div>
       </article>
-      {{- end }}
+        {{- end }}
+      {{- end -}}
     </div>
   </section>
 

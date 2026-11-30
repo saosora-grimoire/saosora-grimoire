@@ -582,7 +582,256 @@
   }
 
   /* ========================================================================
-     5. Modal nativa de descarga (<dialog>)
+     5. Series relacionadas / mismo universo (carrusel de una sola línea)
+     ======================================================================== */
+  .relatedCarousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .relatedControls {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space2);
+  }
+
+  .relatedNavButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+    color: var(--textSecondary);
+    touch-action: manipulation;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      opacity var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .relatedNavIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .relatedNavButton:not(:disabled):hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderStrong);
+      color: var(--textPrimary);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .relatedNavButton:not(:disabled):active {
+    background-color: var(--bgActive);
+  }
+
+  .relatedNavButton:disabled {
+    opacity: 0.42;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .relatedNavButton:disabled:active {
+    transform: none;
+  }
+
+  .relatedTrack {
+    --visibleCards: 2;
+    --trackGap: var(--space3);
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--trackGap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 3px;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    padding: var(--space2) 3px;
+    margin: calc(var(--space2) * -1) -3px;
+  }
+
+  .relatedTrack::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .relatedTrack {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @container novelSection (inline-size >= 30rem) {
+    .relatedTrack {
+      --visibleCards: 3;
+    }
+  }
+
+  @container novelSection (inline-size >= 44rem) {
+    .relatedTrack {
+      --visibleCards: 4;
+      --trackGap: var(--space4);
+    }
+  }
+
+  @container novelSection (inline-size >= 60rem) {
+    .relatedTrack {
+      --visibleCards: 5;
+    }
+  }
+
+  .relatedCard {
+    flex: 0 0
+      calc(
+        (100% - (var(--visibleCards) - 1) * var(--trackGap)) /
+          var(--visibleCards)
+      );
+    min-inline-size: 0;
+    display: flex;
+    scroll-snap-align: start;
+  }
+
+  .relatedCardLink {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    gap: var(--space3);
+    inline-size: 100%;
+    padding: var(--space3);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    text-decoration: none;
+    transition:
+      border-color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .relatedCardMeta {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+    min-inline-size: 0;
+    padding-inline: var(--space1);
+  }
+
+  .relatedCardTitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--textSm);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    overflow-wrap: break-word;
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  .relatedCardByline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2);
+    min-inline-size: 0;
+  }
+
+  .relatedCardAuthor {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    font-size: var(--textXs);
+    line-height: var(--leadingNormal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .relatedAdultBadge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.0625rem;
+    padding-inline: 0.4375rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--colorDangerSoft);
+    border: 1px solid var(--colorDangerBorder);
+    color: var(--colorDanger);
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .relatedCardLink:hover {
+      border-color: var(--colorAccentBorder);
+      box-shadow: var(--shadowMd);
+    }
+
+    .relatedCardLink:hover .relatedCardTitle {
+      color: var(--colorAccent);
+    }
+  }
+
+  .relatedMarkers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+  }
+
+  .relatedMarkerButton {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+    border-radius: var(--radiusFull);
+    touch-action: manipulation;
+  }
+
+  .relatedMarkerDot {
+    display: block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--borderStrong);
+    transition:
+      inline-size var(--durationFast) var(--easeOut),
+      background-color var(--durationFast) var(--easeOut);
+  }
+
+  .relatedMarkerButton[aria-current="true"] .relatedMarkerDot {
+    inline-size: 1.375rem;
+    background-color: var(--colorAccent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .relatedMarkerButton:not([aria-current="true"]):hover .relatedMarkerDot {
+      background-color: var(--textSecondary);
+    }
+  }
+
+  /* ========================================================================
+     6. Modal nativa de descarga (<dialog>)
      ======================================================================== */
   .downloadModal {
     margin: auto;
@@ -876,6 +1125,7 @@
     .novelNote,
     .volumeTrigger,
     .detailsGrid,
+    .relatedCardLink,
     .downloadModal,
     .modalMetaList,
     .modalPatreonNote {
@@ -892,7 +1142,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .novelHeroCover {
+    .novelHeroCover,
+    .relatedCover {
       view-transition-name: none !important;
     }
 
@@ -905,6 +1156,10 @@
     .sortToggleButton,
     .volumeTrigger,
     .volumeNumber,
+    .relatedNavButton,
+    .relatedCardLink,
+    .relatedCardTitle,
+    .relatedMarkerDot,
     .modalButton {
       transition:
         background-color 120ms ease,
@@ -929,6 +1184,9 @@
     .volumeStatusBadge,
     .detailsGrid,
     .genreTag,
+    .relatedNavButton,
+    .relatedCardLink,
+    .relatedAdultBadge,
     .downloadModal,
     .modalMetaList,
     .modalPatreonNote,

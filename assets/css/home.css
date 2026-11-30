@@ -243,9 +243,25 @@
     aspect-ratio: 1 / 1.43;
     border-radius: var(--radiusMd);
     background-color: var(--bgSubtle);
-    border: 1px dashed var(--borderDefault);
+    border: 1px solid var(--borderSubtle);
     color: var(--textSecondary);
     overflow: hidden;
+  }
+
+  .isPending .coverFrame {
+    border-style: dashed;
+    border-color: var(--borderDefault);
+  }
+
+  .coverFrame picture,
+  .coverImage {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .coverImage {
+    object-fit: cover;
   }
 
   .coverPlaceholderIcon {
@@ -283,10 +299,17 @@
   }
 
   .releaseCard {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .releaseCard.isPending,
+  .releaseCardLink {
     display: grid;
     grid-template-columns: minmax(5.5rem, 7.5rem) minmax(0, 1fr);
     gap: var(--space4);
     align-items: center;
+    inline-size: 100%;
     padding: var(--space4);
     border-radius: var(--radiusLg);
     background-color: var(--bgSurface);
@@ -294,17 +317,46 @@
     box-shadow: var(--shadowSm);
   }
 
+  .releaseCardLink {
+    text-decoration: none;
+    transition:
+      border-color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .releaseCardLink:hover {
+      border-color: var(--colorAccentBorder);
+      box-shadow: var(--shadowMd);
+    }
+
+    .releaseCardLink:hover .releaseTitle {
+      color: var(--colorAccent);
+    }
+  }
+
   .releaseBody {
     display: grid;
     gap: var(--space2);
     min-inline-size: 0;
+    align-content: center;
   }
 
   .releaseMeta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space2);
+    justify-content: space-between;
+    gap: var(--space1) var(--space2);
+  }
+
+  .releaseBadges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    min-inline-size: 0;
   }
 
   .volumeBadge {
@@ -320,16 +372,72 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .releaseVariantBadge {
+    display: inline-flex;
+    align-items: center;
+    max-inline-size: 100%;
+    padding-block: 0.125rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radiusXs);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderDefault);
+    color: var(--textSecondary);
+    font-size: var(--textXs);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+
   .releaseTitle {
-    font-size: var(--textXl);
+    min-inline-size: 0;
+    font-size: clamp(var(--textBase), 0.95rem + 0.35vw, var(--textXl));
     font-weight: 600;
     line-height: var(--leadingSnug);
     color: var(--textPrimary);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  .releaseCredits {
+    display: grid;
+    gap: 0.1875rem;
+    min-inline-size: 0;
+    font-size: var(--textXs);
+    line-height: var(--leadingNormal);
+  }
+
+  .releaseCreditItem {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    min-inline-size: 0;
+  }
+
+  .releaseCreditLabel {
+    flex: none;
+    color: var(--textTertiary);
+    font-weight: 500;
+  }
+
+  .releaseCreditValue {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--textSecondary);
+    font-weight: 500;
   }
 
   .releaseDate {
     font-family: var(--fontMono);
     font-size: var(--textXs);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   /* ========================================================================
@@ -777,7 +885,8 @@
   /* Suavizado squircle progresivo */
   @supports (corner-shape: squircle) {
     .heroStats,
-    .releaseCard,
+    .releaseCard.isPending,
+    .releaseCardLink,
     .novelCard,
     .supportCard,
     .profileCard,
@@ -805,11 +914,16 @@
 
   /* Preferencias de accesibilidad y alto contraste */
   @media (prefers-reduced-motion: reduce) {
-    .homeButton {
+    .homeButton,
+    .releaseCardLink {
       transition:
         background-color 120ms ease,
         border-color 120ms ease,
         color 120ms ease;
+    }
+
+    .releaseTitle {
+      transition: color 120ms ease;
     }
 
     .videoPoster {
@@ -830,7 +944,9 @@
     .statusPill,
     .pendingBadge,
     .volumeBadge,
-    .releaseCard,
+    .releaseVariantBadge,
+    .releaseCard.isPending,
+    .releaseCardLink,
     .novelCard,
     .supportCard,
     .profileCard,

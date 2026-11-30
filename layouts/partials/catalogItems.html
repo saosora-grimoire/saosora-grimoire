@@ -72,6 +72,12 @@
 {{- end -}}
 
 {{- $sortedItems := sort $items "sortTitle" "asc" -}}
+{{- $itemsById := dict -}}
+{{- range $sortedItems -}}
+  {{- if ne .id "" -}}
+    {{- $itemsById = merge $itemsById (dict .id .) -}}
+  {{- end -}}
+{{- end -}}
 
 {{- $demoList := slice -}}
 {{- range $name, $_ := $demoSet -}}
@@ -96,6 +102,7 @@
 {{- return (dict
   "coversBaseURL" $coversBase
   "items" $sortedItems
+  "itemsById" $itemsById
   "demografias" $demografias
   "generos" $generos
   "hasAdultContent" (gt $adultCount 0)

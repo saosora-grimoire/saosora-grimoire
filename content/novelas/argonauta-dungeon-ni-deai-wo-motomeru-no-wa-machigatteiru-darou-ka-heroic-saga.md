@@ -14,6 +14,8 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "turret-translations/v01"
+relacionadas:
+  - "011"
 sinopsis: |
   “Argonauta”.
 

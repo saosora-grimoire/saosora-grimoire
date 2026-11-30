@@ -14,6 +14,8 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "kasnia-project/v01"
+relacionadas:
+  - "076"
 sinopsis: |
   El caballero honorario del Reino de Galarc, Haruto Amakawa-kyou, ¡tiene un talento especial poco conocido! Eso es… ¡que es muy hábil en la cocina!
 

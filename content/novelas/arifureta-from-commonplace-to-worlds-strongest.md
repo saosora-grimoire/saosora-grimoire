@@ -19,6 +19,8 @@ generos:
   - "Romance"
   - "Sobrenatural"
 portada: "true-flames-project/v01"
+relacionadas:
+  - "004"
 sinopsis: |
   Hajime Nagumo, de diecisiete años, es el otaku promedio de todos los días. Sin embargo, su sencilla vida de trasnochar y dormir en la escuela de repente da un vuelco cuando él, junto con el resto de su clase, es convocado a un mundo de fantasía.
 

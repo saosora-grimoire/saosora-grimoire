@@ -19,6 +19,8 @@ generos:
   - "Romance"
   - "Sobrenatural"
 portada: "artyom/v01"
+relacionadas:
+  - "003"
 sinopsis: |
   Esta es la historia de lo que sucedió mucho antes de que Hajime fuera invocado a Tortus.
 

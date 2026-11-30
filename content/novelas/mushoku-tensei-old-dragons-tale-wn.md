@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-chj-spa"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   En la Montaña Dragon Road, vive un antiguo dragón en forma humana.
 

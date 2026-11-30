@@ -14,6 +14,8 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "every-translations/v01"
+relacionadas:
+  - "077"
 sinopsis: |
   Rio es un niño huérfano que malvive en uno de los peores barrios de la ciudad. De repente, al cumplir la edad de siete años, descubre que es la reencarnación de Haruto Amakawa, un estudiante universitario japonés con un trágico pasado.
 

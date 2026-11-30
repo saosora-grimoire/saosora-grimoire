@@ -15,6 +15,8 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "anime-y-traducciones/v01"
+relacionadas:
+  - "093"
 sinopsis: |
   ¡El primer spin-off de Roshidere es una inesperada reencarnación isekai!
 

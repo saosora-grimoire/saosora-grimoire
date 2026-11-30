@@ -15,6 +15,8 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "kurosaki-vizard-translation/v01"
+relacionadas:
+  - "002"
 sinopsis: |
   La enorme Ciudad laberinto Orario, es la puerta de entrada al enorme laberinto subterráneo conocido comúnmente como «Calabozo». Su extraño nombre provoca emoción, un lugar para ganar honor, y tal vez incluso un romance con una chica hermosa. Un lugar donde las personas contienen la respiración, con la esperanza de obtener todo lo que desean, un lugar donde un joven solitario se encuentra con una pequeña «Diosa».
 

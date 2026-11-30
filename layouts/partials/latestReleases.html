@@ -1,0 +1,84 @@
+{{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+{{- $releases := slice -}}
+
+{{- range .RegularPages -}}
+  {{- $novelTitle := .Title -}}
+  {{- $novelUrl := .RelPermalink -}}
+  {{- $author := strings.TrimSpace (.Params.autor | default "") -}}
+  {{- $rawId := printf "%v" (.Params.id | default "") -}}
+  {{- $idClean := strings.TrimLeft "0" $rawId -}}
+  {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
+
+  {{- range (.Params.descargas | default (slice)) -}}
+    {{- $groupName := strings.TrimSpace (.grupo | default "") -}}
+    {{- $defaultGroupSlug := replaceRE "^-+|-+$" "" (replaceRE "-+" "-" ($groupName | urlize)) -}}
+    {{- $groupSlug := strings.TrimLeft "/" (strings.TrimRight "/" (strings.TrimSpace (.slugGrupo | default $defaultGroupSlug))) -}}
+
+    {{- range (.volumenes | default (slice)) -}}
+      {{- $statusLower := lower (strings.TrimSpace (.estado | default "publicado")) -}}
+      {{- $rawDate := .fechaActualizacion -}}
+      {{- $rawDateStr := strings.TrimSpace (printf "%v" ($rawDate | default "")) -}}
+
+      {{- if and (eq $statusLower "publicado") (ne $rawDateStr "") -}}
+        {{- $parsedTime := time.AsTime $rawDate -}}
+        {{- $isoDate := $parsedTime.Format "2006-01-02" -}}
+        {{- $formattedDate := $parsedTime | time.Format ":date_medium" -}}
+
+        {{- $numStr := printf "%v" (.numero | default 0) -}}
+        {{- $rawOrder := $numStr -}}
+        {{- if and (isset . "orden") (ne .orden nil) (ne (printf "%v" .orden) "") -}}
+          {{- $rawOrder = printf "%v" .orden -}}
+        {{- end -}}
+        {{- $volSortKey := float $rawOrder -}}
+
+        {{- $parts := split $numStr "." -}}
+        {{- $intStr := strings.TrimLeft "0" (index $parts 0) -}}
+        {{- $intVal := cond (eq $intStr "") 0 (int $intStr) -}}
+        {{- $volPadded := printf "%02d" $intVal -}}
+        {{- $volBaseFile := printf "v%s" $volPadded -}}
+        {{- if gt (len $parts) 1 -}}
+          {{- $volBaseFile = printf "v%s.%s" $volPadded (index $parts 1) -}}
+        {{- end -}}
+
+        {{- $coverSuffix := strings.TrimSpace (.sufijoPortada | default "") -}}
+        {{- $customFile := strings.TrimLeft "/" (strings.TrimSpace (.archivoPortada | default "")) -}}
+        {{- $customFile = strings.TrimSuffix ".jpg" (strings.TrimSuffix ".avif" $customFile) -}}
+        {{- $volFile := cond (ne $customFile "") $customFile (printf "%s%s" $volBaseFile $coverSuffix) -}}
+        {{- $coverPath := cond (and (ne $novelId "") (ne $groupSlug "") (ne $volFile "")) (printf "%s/%s/%s" $novelId $groupSlug $volFile) "" -}}
+
+        {{- $variant := strings.TrimSpace (.variante | default (.etiqueta | default "")) -}}
+        {{- $isAttachedVariant := hasPrefix $variant "+" -}}
+        {{- $volumeLabel := cond $isAttachedVariant (printf "Vol. %s%s" $numStr $variant) (printf "Vol. %s" $numStr) -}}
+        {{- $variantBadge := cond $isAttachedVariant "" $variant -}}
+
+        {{- $scanGroup := $groupName -}}
+        {{- with .creditos -}}
+          {{- $scanGroup = strings.TrimSpace (.grupo | default $groupName) -}}
+        {{- end -}}
+
+        {{- $releases = $releases | append (dict
+          "novelTitle" $novelTitle
+          "novelSortTitle" (lower $novelTitle)
+          "novelUrl" $novelUrl
+          "author" $author
+          "scanGroup" $scanGroup
+          "coverPath" $coverPath
+          "volumeLabel" $volumeLabel
+          "variantBadge" $variantBadge
+          "volSortKey" $volSortKey
+          "isoDate" $isoDate
+          "formattedDate" $formattedDate
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sortedReleases := sort $releases "novelSortTitle" "asc" -}}
+{{- $sortedReleases = sort $sortedReleases "volSortKey" "asc" -}}
+{{- $sortedReleases = sort $sortedReleases "isoDate" "desc" -}}
+
+{{- return (dict
+  "coversBaseURL" $coversBase
+  "items" $sortedReleases
+) -}}

@@ -14,6 +14,8 @@ generos:
   - "Recuentos de la vida"
   - "Romance"
 portada: "darkness-dragons-translation/v01"
+relacionadas:
+  - "092"
 sinopsis: |
   Alisa Mikhailovna Kujou es la “princesa solitaria” de la Academia Privada Seiren. Es una belleza medio rusa con cabello plateado, está en la cima de su clase, es tesorera del consejo estudiantil y… es alguien completamente inalcanzable.
 

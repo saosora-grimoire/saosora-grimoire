@@ -17,6 +17,19 @@ generos:
   - "Romance"
   - "Sin Censura"
 portada: "lucius-seneca/v01-chj-bn"
+relacionadas:
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   Un hombre desempleado de treinta y cuatro años muere en un accidente. Cuando despierta, se encuentra en un mundo diferente de espadas y magia.
 

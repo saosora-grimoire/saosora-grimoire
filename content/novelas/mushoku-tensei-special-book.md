@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "059"
 sinopsis: |
   La obra que es considerada “la cúspide” de las novelas de reencarnación en otro mundo, “Mushoku Tensei: Jobless Reincarnation”, finalmente concluye su historia principal con el volumen 26. ¡Para celebrar este hito, se ha lanzado el “Special Book”!
 

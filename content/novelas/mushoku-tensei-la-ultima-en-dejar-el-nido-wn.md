@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-spa"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   La serie Redundancy es un spin-off de Mushoku Tensei: Jobless Reincarnation. Después de su victoria en la batalla en el Reino de Biheiril, Rudeus Greyrat… ¿qué pensará y qué hará a continuación?
 

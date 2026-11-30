@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-chj-spa"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   Paul Gaiden es una precuela de la serie Mushoku Tensei que narra la vida de Paul Greyrat, padre del protagonista Rudeus, centrándose en su infancia, adolescencia, la formación de su grupo de aventureros y su retiro como uno.
 

@@ -385,9 +385,133 @@
       {{- end -}}
     </dl>
   </section>
+
+  {{- $relatedItems := slice -}}
+  {{- with .Params.relacionadas -}}
+    {{- $novelsSection := site.GetPage "/novelas" -}}
+    {{- if ne $novelsSection nil -}}
+      {{- $catalog := partialCached "catalogItems.html" $novelsSection "novelas-catalog" -}}
+      {{- $itemsById := $catalog.itemsById | default dict -}}
+      {{- $seenRelated := dict -}}
+      {{- range . -}}
+        {{- $rawRelId := strings.TrimSpace (printf "%v" .) -}}
+        {{- $relIdClean := strings.TrimLeft "0" $rawRelId -}}
+        {{- $relId := cond (eq $rawRelId "") "" (cond (eq $relIdClean "") "000" (printf "%03d" (int $relIdClean))) -}}
+        {{- if and (ne $relId "") (ne $relId $novelId) (not (index $seenRelated $relId)) -}}
+          {{- with index $itemsById $relId -}}
+            {{- $seenRelated = merge $seenRelated (dict $relId true) -}}
+            {{- $relatedItems = $relatedItems | append . -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $relatedCount := len $relatedItems -}}
+  {{- if gt $relatedCount 0 }}
+  <!-- 5. Series relacionadas / mismo universo (carrusel horizontal) -->
+  <section class="novelSection relatedSection" aria-labelledby="relatedHeading">
+    <div
+      class="relatedCarousel"
+      role="region"
+      aria-roledescription="carousel"
+      aria-labelledby="relatedHeading"
+    >
+      <div class="sectionHeader">
+        <h2 id="relatedHeading" class="sectionTitle">Series relacionadas</h2>
+
+        {{- if gt $relatedCount 2 }}
+        <div id="relatedControls" class="relatedControls" hidden>
+          <button
+            type="button"
+            id="relatedPrevButton"
+            class="relatedNavButton pressable"
+            data-direction="previous"
+            aria-label="Obra anterior"
+            disabled
+          >
+            <svg class="relatedNavIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $novelsSprite }}#iconChevronLeft"></use>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="relatedNextButton"
+            class="relatedNavButton pressable"
+            data-direction="next"
+            aria-label="Obra siguiente"
+          >
+            <svg class="relatedNavIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $novelsSprite }}#iconChevronRight"></use>
+            </svg>
+          </button>
+        </div>
+        {{- end }}
+      </div>
+
+      <div
+        id="relatedTrack"
+        class="relatedTrack"
+        tabindex="0"
+        role="group"
+        aria-label="Obras relacionadas"
+      >
+        {{- range $index, $item := $relatedItems -}}
+          {{- $coverAvif := cond (and (ne $coversBase "") (ne $item.coverPath "")) (printf "%s/%s.avif" $coversBase $item.coverPath) "" -}}
+          {{- $coverJpg := cond (and (ne $coversBase "") (ne $item.coverPath "")) (printf "%s/%s.jpg" $coversBase $item.coverPath) "" -}}
+        <article
+          class="relatedCard"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ add $index 1 }} de {{ $relatedCount }}"
+        >
+          <a class="relatedCardLink pressable" href="{{ $item.url }}">
+            <span class="coverFrame relatedCover" style="view-transition-name: {{ $item.transitionName }};">
+              {{- if and (ne $coverAvif "") (ne $coverJpg "") -}}
+              <picture>
+                <source srcset="{{ $coverAvif }}" type="image/avif" />
+                <img
+                  class="coverImage"
+                  src="{{ $coverJpg }}"
+                  alt="Portada de {{ $item.title }}"
+                  width="300"
+                  height="429"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              {{- end -}}
+            </span>
+            <span class="relatedCardMeta">
+              <span class="relatedCardTitle">{{ $item.title }}</span>
+              {{- if or (ne $item.autor "") $item.contenidoAdulto }}
+              <span class="relatedCardByline">
+                {{- with $item.autor }}
+                <span class="relatedCardAuthor textSecondary">{{ . }}</span>
+                {{- end }}
+                {{- if $item.contenidoAdulto -}}
+                <span class="relatedAdultBadge">
+                  +18<span class="visuallyHidden"> (Contenido adulto)</span>
+                </span>
+                {{- end -}}
+              </span>
+              {{- end }}
+            </span>
+          </a>
+        </article>
+        {{- end -}}
+      </div>
+
+      {{- if gt $relatedCount 2 }}
+      <p id="relatedStatus" class="visuallyHidden" role="status" aria-live="polite"></p>
+      <nav id="relatedMarkers" class="relatedMarkers" aria-label="Posición del carrusel" hidden></nav>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
 </div>
 
-<!-- 5. Modal de descarga de volumen -->
+<!-- 6. Modal de descarga de volumen -->
 <dialog id="downloadModal" class="downloadModal" aria-labelledby="downloadModalTitle" closedby="any">
   <div class="downloadModalCard">
     <header class="modalHeader">

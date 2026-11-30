@@ -375,4 +375,331 @@
       });
     }
   }
+
+  // Carrusel de series relacionadas / mismo universo.
+  function initRelatedCarousel() {
+    const track = document.getElementById("relatedTrack");
+    const controls = document.getElementById("relatedControls");
+    const prevButton = document.getElementById("relatedPrevButton");
+    const nextButton = document.getElementById("relatedNextButton");
+    const markersNav = document.getElementById("relatedMarkers");
+    const statusNode = document.getElementById("relatedStatus");
+    if (!track || !controls || !prevButton || !nextButton) return;
+
+    const cards = Array.from(track.querySelectorAll(".relatedCard"));
+    if (cards.length === 0) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stepOffsets = [0];
+    let visibleCount = cards.length;
+    let currentMarkerIndex = 0;
+    let lastSettledIndex = 0;
+    let pendingTargetIndex = null;
+    let scrollOriginLeft = null;
+    let hasUserInteracted = false;
+    let rafId = 0;
+    let scrollFallbackTimer = 0;
+
+    function computeLayout() {
+      const trackStyle = window.getComputedStyle(track);
+      const parsedVisible = Number.parseInt(
+        trackStyle.getPropertyValue("--visibleCards"),
+        10,
+      );
+      visibleCount =
+        Number.isFinite(parsedVisible) && parsedVisible > 0
+          ? Math.min(parsedVisible, cards.length)
+          : cards.length;
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (maxScroll <= 2) {
+        stepOffsets = [0];
+        return false;
+      }
+
+      const paddingStart = Number.parseFloat(trackStyle.paddingInlineStart) || 0;
+      const trackRectLeft = track.getBoundingClientRect().left;
+      const offsets = [];
+
+      for (const card of cards) {
+        const rawOffset =
+          card.getBoundingClientRect().left -
+          trackRectLeft +
+          track.scrollLeft -
+          paddingStart;
+        const clamped = Math.max(0, Math.min(maxScroll, Math.round(rawOffset)));
+        if (
+          offsets.length === 0 ||
+          clamped - offsets[offsets.length - 1] > 2
+        ) {
+          offsets.push(clamped);
+        }
+      }
+
+      stepOffsets = offsets.length > 0 ? offsets : [0];
+      return stepOffsets.length > 1;
+    }
+
+    function getNearestStepIndex(scrollLeft = track.scrollLeft) {
+      let nearestIndex = 0;
+      let nearestDistance = Infinity;
+      for (let i = 0; i < stepOffsets.length; i++) {
+        const distance = Math.abs(stepOffsets[i] - scrollLeft);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = i;
+        }
+      }
+      return nearestIndex;
+    }
+
+    function setActiveMarker(index) {
+      currentMarkerIndex = index;
+      if (!markersNav) return;
+      const markerButtons = markersNav.querySelectorAll(".relatedMarkerButton");
+      markerButtons.forEach((button, idx) => {
+        if (idx === index) {
+          button.setAttribute("aria-current", "true");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function updateNavigationButtons(index) {
+      const atStart = index <= 0;
+      const atEnd = index >= stepOffsets.length - 1;
+      const focusedElement = document.activeElement;
+
+      prevButton.disabled = atStart;
+      nextButton.disabled = atEnd;
+
+      if (focusedElement === prevButton && prevButton.disabled && !nextButton.disabled) {
+        nextButton.focus({ preventScroll: true });
+      } else if (
+        focusedElement === nextButton &&
+        nextButton.disabled &&
+        !prevButton.disabled
+      ) {
+        prevButton.focus({ preventScroll: true });
+      }
+    }
+
+    function announcePosition(index) {
+      if (!statusNode || !hasUserInteracted || index === lastSettledIndex) return;
+      const firstVisible = Math.min(cards.length, index + 1);
+      const lastVisible = Math.min(cards.length, index + visibleCount);
+      statusNode.textContent =
+        firstVisible === lastVisible
+          ? `Obra ${firstVisible} de ${cards.length}`
+          : `Mostrando obras ${firstVisible} a ${lastVisible} de ${cards.length}`;
+    }
+
+    function scrollToStep(targetIndex) {
+      const clampedIndex = Math.max(
+        0,
+        Math.min(stepOffsets.length - 1, targetIndex),
+      );
+      hasUserInteracted = true;
+      pendingTargetIndex = clampedIndex;
+      scrollOriginLeft = track.scrollLeft;
+
+      if (clampedIndex !== currentMarkerIndex) {
+        setActiveMarker(clampedIndex);
+      }
+
+      track.scrollTo({
+        left: stepOffsets[clampedIndex],
+        behavior: motionQuery.matches ? "auto" : "smooth",
+      });
+
+      if (
+        motionQuery.matches ||
+        Math.abs(track.scrollLeft - stepOffsets[clampedIndex]) <= 1
+      ) {
+        handleScrollSettled();
+      }
+    }
+
+    function rebuildMarkers() {
+      if (!markersNav) return;
+      if (stepOffsets.length <= 1) {
+        markersNav.replaceChildren();
+        markersNav.hidden = true;
+        return;
+      }
+
+      const existingCount = markersNav.children.length;
+      if (existingCount === stepOffsets.length) {
+        markersNav.hidden = false;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < stepOffsets.length; i++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "relatedMarkerButton pressable";
+        button.dataset.stepIndex = String(i);
+        const startItem = i + 1;
+        const endItem = Math.min(cards.length, i + visibleCount);
+        button.setAttribute(
+          "aria-label",
+          startItem === endItem
+            ? `Ir a la obra ${startItem}`
+            : `Mostrar desde la obra ${startItem} hasta la ${endItem}`,
+        );
+
+        const dot = document.createElement("span");
+        dot.className = "relatedMarkerDot";
+        dot.setAttribute("aria-hidden", "true");
+        button.append(dot);
+        fragment.append(button);
+      }
+
+      markersNav.replaceChildren(fragment);
+      markersNav.hidden = false;
+    }
+
+    function syncCarouselLayout({ preserveSilent = true } = {}) {
+      const isScrollable = computeLayout();
+      controls.hidden = !isScrollable;
+
+      if (!isScrollable) {
+        if (markersNav) {
+          markersNav.replaceChildren();
+          markersNav.hidden = true;
+        }
+        prevButton.disabled = true;
+        nextButton.disabled = true;
+        lastSettledIndex = 0;
+        currentMarkerIndex = 0;
+        pendingTargetIndex = null;
+        return;
+      }
+
+      rebuildMarkers();
+      const index = getNearestStepIndex();
+      setActiveMarker(index);
+      updateNavigationButtons(index);
+      if (preserveSilent) {
+        lastSettledIndex = index;
+      }
+    }
+
+    function handleScrollSettled() {
+      if (pendingTargetIndex !== null && scrollOriginLeft !== null) {
+        const targetOffset = stepOffsets[pendingTargetIndex];
+        if (
+          Math.abs(track.scrollLeft - scrollOriginLeft) <= 1 &&
+          Math.abs(targetOffset - scrollOriginLeft) > 2
+        ) {
+          return;
+        }
+      }
+
+      const settledIndex = getNearestStepIndex();
+      pendingTargetIndex = null;
+      scrollOriginLeft = null;
+
+      if (settledIndex !== currentMarkerIndex) {
+        setActiveMarker(settledIndex);
+      }
+      updateNavigationButtons(settledIndex);
+      announcePosition(settledIndex);
+      lastSettledIndex = settledIndex;
+    }
+
+    prevButton.addEventListener("click", () => {
+      const baseIndex =
+        pendingTargetIndex !== null ? pendingTargetIndex : getNearestStepIndex();
+      scrollToStep(baseIndex - 1);
+    });
+
+    nextButton.addEventListener("click", () => {
+      const baseIndex =
+        pendingTargetIndex !== null ? pendingTargetIndex : getNearestStepIndex();
+      scrollToStep(baseIndex + 1);
+    });
+
+    if (markersNav) {
+      markersNav.addEventListener("click", (event) => {
+        const marker = event.target.closest(".relatedMarkerButton");
+        if (!marker) return;
+        const targetIndex = Number.parseInt(marker.dataset.stepIndex || "0", 10);
+        if (Number.isFinite(targetIndex)) {
+          scrollToStep(targetIndex);
+        }
+      });
+    }
+
+    track.addEventListener(
+      "pointerdown",
+      () => {
+        hasUserInteracted = true;
+        pendingTargetIndex = null;
+        scrollOriginLeft = null;
+      },
+      { passive: true },
+    );
+
+    track.addEventListener("keydown", () => {
+      hasUserInteracted = true;
+    });
+
+    const supportsScrollEnd = "onscrollend" in window;
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (pendingTargetIndex === null && !rafId) {
+          rafId = window.requestAnimationFrame(() => {
+            rafId = 0;
+            const liveIndex = getNearestStepIndex();
+            if (liveIndex !== currentMarkerIndex) {
+              setActiveMarker(liveIndex);
+            }
+          });
+        }
+
+        if (!supportsScrollEnd) {
+          window.clearTimeout(scrollFallbackTimer);
+          scrollFallbackTimer = window.setTimeout(handleScrollSettled, 120);
+        }
+      },
+      { passive: true },
+    );
+
+    if (supportsScrollEnd) {
+      track.addEventListener("scrollend", handleScrollSettled, {
+        passive: true,
+      });
+    }
+
+    if ("ResizeObserver" in window) {
+      let lastInlineSize = track.clientWidth;
+      const trackObserver = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        const nextInlineSize = entry
+          ? Math.round(
+              entry.contentBoxSize?.[0]?.inlineSize ?? entry.contentRect.width,
+            )
+          : track.clientWidth;
+        if (nextInlineSize === lastInlineSize) return;
+        lastInlineSize = nextInlineSize;
+        syncCarouselLayout({ preserveSilent: true });
+      });
+      trackObserver.observe(track);
+    } else {
+      window.addEventListener(
+        "resize",
+        () => syncCarouselLayout({ preserveSilent: true }),
+        { passive: true },
+      );
+    }
+
+    syncCarouselLayout({ preserveSilent: true });
+  }
+
+  initRelatedCarousel();
 })();

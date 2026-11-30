@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-spa"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   Después de que las aventuras de Mushoku Tensei llegaran a su fin, y después de los eventos de Redundancy y Jobless Obligue, vinieron 4 especiales de navidad en Mushoku Tensei. Este libro cubre esos 4 especiales de navidad y marca el fin total de Mushoku Tensei como historia.
 

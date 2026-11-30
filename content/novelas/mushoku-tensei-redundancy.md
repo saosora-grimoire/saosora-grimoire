@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-bn"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "058"
+  - "059"
 sinopsis: |
   **Mushoku Tensei, Redundancy:** La historia de lo que paso después de la feroz batalla.
 

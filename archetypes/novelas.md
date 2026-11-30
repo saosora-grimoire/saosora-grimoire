@@ -11,6 +11,7 @@ demografia: ""
 generos: []
 portada: ""
 # contenidoAdulto: true             # Opcional: indica si la obra contiene material +18
+# relacionadas: []                  # Opcional: lista de IDs (3 dígitos) de series relacionadas o del mismo universo
 # nota: |
 #   Nota opcional sobre la obra o traducción.
 sinopsis: |

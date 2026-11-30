@@ -14,6 +14,8 @@ generos:
   - "Romance"
   - "Recuentos de la vida"
 portada: "turret-translations/v05"
+relacionadas:
+  - "071"
 sinopsis: |
   Hubo un tiempo en el que desconocía demasiado. Hubo un tiempo, hace diez años, en el que parecía haber entendido algo. Hubo un tiempo, once años después, en el que perdí algo. Estoy aquí por todo lo que pasó.
 

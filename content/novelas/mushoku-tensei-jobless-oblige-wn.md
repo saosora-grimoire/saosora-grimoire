@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-spa"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   Sieghart Saladin Greyrat. Él está desempleado.
 

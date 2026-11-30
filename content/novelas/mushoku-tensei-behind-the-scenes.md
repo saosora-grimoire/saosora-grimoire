@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-spa"
+relacionadas:
+  - "047"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   “Mushoku Tensei – Behind the Scenes” es una compilación de cartas que el Autor Rifujin na Magonote escribió después de cada volumen. Estas cartas eran publicadas en el sitio de MF Books pero se perdieron cuando Kadokawa sufrió un hackeo masivo.
 

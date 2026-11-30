@@ -14,6 +14,8 @@ generos:
   - "Romance"
   - "Recuentos de la vida"
 portada: "turret-translations/v01"
+relacionadas:
+  - "070"
 sinopsis: |
   ¡Esta popular novela ha estado en el top 10 durante dos años consecutivos, ¡y ahora es el momento de un spin-off!
 

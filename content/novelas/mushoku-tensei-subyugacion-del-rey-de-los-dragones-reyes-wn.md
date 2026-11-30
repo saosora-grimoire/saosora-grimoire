@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-chj-spa"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
 sinopsis: |
   Las raíces de las 48 espadas mágicas dispersas por el mundo y la leyenda de un héroe, descartada durante mucho tiempo como meros cuentos, estaban estrechamente conectadas.
 

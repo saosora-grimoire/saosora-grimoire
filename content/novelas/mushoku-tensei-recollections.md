@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01"
+relacionadas:
+  - "047"
+  - "048"
+  - "049"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   ¡Un libro electrónico con las historias cortas exclusivas de tiendas que fueron dadas en el pasado, “Recollections”, ahora ya a la venta!
 

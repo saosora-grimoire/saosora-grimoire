@@ -16,6 +16,19 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-spa"
+relacionadas:
+  - "047"
+  - "048"
+  - "050"
+  - "051"
+  - "052"
+  - "053"
+  - "054"
+  - "055"
+  - "056"
+  - "057"
+  - "058"
+  - "059"
 sinopsis: |
   Tras la batalla decisiva en el Reino de Biheiril, Rudeus Greyrat emerge victorioso. “Redundancy” es una colección que muestra lo que sucede después para él y quienes lo rodean.
 
