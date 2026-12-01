@@ -627,15 +627,8 @@
   .brandIcon {
     inline-size: 2.25rem;
     block-size: 2.25rem;
-    border-radius: var(--radiusSm);
+    border-radius: var(--radiusFull);
     object-fit: cover;
-  }
-
-  @supports (corner-shape: squircle) {
-    .brandIcon {
-      corner-shape: squircle;
-      border-radius: var(--radiusMd);
-    }
   }
 
   .primaryNav {
@@ -928,22 +921,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radiusMd);
+    border-radius: var(--radiusFull);
     text-decoration: none;
   }
 
   .footerLogoIcon {
     inline-size: 2.75rem;
     block-size: 2.75rem;
-    border-radius: var(--radiusMd);
+    border-radius: var(--radiusFull);
     object-fit: cover;
     box-shadow: var(--shadowXs);
-  }
-
-  @supports (corner-shape: squircle) {
-    .footerLogoIcon {
-      corner-shape: squircle;
-    }
   }
 
   .footerDescription {
