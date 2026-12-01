@@ -1,7 +1,7 @@
 {{- $lang := site.Language.Lang | default "es" -}}
 {{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
 {{- $metaDescription := or .Description .Summary site.Params.description -}}
-{{- $ogImage := .Params.image | default "img/icon/og.jpg" -}}
+{{- $ogImage := .Params.image | default "img/icon/og.png" -}}
 {{- $ogImageURL := $ogImage | absURL -}}
 {{- $svgSprite := "img/svg/main.svg" | relURL -}}
 {{- $currentPath := .RelPermalink -}}
@@ -107,7 +107,7 @@
             <source srcset="{{ "img/logo.avif" | relURL }}" type="image/avif" />
             <img
               class="brandIcon"
-              src="{{ "img/logo.jpg" | relURL }}"
+              src="{{ "img/logo.png" | relURL }}"
               alt="{{ site.Title }}"
               width="36"
               height="36"
@@ -180,7 +180,7 @@
                 <source srcset="{{ "img/logo.avif" | relURL }}" type="image/avif" />
                 <img
                   class="footerLogoIcon"
-                  src="{{ "img/logo.jpg" | relURL }}"
+                  src="{{ "img/logo.png" | relURL }}"
                   alt="{{ site.Title }}"
                   width="44"
                   height="44"

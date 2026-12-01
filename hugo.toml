@@ -1,4 +1,4 @@
-baseURL = 'https://saosora-grimoire.pages.dev'
+baseURL = 'https://saosoragrimoire.com'
 defaultContentLanguage = 'es'
 locale = 'es'
 title = 'Saosora Grimoire'
@@ -6,7 +6,6 @@ title = 'Saosora Grimoire'
 [params]
   description = 'Maquetación de novelas ligeras al formato ePub (libro electrónico) por Saosora, miembro de Zeepubs.'
   author = 'Saosora'
-  zeepubsName = 'Zeepubs'
   xHandle = '@Saosora_'
   xURL = 'https://x.com/Saosora_'
   youtubeURL = 'https://www.youtube.com/@Saosora97'

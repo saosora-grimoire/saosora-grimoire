@@ -21,11 +21,53 @@
 {{- $mainSprite := "img/svg/main.svg" | relURL -}}
 {{- $novelsSection := site.GetPage "/novelas" -}}
 {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
+{{- $featuredFallbackIds := slice "047" "076" "085" -}}
 {{- $releaseItems := slice -}}
+{{- $featuredItems := slice -}}
+{{- $featuredFromRanking := false -}}
 {{- if ne $novelsSection nil -}}
   {{- $releasesData := partialCached "latestReleases.html" $novelsSection "latest-releases" -}}
   {{- $coversBase = $releasesData.coversBaseURL | default $coversBase -}}
   {{- $releaseItems = first 2 ($releasesData.items | default (slice)) -}}
+
+  {{- $catalogData := partialCached "catalogItems.html" $novelsSection "novelas-catalog" -}}
+  {{- $coversBase = $catalogData.coversBaseURL | default $coversBase -}}
+  {{- $catalogItemsById := $catalogData.itemsById | default (dict) -}}
+
+  {{- $rankingItems := slice -}}
+  {{- $seenRankingIds := dict -}}
+  {{- with hugo.Data.ranking -}}
+    {{- with .periods.days7 -}}
+      {{- range . -}}
+        {{- if gt (int (.views | default 0)) 0 -}}
+          {{- $rawId := strings.TrimSpace (printf "%v" (.novelId | default "")) -}}
+          {{- $idClean := strings.TrimLeft "0" $rawId -}}
+          {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
+          {{- if and (ne $novelId "") (not (index $seenRankingIds $novelId)) -}}
+            {{- with index $catalogItemsById $novelId -}}
+              {{- $rankingItems = $rankingItems | append . -}}
+              {{- $seenRankingIds = merge $seenRankingIds (dict $novelId true) -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if ge (len $rankingItems) 3 -}}
+    {{- $featuredItems = first 3 $rankingItems -}}
+    {{- $featuredFromRanking = true -}}
+  {{- else -}}
+    {{- range $featuredFallbackIds -}}
+      {{- $rawId := strings.TrimSpace (printf "%v" .) -}}
+      {{- $idClean := strings.TrimLeft "0" $rawId -}}
+      {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
+      {{- with index $catalogItemsById $novelId -}}
+        {{- $featuredItems = $featuredItems | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $featuredItems = first 3 $featuredItems -}}
+  {{- end -}}
 {{- end -}}
 {{- $profileVideoId := "okSH7IMoTwY" -}}
 {{- $profileVideoTitle := "Maquetación de ePub usando como base el PDF (sin comentarios)" -}}
@@ -166,30 +208,67 @@
     </div>
   </section>
 
-  <!-- 4. Novelas destacadas (estructura pendiente de fichas) -->
-  <section class="homeSection">
+  <!-- 4. Novelas destacadas -->
+  {{- $hasFeatured := gt (len $featuredItems) 0 -}}
+  <section class="homeSection" aria-labelledby="featuredNovelsHeading">
     <div class="sectionHeader">
-      <h2 class="sectionTitle">Novelas destacadas</h2>
+      <h2 id="featuredNovelsHeading" class="sectionTitle">Novelas destacadas</h2>
+      {{- if not $hasFeatured }}
       <span class="statusPill">Próximamente</span>
-    </div>
-    <p class="sectionLead textSecondary">
-      Selección de tres obras destacadas del catálogo cuando las fichas de novelas estén disponibles.
-    </p>
-
-    <div class="novelsGrid">
-      {{- range slice 1 2 3 }}
-      <article class="novelCard isPending">
-        <div class="coverFrame novelCover" aria-hidden="true">
-          <svg class="coverPlaceholderIcon" width="32" height="32">
-            <use href="{{ $homeSprite }}#iconBook"></use>
-          </svg>
-          <span class="pendingBadge coverPendingTag">Pendiente</span>
-        </div>
-        <h3 class="novelTitle">Ficha de novela ligera pendiente de publicación</h3>
-        <p class="novelAuthor textSecondary">Autor por confirmar</p>
-      </article>
       {{- end }}
     </div>
+    <p class="sectionLead textSecondary">
+      {{- if $featuredFromRanking -}}
+      Las tres obras más populares del catálogo según el ranking de visitas.
+      {{- else -}}
+      Selección de tres obras destacadas del catálogo disponibles en formato ePub.
+      {{- end -}}
+    </p>
+
+    {{- if $hasFeatured }}
+    <div class="novelsGrid">
+      {{- range $featuredItems -}}
+        {{- $coverAvif := cond (and (ne $coversBase "") (ne .coverPath "")) (printf "%s/%s.avif" $coversBase .coverPath) "" -}}
+        {{- $coverJpg := cond (and (ne $coversBase "") (ne .coverPath "")) (printf "%s/%s.jpg" $coversBase .coverPath) "" -}}
+      <article class="novelCard">
+        <a class="novelCardLink pressable" href="{{ .url }}">
+          <span class="coverFrame novelCover" style="view-transition-name: {{ .transitionName }};">
+            {{- if and (ne $coverAvif "") (ne $coverJpg "") -}}
+            <picture>
+              <source srcset="{{ $coverAvif }}" type="image/avif" />
+              <img
+                class="coverImage"
+                src="{{ $coverJpg }}"
+                alt=""
+                width="300"
+                height="429"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            {{- end -}}
+          </span>
+
+          <div class="novelCardMeta">
+            <h3 class="novelTitle">{{ .title }}</h3>
+            {{- if or (ne .autor "") .contenidoAdulto }}
+            <div class="novelCardByline">
+              {{- with .autor }}
+              <span class="novelAuthor textSecondary">{{ . }}</span>
+              {{- end }}
+              {{- if .contenidoAdulto -}}
+              <span class="novelAdultBadge">
+                +18<span class="visuallyHidden"> (Contenido adulto)</span>
+              </span>
+              {{- end -}}
+            </div>
+            {{- end }}
+          </div>
+        </a>
+      </article>
+      {{- end -}}
+    </div>
+    {{- end }}
 
     <div class="sectionActions">
       <a class="homeButton homeButtonPrimary pressable" href="{{ "/novelas/" | relURL }}">

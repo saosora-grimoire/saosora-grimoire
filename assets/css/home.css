@@ -441,7 +441,7 @@
   }
 
   /* ========================================================================
-     4. Novelas destacadas (3 portadas con título a 2 líneas)
+     4. Novelas destacadas (3 portadas con título a 2 líneas, autor y +18)
      ======================================================================== */
   .novelsGrid {
     display: grid;
@@ -449,28 +449,57 @@
     gap: var(--space4);
   }
 
+  @container homeSection (inline-size >= 28rem) {
+    .novelsGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container homeSection (inline-size >= 38rem) {
+    .novelsGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   .novelCard {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .novelCardLink {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    gap: var(--space2);
+    grid-template-rows: auto 1fr;
     align-content: start;
+    gap: var(--space3);
+    inline-size: 100%;
     padding: var(--space4);
     border-radius: var(--radiusLg);
     background-color: var(--bgSurface);
     border: 1px solid var(--borderSubtle);
     box-shadow: var(--shadowSm);
+    text-decoration: none;
+    transition:
+      border-color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
   }
 
-  .novelCover {
-    margin-block-end: var(--space1);
+  @media (hover: hover) and (pointer: fine) {
+    .novelCardLink:hover {
+      border-color: var(--colorAccentBorder);
+      box-shadow: var(--shadowMd);
+    }
+
+    .novelCardLink:hover .novelTitle {
+      color: var(--colorAccent);
+    }
   }
 
-  .coverPendingTag {
-    position: absolute;
-    inset-block-start: var(--space2);
-    inset-inline-start: var(--space2);
-    background-color: var(--bgElevated);
+  .novelCardMeta {
+    display: grid;
+    gap: var(--space1);
+    align-content: start;
+    min-inline-size: 0;
   }
 
   .novelTitle {
@@ -484,31 +513,43 @@
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
+    overflow-wrap: break-word;
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  .novelCardByline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2);
+    min-inline-size: 0;
   }
 
   .novelAuthor {
     min-inline-size: 0;
+    flex: 1 1 auto;
     font-size: var(--textSm);
     line-height: var(--leadingNormal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  @container homeSection (inline-size >= 28rem) {
-    .novelsGrid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto auto auto auto;
-    }
-
-    .novelCard {
-      grid-row: span 4;
-      grid-template-rows: auto auto auto auto;
-      grid-template-rows: subgrid;
-    }
-  }
-
-  @container homeSection (inline-size >= 38rem) {
-    .novelsGrid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  .novelAdultBadge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.0625rem;
+    padding-inline: 0.4375rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--colorDangerSoft);
+    border: 1px solid var(--colorDangerBorder);
+    color: var(--colorDanger);
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
   }
 
   /* ========================================================================
@@ -887,7 +928,7 @@
     .heroStats,
     .releaseCard.isPending,
     .releaseCardLink,
-    .novelCard,
+    .novelCardLink,
     .supportCard,
     .profileCard,
     .videoFacade,
@@ -914,15 +955,21 @@
 
   /* Preferencias de accesibilidad y alto contraste */
   @media (prefers-reduced-motion: reduce) {
+    .novelCover {
+      view-transition-name: none !important;
+    }
+
     .homeButton,
-    .releaseCardLink {
+    .releaseCardLink,
+    .novelCardLink {
       transition:
         background-color 120ms ease,
         border-color 120ms ease,
         color 120ms ease;
     }
 
-    .releaseTitle {
+    .releaseTitle,
+    .novelTitle {
       transition: color 120ms ease;
     }
 
@@ -947,7 +994,8 @@
     .releaseVariantBadge,
     .releaseCard.isPending,
     .releaseCardLink,
-    .novelCard,
+    .novelCardLink,
+    .novelAdultBadge,
     .supportCard,
     .profileCard,
     .videoFacade,
@@ -971,6 +1019,11 @@
     .homeButtonPrimary {
       background-color: ButtonFace;
       color: ButtonText;
+    }
+
+    .novelAdultBadge {
+      background-color: Canvas;
+      color: CanvasText;
     }
   }
 }
