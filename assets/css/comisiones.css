@@ -1,0 +1,667 @@
+@layer components {
+  .commissionsPage {
+    --colorPatreon: light-dark(#c6202f, #ff7a85);
+    --colorPatreonSoft: light-dark(
+      rgb(255 66 77 / 0.11),
+      rgb(255 92 102 / 0.16)
+    );
+    --colorPatreonHoverBg: light-dark(
+      rgb(255 66 77 / 0.17),
+      rgb(255 92 102 / 0.24)
+    );
+    --colorPatreonBorder: light-dark(
+      rgb(198 32 47 / 0.32),
+      rgb(255 122 133 / 0.38)
+    );
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--space6), 5vw, var(--space8));
+    padding-block-start: clamp(var(--space3), 2.5vw, var(--space6));
+  }
+
+  /* ========================================================================
+     1. Cabecera del servicio
+     ======================================================================== */
+  .commissionsHero {
+    display: grid;
+    justify-items: start;
+    gap: var(--space3);
+  }
+
+  .heroEyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--space1);
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  .heroTitle {
+    font-size: var(--text3xl);
+    font-weight: 700;
+    line-height: var(--leadingTight);
+    letter-spacing: var(--trackingDisplay);
+    color: var(--textPrimary);
+  }
+
+  .heroDescription {
+    max-inline-size: var(--proseMax);
+    font-size: clamp(var(--textBase), 0.95rem + 0.35vw, var(--textLg));
+    line-height: var(--leadingRelaxed);
+  }
+
+  .heroEmphasis {
+    font-weight: 600;
+    color: var(--textPrimary);
+  }
+
+  /* ========================================================================
+     Cabecera compartida de secciones
+     ======================================================================== */
+  .commissionsSection {
+    container: commissionsSection / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .sectionHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2) var(--space4);
+  }
+
+  .sectionTitle {
+    font-size: var(--text2xl);
+    font-weight: 700;
+    letter-spacing: var(--trackingHeading);
+    color: var(--textPrimary);
+  }
+
+  .sectionLead {
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  .sectionLead strong {
+    font-weight: 600;
+    color: var(--textPrimary);
+  }
+
+  .statusPill {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  /* ========================================================================
+     2. Tarjetas de planes (GIFs normalizados a 16 / 9 + subgrid)
+     ======================================================================== */
+  .plansGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .planCard {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space4);
+    padding: var(--space4);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    min-inline-size: 0;
+  }
+
+  @container commissionsSection (inline-size >= 48rem) {
+    .plansGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr;
+      gap: var(--space5);
+    }
+
+    .planCard {
+      grid-row: span 3;
+      grid-template-rows: auto auto 1fr;
+      grid-template-rows: subgrid;
+      padding: var(--space5);
+    }
+  }
+
+  .planMedia {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderSubtle);
+    overflow: hidden;
+  }
+
+  .planMediaImage {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .planHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space2) var(--space3);
+    padding-block-end: var(--space3);
+    border-block-end: 1px solid var(--borderSubtle);
+  }
+
+  .planTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .planPrice {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space1);
+    font-family: var(--fontMono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .planPriceAmount {
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--colorAccent);
+  }
+
+  .planPriceCurrency {
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    color: var(--textTertiary);
+  }
+
+  .planContent {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space4);
+    min-inline-size: 0;
+  }
+
+  .planSpecs {
+    display: grid;
+    gap: var(--space3);
+  }
+
+  .planSpecItem {
+    display: grid;
+    gap: 0.1875rem;
+  }
+
+  .planSpecLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+    color: var(--textTertiary);
+  }
+
+  .planSpecIcon {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .planSpecValue {
+    font-family: var(--fontMono);
+    font-size: var(--textSm);
+    font-weight: 600;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .planSummary {
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+  }
+
+  /* Aviso de ajuste por extensión o complejidad */
+  .commissionNote {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space3);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    justify-self: center;
+    margin-inline: auto;
+    padding: var(--space4) var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    border-inline-start: 3px solid var(--colorWarning);
+    box-shadow: var(--shadowXs);
+  }
+
+  .commissionNoteIcon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--colorWarning);
+    flex: none;
+    margin-block-start: 0.125rem;
+  }
+
+  .commissionNoteContent {
+    display: grid;
+    gap: var(--space2);
+    min-inline-size: 0;
+    max-inline-size: var(--proseMax);
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+    color: var(--textSecondary);
+  }
+
+  .commissionNoteContent strong {
+    color: var(--textPrimary);
+  }
+
+  /* ========================================================================
+     3. Proceso del encargo (pasos numerados)
+     ======================================================================== */
+  .stepsList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  @container commissionsSection (inline-size >= 40rem) {
+    .stepsList {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .stepItem {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space4);
+    padding: var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    min-inline-size: 0;
+  }
+
+  .stepNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-family: var(--fontMono);
+    font-size: var(--textSm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+
+  .stepContent {
+    display: grid;
+    gap: var(--space1);
+    min-inline-size: 0;
+  }
+
+  .stepTitle {
+    font-size: var(--textLg);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .stepDescription {
+    font-size: var(--textSm);
+    line-height: var(--leadingRelaxed);
+  }
+
+  .stepDescription strong {
+    font-weight: 600;
+    color: var(--textPrimary);
+  }
+
+  .inlineLink {
+    color: var(--textLink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    border-radius: var(--radiusXs);
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .inlineLink:hover {
+      color: var(--colorAccentHover);
+    }
+  }
+
+  /* ========================================================================
+     4. Detalles del servicio y condiciones
+     ======================================================================== */
+  .conditionsGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .conditionCard {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space3);
+    padding: var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    min-inline-size: 0;
+  }
+
+  @container commissionsSection (inline-size >= 48rem) {
+    .conditionsGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+    }
+
+    .conditionCard {
+      grid-row: span 2;
+      grid-template-rows: auto 1fr;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  .conditionHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space3);
+  }
+
+  .conditionIconWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .conditionIconWrap.isPatreon {
+    background-color: var(--colorPatreonSoft);
+    border-color: var(--colorPatreonBorder);
+    color: var(--colorPatreon);
+  }
+
+  .conditionIcon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .conditionTitle {
+    font-size: var(--textLg);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .conditionBody {
+    font-size: var(--textSm);
+    line-height: var(--leadingRelaxed);
+  }
+
+  /* ========================================================================
+     5. Banner final de contacto (X y Patreon)
+     ======================================================================== */
+  .contactBanner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space5);
+    padding: clamp(var(--space5), 3vw, var(--space6));
+    border-radius: var(--radiusLg);
+  }
+
+  @container commissionsSection (inline-size >= 48rem) {
+    .contactBanner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .contactIdentity {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space4);
+    min-inline-size: 0;
+  }
+
+  @container commissionsSection (inline-size >= 48rem) {
+    .contactIdentity {
+      align-items: center;
+    }
+  }
+
+  .contactBrandMark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgElevated);
+    border: 1px solid var(--borderDefault);
+    color: var(--textPrimary);
+    box-shadow: var(--shadowXs);
+    flex: none;
+  }
+
+  .contactIcon {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+  }
+
+  .contactCopy {
+    display: grid;
+    gap: var(--space1);
+    min-inline-size: 0;
+  }
+
+  .contactTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .contactDescription {
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  .contactActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space3);
+    flex-shrink: 0;
+  }
+
+  .commissionButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline: var(--space5);
+    border-radius: var(--radiusFull);
+    font-size: var(--textSm);
+    font-weight: 600;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .commissionButtonPrimary {
+    background-color: var(--colorAccent);
+    color: var(--colorOnAccent);
+    box-shadow: var(--shadowXs);
+  }
+
+  .commissionButtonPrimary:active {
+    background-color: var(--colorAccentActive);
+  }
+
+  .commissionButtonPatreon {
+    background-color: var(--colorPatreonSoft);
+    border: 1px solid var(--colorPatreonBorder);
+    color: var(--textPrimary);
+    box-shadow: var(--shadowXs);
+  }
+
+  .commissionButtonPatreon .buttonIcon {
+    color: var(--colorPatreon);
+  }
+
+  .commissionButtonPatreon:active {
+    background-color: var(--bgActive);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .commissionButtonPrimary:hover {
+      background-color: var(--colorAccentHover);
+      box-shadow: var(--shadowSm);
+    }
+
+    .commissionButtonPatreon:hover {
+      background-color: var(--colorPatreonHoverBg);
+      border-color: var(--colorPatreon);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .buttonIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+    pointer-events: none;
+  }
+
+  /* ========================================================================
+     Suavizado squircle progresivo y preferencias del sistema
+     ======================================================================== */
+  @supports (corner-shape: squircle) {
+    .planCard,
+    .planMedia,
+    .commissionNote,
+    .stepItem,
+    .stepNumber,
+    .conditionCard,
+    .conditionIconWrap,
+    .contactBanner,
+    .contactBrandMark {
+      corner-shape: squircle;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inlineLink,
+    .commissionButton {
+      transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .planCard,
+    .stepItem,
+    .conditionCard,
+    .commissionNote {
+      border-color: var(--borderStrong);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .heroEyebrow,
+    .statusPill,
+    .planCard,
+    .planMedia,
+    .commissionNote,
+    .stepItem,
+    .stepNumber,
+    .conditionCard,
+    .conditionIconWrap,
+    .contactBanner,
+    .contactBrandMark,
+    .commissionButton {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .commissionButtonPrimary {
+      background-color: ButtonFace;
+      color: ButtonText;
+    }
+
+    .commissionButtonPatreon {
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}

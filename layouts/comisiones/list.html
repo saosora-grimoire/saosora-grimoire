@@ -1,0 +1,291 @@
+{{- define "css" -}}
+  {{- $comisionesCSS := resources.Get "css/comisiones.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $comisionesCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "main" -}}
+{{- $comisionesSprite := "img/svg/comisiones.svg" | relURL -}}
+{{- $mainSprite := "img/svg/main.svg" | relURL -}}
+{{- $xURL := site.Params.xURL | default "https://x.com/Saosora_" -}}
+{{- $xHandle := site.Params.xHandle | default "@Saosora_" -}}
+{{- $patreonURL := site.Params.patreonURL | default "https://patreon.com/Saosora" -}}
+{{- $plans := slice
+  (dict
+    "title" "Hasta 200 páginas"
+    "price" "$5"
+    "pages" "Hasta 200 hojas de PDF"
+    "deadline" "72 horas de trabajo"
+    "avif" ("img/gif/comisiones-200.avif" | relURL)
+    "gif" ("img/gif/comisiones-200.gif" | relURL)
+    "note" "Ideal para volúmenes estándar o de extensión compacta."
+  )
+  (dict
+    "title" "Hasta 300 páginas"
+    "price" "$7"
+    "pages" "Hasta 300 hojas de PDF"
+    "deadline" "96 horas de trabajo"
+    "avif" ("img/gif/comisiones-300.avif" | relURL)
+    "gif" ("img/gif/comisiones-300.gif" | relURL)
+    "note" "Pensado para volúmenes de extensión media con mayor contenido."
+  )
+  (dict
+    "title" "Hasta 400 páginas"
+    "price" "$8"
+    "pages" "Hasta 400 hojas de PDF"
+    "deadline" "120 horas de trabajo"
+    "avif" ("img/gif/comisiones-400.avif" | relURL)
+    "gif" ("img/gif/comisiones-400.gif" | relURL)
+    "note" "Para tomos extensos que requieren mayor tiempo de maquetado."
+  )
+-}}
+
+<div class="containerLayout commissionsPage">
+  <!-- 1. Cabecera del servicio -->
+  <header class="commissionsHero">
+    <p class="heroEyebrow">Servicio bajo pedido</p>
+    <h1 class="heroTitle">{{ .Title }}</h1>
+    <p class="heroDescription textSecondary">
+      Maquetación artesanal de novelas ligeras en PDF a formato <strong class="heroEmphasis">ePub 3.0</strong>,
+      siguiendo la estructura base de <strong class="heroEmphasis">Zeepubs</strong>. Cada entrega se arma
+      manualmente sin utilizar conversores automáticos, cuidando el código interno para lograr una lectura limpia y
+      fiel en cualquier lector electrónico.
+    </p>
+  </header>
+
+  <!-- 2. Planes por extensión -->
+  <section class="commissionsSection">
+    <div class="sectionHeader">
+      <h2 class="sectionTitle">Planes disponibles</h2>
+      <span class="statusPill">Pago por PayPal</span>
+    </div>
+    <p class="sectionLead textSecondary">
+      Tarifas y plazos estimados según la cantidad de páginas del PDF a maquetar.
+    </p>
+
+    <div class="plansGrid">
+      {{- range $plans }}
+      <article class="planCard">
+        <picture class="planMedia">
+          <source srcset="{{ .avif }}" type="image/avif" />
+          <img
+            class="planMediaImage"
+            src="{{ .gif }}"
+            alt=""
+            width="400"
+            height="225"
+            decoding="async"
+          />
+        </picture>
+
+        <header class="planHeader">
+          <h3 class="planTitle">{{ .title }}</h3>
+          <p class="planPrice">
+            <span class="planPriceAmount">{{ .price }}</span>
+            <span class="planPriceCurrency">USD</span>
+          </p>
+        </header>
+
+        <div class="planContent">
+          <dl class="planSpecs">
+            <div class="planSpecItem">
+              <dt class="planSpecLabel">
+                <svg class="planSpecIcon" width="16" height="16" aria-hidden="true">
+                  <use href="{{ $comisionesSprite }}#iconPages"></use>
+                </svg>
+                <span>Extensión</span>
+              </dt>
+              <dd class="planSpecValue">{{ .pages }}</dd>
+            </div>
+
+            <div class="planSpecItem">
+              <dt class="planSpecLabel">
+                <svg class="planSpecIcon" width="16" height="16" aria-hidden="true">
+                  <use href="{{ $comisionesSprite }}#iconClock"></use>
+                </svg>
+                <span>Plazo estimado</span>
+              </dt>
+              <dd class="planSpecValue">{{ .deadline }}</dd>
+            </div>
+          </dl>
+
+          <p class="planSummary textSecondary">{{ .note }}</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+
+    <aside class="commissionNote" aria-label="Ajustes por extensión y complejidad">
+      <svg class="commissionNoteIcon" width="20" height="20" aria-hidden="true">
+        <use href="{{ $comisionesSprite }}#iconNote"></use>
+      </svg>
+      <div class="commissionNoteContent">
+        <p>
+          <strong>Más de 400 páginas o alta complejidad:</strong> si la novela supera las 400 hojas, el precio y el
+          plazo se conversan directamente por X. Asimismo, si el PDF presenta mucha dificultad o gran cantidad de
+          detalles —incluso dentro de los rangos de páginas definidos—, el plazo puede extenderse algunos días más y
+          ajustarse la tarifa base.
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 3. Cómo realizar un encargo -->
+  <section class="commissionsSection">
+    <div class="sectionHeader">
+      <h2 class="sectionTitle">¿Cómo encargar tu ePub?</h2>
+    </div>
+    <p class="sectionLead textSecondary">
+      Toda la coordinación del servicio se realiza exclusivamente mediante mensaje directo en X
+      (<strong>{{ $xHandle }}</strong>).
+    </p>
+
+    <ol class="stepsList">
+      <li class="stepItem">
+        <span class="stepNumber" aria-hidden="true">01</span>
+        <div class="stepContent">
+          <h3 class="stepTitle">Prepara los datos de la obra</h3>
+          <p class="stepDescription textSecondary">
+            Indica el <strong>nombre de la novela</strong>, el <strong>volumen</strong> que deseas maquetar y el
+            <strong>Scan que realizó la traducción</strong>.
+          </p>
+        </div>
+      </li>
+
+      <li class="stepItem">
+        <span class="stepNumber" aria-hidden="true">02</span>
+        <div class="stepContent">
+          <h3 class="stepTitle">Envía el PDF y coordina por X</h3>
+          <p class="stepDescription textSecondary">
+            Si ya cuentas con el PDF a maquetar, házmelo llegar por mensaje directo en
+            <a class="inlineLink" href="{{ $xURL }}" target="_blank" rel="noopener noreferrer">X ({{ $xHandle }})</a>
+            para revisar el material, confirmar el plan y acordar el inicio del trabajo.
+          </p>
+        </div>
+      </li>
+
+      <li class="stepItem">
+        <span class="stepNumber" aria-hidden="true">03</span>
+        <div class="stepContent">
+          <h3 class="stepTitle">Seguimiento durante el proceso</h3>
+          <p class="stepDescription textSecondary">
+            Si quieres saber cómo avanza el maquetado, puedes escribirme por X en cualquier momento y con gusto te
+            compartiré las actualizaciones del progreso.
+          </p>
+        </div>
+      </li>
+
+      <li class="stepItem">
+        <span class="stepNumber" aria-hidden="true">04</span>
+        <div class="stepContent">
+          <h3 class="stepTitle">Pago y entrega del archivo</h3>
+          <p class="stepDescription textSecondary">
+            El pago se efectúa mediante <strong>PayPal</strong>. Una vez concluido el maquetado, te proporcionaré un
+            enlace para descargar el ePub de tu novela ligera encargada.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 4. Condiciones y método de publicación -->
+  <section class="commissionsSection">
+    <div class="sectionHeader">
+      <h2 class="sectionTitle">Detalles del servicio</h2>
+    </div>
+
+    <div class="conditionsGrid">
+      <article class="conditionCard">
+        <header class="conditionHeader">
+          <div class="conditionIconWrap" aria-hidden="true">
+            <svg class="conditionIcon" width="20" height="20">
+              <use href="{{ $comisionesSprite }}#iconBookCode"></use>
+            </svg>
+          </div>
+          <h3 class="conditionTitle">Base ePub 3.0 sin conversores</h3>
+        </header>
+        <p class="conditionBody textSecondary">
+          El archivo se construye manualmente siguiendo la base ePub 3.0 de Zeepubs, evitando conversores automáticos
+          para garantizar compatibilidad, tipografía limpia y estructura ordenada.
+        </p>
+      </article>
+
+      <article class="conditionCard">
+        <header class="conditionHeader">
+          <div class="conditionIconWrap" aria-hidden="true">
+            <svg class="conditionIcon" width="20" height="20">
+              <use href="{{ $comisionesSprite }}#iconPayment"></use>
+            </svg>
+          </div>
+          <h3 class="conditionTitle">Pago vía PayPal</h3>
+        </header>
+        <p class="conditionBody textSecondary">
+          Todos los encargos se abonan a través de PayPal. Los datos y el momento del pago se coordinan directamente
+          por mensaje en X una vez evaluado el PDF.
+        </p>
+      </article>
+
+      <article class="conditionCard">
+        <header class="conditionHeader">
+          <div class="conditionIconWrap isPatreon" aria-hidden="true">
+            <svg class="conditionIcon" width="20" height="20">
+              <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+            </svg>
+          </div>
+          <h3 class="conditionTitle">Liberación pública posterior</h3>
+        </header>
+        <p class="conditionBody textSecondary">
+          El ePub entregado queda inicialmente como contenido exclusivo en Patreon durante un tiempo antes de su
+          liberación pública en el catálogo.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Contacto directo -->
+  <section class="commissionsSection">
+    <div class="contactBanner glassSurface">
+      <div class="contactIdentity">
+        <div class="contactBrandMark" aria-hidden="true">
+          <svg class="contactIcon" width="24" height="24">
+            <use href="{{ $mainSprite }}#iconSocialX"></use>
+          </svg>
+        </div>
+        <div class="contactCopy">
+          <h2 class="contactTitle">¿Listo para solicitar una comisión?</h2>
+          <p class="contactDescription textSecondary">
+            Escríbeme por DM en {{ $xHandle }} con el nombre de la novela, el volumen, el Scan y tu PDF para coordinar
+            el maquetado.
+          </p>
+        </div>
+      </div>
+
+      <div class="contactActions">
+        <a
+          class="commissionButton commissionButtonPrimary pressable"
+          href="{{ $xURL }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Coordinar en X ({{ $xHandle }})</span>
+          <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $comisionesSprite }}#iconArrowUpRight"></use>
+          </svg>
+          <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+        </a>
+        <a
+          class="commissionButton commissionButtonPatreon pressable"
+          href="{{ $patreonURL }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="buttonIcon" width="16" height="16" aria-hidden="true">
+            <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+          </svg>
+          <span>Ver Patreon</span>
+          <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+{{- end -}}

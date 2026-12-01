@@ -51,10 +51,10 @@ Todas las variables siguen `camelCase`. Los tokens adaptativos emplean `light-da
 | `--colorDanger`         | `#b91c1c`               | `#f87171`                 | Errores, advertencias críticas y texto `+18`                  |
 | `--colorDangerSoft`     | `rgb(185 28 28 / 0.11)` | `rgb(248 113 113 / 0.16)` | Fondo de badges `+18`                                         |
 | `--colorDangerBorder`   | `rgb(185 28 28 / 0.32)` | `rgb(248 113 113 / 0.38)` | Borde de badges `+18`                                         |
-| `--colorPatreon`        | `#c6202f`               | `#ff7a85`                 | Texto e icono en badges y notas de Patreon _(en `novel.css`)_ |
-| `--colorPatreonSoft`    | `rgb(255 66 77 / 0.11)` | `rgb(255 92 102 / 0.16)`  | Fondo de badge, nota y botón de Patreon _(en `novel.css`)_    |
-| `--colorPatreonHoverBg` | `rgb(255 66 77 / 0.17)` | `rgb(255 92 102 / 0.24)`  | Hover del botón de Patreon _(en `novel.css`)_                 |
-| `--colorPatreonBorder`  | `rgb(198 32 47 / 0.32)` | `rgb(255 122 133 / 0.38)` | Borde de elementos de Patreon _(en `novel.css`)_              |
+| `--colorPatreon`        | `#c6202f`               | `#ff7a85`                 | Texto e icono en badges y notas de Patreon _(en `novel.css` y `comisiones.css`)_ |
+| `--colorPatreonSoft`    | `rgb(255 66 77 / 0.11)` | `rgb(255 92 102 / 0.16)`  | Fondo de badge, nota y botón de Patreon _(en `novel.css` y `comisiones.css`)_    |
+| `--colorPatreonHoverBg` | `rgb(255 66 77 / 0.17)` | `rgb(255 92 102 / 0.24)`  | Hover del botón de Patreon _(en `novel.css` y `comisiones.css`)_                 |
+| `--colorPatreonBorder`  | `rgb(198 32 47 / 0.32)` | `rgb(255 122 133 / 0.38)` | Borde de elementos de Patreon _(en `novel.css` y `comisiones.css`)_              |
 
 ### C. Superficies, fondos y bordes
 
@@ -223,3 +223,4 @@ Familias tipográficas: **Inter Variable** (UI y display, con soporte `latin-ext
 - **Catálogo (`/novelas/`):** cabecera con contador en `Geist Mono`, barra de búsqueda en píldora, panel flotante de filtros por chips, selector de orden, barra de filtros activos y grilla adaptable con paginación por pestañas.
 - **Ficha de novela (`/novelas/<slug>/`):** cabecera en `2` columnas desde `40rem` con portada fija a la izquierda (`--radiusLg`, `--shadowLg`), sinopsis con límite visual de `7` líneas (`--synopsisMaxLines: 7`) y desvanecimiento inferior desplegable, nota editorial con borde izquierdo `--colorWarning`, volúmenes por scan (`2` → `4` columnas), ficha técnica (`1` → `2` → `3` columnas) y carrusel horizontal de series relacionadas (`2` a `5` tarjetas visibles con puntos indicadores).
 - **Ranking (`/ranking/`):** barra de controles segmentados (periodo y `Top 10` / `Todas`), podio destacado de 3 columnas para el Top 3 seguido de grilla de 4 columnas para el resto, mostrando el porcentaje de visitas en píldora monoespaciada.
+- **Comisiones (`/comisiones/`):** cabecera compacta, grilla de `3` planes alineada por `subgrid` (`1` → `3` columnas desde `48rem` en `@container`) con miniaturas animadas decorativas (`16 / 9`, `object-fit: cover`, AVIF animado con respaldo GIF) y tarifas/plazos en `Geist Mono`, nota centrada de ajuste con borde izquierdo `--colorWarning`, pasos numerados (`1` → `2` columnas desde `40rem`), `3` tarjetas de condiciones alineadas con `subgrid` (acento `--colorPatreon*` para la liberación posterior) y banner final de contacto en `.glassSurface`.
