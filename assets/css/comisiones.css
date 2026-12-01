@@ -29,21 +29,6 @@
     gap: var(--space3);
   }
 
-  .heroEyebrow {
-    display: inline-flex;
-    align-items: center;
-    padding-block: var(--space1);
-    padding-inline: var(--space3);
-    border-radius: var(--radiusFull);
-    background-color: var(--colorAccentSoft);
-    border: 1px solid var(--colorAccentBorder);
-    color: var(--colorAccent);
-    font-size: var(--textXs);
-    font-weight: 600;
-    letter-spacing: var(--trackingLabel);
-    text-transform: uppercase;
-  }
-
   .heroTitle {
     font-size: var(--text3xl);
     font-weight: 700;
@@ -638,7 +623,6 @@
   }
 
   @media (forced-colors: active) {
-    .heroEyebrow,
     .statusPill,
     .planCard,
     .planMedia,

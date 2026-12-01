@@ -1,0 +1,248 @@
+{{- define "css" -}}
+  {{- $donacionesCSS := resources.Get "css/donaciones.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $donacionesCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "main" -}}
+{{- $donacionesSprite := "img/svg/donaciones.svg" | relURL -}}
+{{- $mainSprite := "img/svg/main.svg" | relURL -}}
+{{- $paypalURL := site.Params.paypalURL | default "https://paypal.me/Saosora" -}}
+{{- $patreonPlans := slice
+  (dict
+    "name" "Básico"
+    "price" "$2"
+    "period" "USD / mes"
+    "url" "https://www.patreon.com/checkout/Saosora?rid=24953091"
+    "summary" "Con este aporte me motivas a seguir publicando más novelas ligeras maquetadas en formato ePub."
+    "benefits" (slice
+      "Acceso a los ePubs exclusivos maquetados directamente desde PDF (cuando no forman parte de una colaboración con otro scan)."
+      "Consultas directas sobre el avance y proceso de las maquetaciones en curso."
+    )
+    "featured" false
+  )
+  (dict
+    "name" "Élite"
+    "price" "$3"
+    "period" "USD / mes"
+    "url" "https://www.patreon.com/checkout/Saosora?rid=24953669"
+    "summary" "Un impulso adicional para continuar maquetando ePubs y participar en futuras elecciones del catálogo."
+    "benefits" (slice
+      "Todos los beneficios del nivel Básico (ePubs exclusivos desde PDF y consultas sobre maquetaciones en proceso)."
+      "Posibilidad de sugerir una novela ligera para maquetarla en formato ePub más adelante."
+    )
+    "featured" true
+  )
+-}}
+{{- $donationsHistory := .Params.historialDonaciones | default (slice) -}}
+
+<div class="containerLayout donationsPage">
+  <!-- 1. Cabecera -->
+  <header class="donationsHero">
+    <h1 class="heroTitle">{{ .Title }}</h1>
+    <p class="heroDescription textSecondary">
+      Todas las maquetaciones publicadas en el catálogo son gratuitas. Si disfrutas de la lectura y deseas apoyar
+      mi trabajo, cualquier aporte voluntario sirve como incentivo para seguir preparando nuevos
+      <strong class="heroEmphasis">ePubs</strong> y ayuda a cubrir el dominio de
+      <strong class="heroEmphasis">saosoragrimoire.com</strong>.
+    </p>
+  </header>
+
+  <!-- 2. Donación única por PayPal (con GIF exclusivo) -->
+  <section class="donationsSection" aria-labelledby="paypalHeading">
+    <div class="sectionHeader">
+      <h2 id="paypalHeading" class="sectionTitle">Aporte único por PayPal</h2>
+      <span class="statusPill">Pago directo</span>
+    </div>
+    <p class="sectionLead textSecondary">
+      Realiza una contribución puntual sin suscripciones ni compromisos mensuales.
+    </p>
+
+    <article class="paypalCard">
+      <picture class="paypalMedia">
+        <source srcset="{{ "img/gif/donaciones.avif" | relURL }}" type="image/avif" />
+        <img
+          class="paypalMediaImage"
+          src="{{ "img/gif/donaciones.gif" | relURL }}"
+          alt=""
+          width="500"
+          height="281"
+          decoding="async"
+        />
+      </picture>
+
+      <div class="paypalBody">
+        <header class="paypalHeader">
+          <h3 class="paypalTitle">Donar vía PayPal</h3>
+          <p class="paypalDescription textSecondary">
+            Tu donación es un incentivo directo para seguir maquetando novelas ligeras al formato ePub de forma
+            artesanal. Además, parte de lo recaudado se destina a pagar el dominio y sostener el sitio web en línea.
+          </p>
+        </header>
+
+        <ul class="paypalHighlights">
+          <li class="paypalHighlightItem">
+            <svg class="highlightIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $donacionesSprite }}#iconHeart"></use>
+            </svg>
+            <span>Motiva la publicación continua de nuevas maquetaciones en ePub.</span>
+          </li>
+          <li class="paypalHighlightItem">
+            <svg class="highlightIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $donacionesSprite }}#iconGlobe"></use>
+            </svg>
+            <span>Parte de los aportes se destina al pago del dominio de la página web.</span>
+          </li>
+        </ul>
+
+        <footer class="paypalFooter">
+          <a
+            class="donationButton donationButtonPrimary pressable"
+            href="{{ $paypalURL }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Donar por PayPal</span>
+            <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $donacionesSprite }}#iconArrowUpRight"></use>
+            </svg>
+            <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+          </a>
+        </footer>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. Planes mensuales en Patreon (sin GIFs) -->
+  <section class="donationsSection" aria-labelledby="patreonHeading">
+    <div class="sectionHeader">
+      <h2 id="patreonHeading" class="sectionTitle">Planes mensuales en Patreon</h2>
+      <span class="statusPill isPatreon">Suscripción mensual</span>
+    </div>
+    <p class="sectionLead textSecondary">
+      Si prefieres apoyar de forma continua, puedes suscribirte en Patreon y acceder a beneficios exclusivos según el nivel elegido.
+    </p>
+
+    <div class="patreonGrid">
+      {{- range $patreonPlans }}
+      <article class="patreonCard{{ if .featured }} isFeatured{{ end }}">
+        <header class="patreonHeader">
+          <div class="patreonTitleWrap">
+            <h3 class="patreonTitle">{{ .name }}</h3>
+            {{- if .featured }}
+            <span class="patreonTierBadge">Más completo</span>
+            {{- end }}
+          </div>
+          <p class="patreonPrice">
+            <span class="patreonPriceAmount">{{ .price }}</span>
+            <span class="patreonPriceCurrency">{{ .period }}</span>
+          </p>
+        </header>
+
+        <p class="patreonSummary textSecondary">{{ .summary }}</p>
+
+        <ul class="patreonBenefits" aria-label="Beneficios del plan {{ .name }}">
+          {{- range .benefits }}
+          <li class="patreonBenefitItem">
+            <svg class="benefitIcon" width="18" height="18" aria-hidden="true">
+              <use href="{{ $donacionesSprite }}#iconCheck"></use>
+            </svg>
+            <span>{{ . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+
+        <footer class="patreonFooter">
+          <a
+            class="donationButton donationButtonPatreon pressable"
+            href="{{ .url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="buttonIcon" width="16" height="16" aria-hidden="true">
+              <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+            </svg>
+            <span>Suscribirse al nivel {{ .name }}</span>
+            <svg class="buttonIcon" width="16" height="16" aria-hidden="true">
+              <use href="{{ $donacionesSprite }}#iconArrowUpRight"></use>
+            </svg>
+            <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+          </a>
+        </footer>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <!-- 4. Historial de donaciones (desde content/donaciones/_index.md) -->
+  <section class="donationsSection" aria-labelledby="donationHistoryHeading">
+    <div class="sectionHeader">
+      <h2 id="donationHistoryHeading" class="sectionTitle">Historial de donaciones</h2>
+      {{- if gt (len $donationsHistory) 0 }}
+      <span class="historyCountPill">
+        <svg class="historyCountIcon" width="14" height="14" aria-hidden="true">
+          <use href="{{ $donacionesSprite }}#iconHistory"></use>
+        </svg>
+        <span>{{ len $donationsHistory }} {{ cond (eq (len $donationsHistory) 1) "registro" "registros" }}</span>
+      </span>
+      {{- end }}
+    </div>
+    <p class="sectionLead textSecondary">
+      Agradecimiento público a quienes han contribuido voluntariamente con el proyecto.
+    </p>
+
+    {{- if gt (len $donationsHistory) 0 }}
+    <div class="historyTableWrap" tabindex="0" role="region" aria-labelledby="donationHistoryHeading">
+      <table class="historyTable">
+        <caption class="visuallyHidden">Historial de donaciones realizadas al proyecto</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Monto</th>
+            <th scope="col">Mensaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $donationsHistory }}
+            {{- $rawDate := strings.TrimSpace (printf "%v" (.fecha | default "")) -}}
+            {{- $isoDate := "" -}}
+            {{- $formattedDate := "" -}}
+            {{- if ne $rawDate "" -}}
+              {{- $parsedDate := time.AsTime .fecha -}}
+              {{- $isoDate = $parsedDate.Format "2006-01-02" -}}
+              {{- $formattedDate = $parsedDate | time.Format ":date_medium" -}}
+            {{- end -}}
+            {{- $amount := strings.TrimSpace (printf "%v" (.monto | default "")) -}}
+            {{- $message := strings.TrimSpace (printf "%v" (.mensaje | default "")) -}}
+          <tr>
+            <th scope="row" class="historyDateCell">
+              {{- if ne $formattedDate "" -}}
+              <time class="historyDate" datetime="{{ $isoDate }}">{{ $formattedDate }}</time>
+              {{- else -}}
+              <span class="textMuted" aria-label="Sin fecha">—</span>
+              {{- end -}}
+            </th>
+            <td class="historyAmountCell">
+              {{- if ne $amount "" -}}
+              <span class="historyAmount">{{ $amount }}</span>
+              {{- else -}}
+              <span class="textMuted" aria-label="Sin monto">—</span>
+              {{- end -}}
+            </td>
+            <td class="historyMessageCell">
+              {{- if ne $message "" -}}
+                {{ $message }}
+              {{- else -}}
+              <span class="textMuted" aria-label="Sin mensaje">—</span>
+              {{- end -}}
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+    {{- else }}
+    <p class="historyEmpty textSecondary">Aún no hay donaciones registradas en el historial.</p>
+    {{- end }}
+  </section>
+</div>
+{{- end -}}

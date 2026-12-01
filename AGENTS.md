@@ -38,6 +38,7 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   └── js/                     # theme.js (head síncrono), main.js (diferido) y scripts por vista (<vista>.js)
 ├── content/
 │   ├── comisiones/_index.md    # Sección del servicio de comisiones
+│   ├── donaciones/_index.md    # Sección de donaciones e historial editable en front matter
 │   ├── novelas/                # Fichas Markdown (YAML) de novelas ligeras y _index.md
 │   └── ranking/_index.md       # Sección del ranking
 ├── data/
@@ -46,6 +47,7 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── _default/baseof.html    # Plantilla base común a todas las páginas
 │   ├── partials/               # catalogItems.html y latestReleases.html (con partialCached)
 │   ├── comisiones/list.html    # Vista estática de comisiones
+│   ├── donaciones/list.html    # Vista estática de donaciones
 │   ├── novelas/                # single.html, list.html y list.json (índice JSON del catálogo)
 │   ├── ranking/list.html       # Vista de ranking con datos embebidos en JSON
 │   └── index.html              # Portada principal
@@ -83,7 +85,7 @@ Las plantillas hijas disponen de cuatro bloques:
 
 - `baseURL = 'https://saosoragrimoire.com'` (Cloudflare Pages).
 - `defaultContentLanguage = 'es'` y `locale = 'es'` (no usar `languageCode`, obsoleto en Hugo ≥ 0.158).
-- `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `patreonURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2).
+- `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `patreonURL`, `paypalURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2).
 
 ---
 
@@ -110,12 +112,12 @@ Las plantillas hijas disponen de cuatro bloques:
 ### D. Sprites SVG (`static/img/svg/`)
 
 - Todo icono nuevo se define dentro de `<defs><symbol viewBox="...">` usando `currentColor` en `fill` o `stroke`.
-- `main.svg` contiene solo iconos globales del layout y redes (`iconMenu`, `iconClose`, `iconTheme*`, `iconArrowUp`, `iconSocial*`). Cada vista con iconos propios usa su sprite dedicado (`comisiones.svg`, `home.svg`, `novela.svg`, `novelas.svg`, `ranking.svg`).
+- `main.svg` contiene solo iconos globales del layout y redes (`iconMenu`, `iconClose`, `iconTheme*`, `iconArrowUp`, `iconSocial*`). Cada vista con iconos propios usa su sprite dedicado (`comisiones.svg`, `donaciones.svg`, `home.svg`, `novela.svg`, `novelas.svg`, `ranking.svg`).
 
 ### E. View Transitions API, `@container` y `tdewolff/minify`
 
 - `<link rel="expect" href="#mainContent" blocking="render" />` en `baseof.html` estabiliza el snapshot antes del cambio de vista.
-- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** convierte a minúsculas los nombres dentro de `::view-transition-*(...)`, pero preserva mayúsculas en la propiedad `view-transition-name:`. Dado que la coincidencia es sensible a mayúsculas, todo `view-transition-name` referenciado por `::view-transition-*()` debe ir en minúsculas sin camelCase (como `header` en `.siteHeader` o `novelcover-<id>` en portadas principales de novela, nunca en volúmenes). Los nombres de contenedores en `container:` / `@container` (`commissionsSection`, `homeSection`, `novelPage`, `novelSection`, `catalogPage`, `rankingPage`) sí conservan su capitalización tras minificar; un elemento con `container-type` solo puede consultarse desde sus descendientes.
+- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** convierte a minúsculas los nombres dentro de `::view-transition-*(...)`, pero preserva mayúsculas en la propiedad `view-transition-name:`. Dado que la coincidencia es sensible a mayúsculas, todo `view-transition-name` referenciado por `::view-transition-*()` debe ir en minúsculas sin camelCase (como `header` en `.siteHeader` o `novelcover-<id>` en portadas principales de novela, nunca en volúmenes). Los nombres de contenedores en `container:` / `@container` (`commissionsSection`, `donationsSection`, `homeSection`, `novelPage`, `novelSection`, `catalogPage`, `rankingPage`) sí conservan su capitalización tras minificar; un elemento con `container-type` solo puede consultarse desde sus descendientes.
 
 ### F. Fichas de Novelas, Portadas y Modal (`layouts/novelas/single.html` + `assets/js/novel.js`)
 
@@ -154,6 +156,12 @@ Las plantillas hijas disponen de cuatro bloques:
 
 - Página estática generada desde `content/comisiones/_index.md` con `assets/css/comisiones.css` y `static/img/svg/comisiones.svg`, sin JavaScript específico de vista.
 - Define en plantilla los tres planes del servicio vinculados a sus medios animados en `static/img/gif/` (`comisiones-200`, `comisiones-300`, `comisiones-400` en `.avif` animado vía `<picture>` con respaldo `.gif`) y lee `xURL`, `xHandle` y `patreonURL` desde `site.Params`.
+
+### K. Donaciones (`/donaciones/`: `layouts/donaciones/list.html`)
+
+- Página estática generada desde `content/donaciones/_index.md` con `assets/css/donaciones.css` y `static/img/svg/donaciones.svg`, sin JavaScript específico de vista.
+- Lee `paypalURL` desde `site.Params` para el bloque de PayPal vinculado al medio animado `donaciones` en `static/img/gif/` (`.avif` vía `<picture>` con respaldo `.gif`), y define en plantilla los planes mensuales de Patreon (`Básico` y `Élite`).
+- Renderiza el historial desde `historialDonaciones` en el front matter de `content/donaciones/_index.md` (cada entrada acepta `monto`, `fecha` en `YYYY-MM-DD` y `mensaje` opcional).
 
 ---
 
