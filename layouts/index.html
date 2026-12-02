@@ -25,6 +25,7 @@
 {{- $releaseItems := slice -}}
 {{- $featuredItems := slice -}}
 {{- $featuredFromRanking := false -}}
+{{- $publishedEpubsCount := 0 -}}
 {{- if ne $novelsSection nil -}}
   {{- $releasesData := partialCached "latestReleases.html" $novelsSection "latest-releases" -}}
   {{- $coversBase = $releasesData.coversBaseURL | default $coversBase -}}
@@ -33,6 +34,7 @@
   {{- $catalogData := partialCached "catalogItems.html" $novelsSection "novelas-catalog" -}}
   {{- $coversBase = $catalogData.coversBaseURL | default $coversBase -}}
   {{- $catalogItemsById := $catalogData.itemsById | default (dict) -}}
+  {{- $publishedEpubsCount = $catalogData.totalPublishedVolumes | default 0 -}}
 
   {{- $rankingItems := slice -}}
   {{- $seenRankingIds := dict -}}
@@ -104,7 +106,7 @@
           </svg>
           <span>ePubs realizados</span>
         </dt>
-        <dd class="heroStatValue heroStatValueNumeric">+400</dd>
+        <dd class="heroStatValue heroStatValueNumeric">{{ $publishedEpubsCount }}</dd>
       </div>
     </dl>
   </section>

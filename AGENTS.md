@@ -82,7 +82,7 @@ Las plantillas hijas disponen de cuatro bloques:
 - **Tema inicial:** `assets/js/theme.js` se carga de forma **síncrona** en `<head>` tras `<meta name="color-scheme">` para evitar FOUC.
 - **Estilos y JS comunes:** `assets/css/main.css` y `assets/js/main.js` (`defer`) se compilan con `minify | fingerprint` en `baseof.html`. Cada vista inyecta únicamente su propio `<vista>.css` y `<vista>.js`.
 - **Partials compartidos con caché (`partialCached`):**
-  - `layouts/partials/catalogItems.html`: recorre `content/novelas` una sola vez por build (clave `"novelas-catalog"`) y devuelve `coversBaseURL`, `items` ordenados alfabéticamente, `itemsById`, listas únicas de `demografias` y `generos`, y `hasAdultContent`.
+  - `layouts/partials/catalogItems.html`: recorre `content/novelas` una sola vez por build (clave `"novelas-catalog"`) y devuelve `coversBaseURL`, `items` ordenados alfabéticamente, `itemsById`, listas únicas de `demografias` y `generos`, `hasAdultContent` y `totalPublishedVolumes`.
   - `layouts/partials/latestReleases.html`: aplana los volúmenes publicados con `fechaActualizacion` (clave `"latest-releases"`) y los ordena del más reciente al más antiguo.
 
 ### Configuración en `hugo.toml`
