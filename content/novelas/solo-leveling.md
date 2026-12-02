@@ -14,6 +14,7 @@ generos:
   - "Fantasía"
   - "Sobrenatural"
 portada: "geomchi-spanish/v01"
+estado: "finalizado"
 sinopsis: |
   Hace 10 años, despues de que la ‘Puerta’ conectase el mundo real con un mundo lleno de monstruos, algunas de las personas comunes y corrientes recibieron el poder para poder pelear dentro de las puertas. Son conocidos como ‘Los cazadores’.
 

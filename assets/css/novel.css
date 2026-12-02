@@ -86,19 +86,29 @@
     gap: var(--space2);
   }
 
+  .novelFinishedBadge,
   .novelAdultBadge {
     display: inline-flex;
     align-items: center;
     padding-block: 0.1875rem;
     padding-inline: var(--space3);
     border-radius: var(--radiusFull);
-    background-color: var(--colorDangerSoft);
-    border: 1px solid var(--colorDangerBorder);
-    color: var(--colorDanger);
     font-size: var(--textXs);
     font-weight: 700;
     line-height: 1.35;
     letter-spacing: 0.015em;
+  }
+
+  .novelFinishedBadge {
+    background-color: var(--colorSuccessSoft);
+    border: 1px solid var(--colorSuccessBorder);
+    color: var(--colorSuccess);
+  }
+
+  .novelAdultBadge {
+    background-color: var(--colorDangerSoft);
+    border: 1px solid var(--colorDangerBorder);
+    color: var(--colorDanger);
   }
 
   .novelByline {
@@ -747,15 +757,16 @@
 
   .relatedCardByline {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space2);
+    gap: 0.25rem var(--space2);
     min-inline-size: 0;
   }
 
   .relatedCardAuthor {
     min-inline-size: 0;
-    flex: 1 1 auto;
+    flex: 1 1 6rem;
     font-size: var(--textXs);
     line-height: var(--leadingNormal);
     overflow: hidden;
@@ -763,6 +774,15 @@
     white-space: nowrap;
   }
 
+  .relatedCardBadges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3125rem;
+    flex: none;
+  }
+
+  .relatedFinishedBadge,
   .relatedAdultBadge {
     flex: none;
     display: inline-flex;
@@ -770,14 +790,23 @@
     padding-block: 0.0625rem;
     padding-inline: 0.4375rem;
     border-radius: var(--radiusFull);
-    background-color: var(--colorDangerSoft);
-    border: 1px solid var(--colorDangerBorder);
-    color: var(--colorDanger);
     font-family: var(--fontMono);
     font-size: var(--textXs);
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: 0.02em;
+  }
+
+  .relatedFinishedBadge {
+    background-color: var(--colorSuccessSoft);
+    border: 1px solid var(--colorSuccessBorder);
+    color: var(--colorSuccess);
+  }
+
+  .relatedAdultBadge {
+    background-color: var(--colorDangerSoft);
+    border: 1px solid var(--colorDangerBorder);
+    color: var(--colorDanger);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -1168,6 +1197,7 @@
 
   @media (forced-colors: active) {
     .coverFrame,
+    .novelFinishedBadge,
     .novelAdultBadge,
     .novelSynopsisToggle,
     .novelNote,
@@ -1179,6 +1209,7 @@
     .genreTag,
     .relatedNavButton,
     .relatedCardLink,
+    .relatedFinishedBadge,
     .relatedAdultBadge,
     .downloadModal,
     .modalMetaList,

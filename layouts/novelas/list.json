@@ -11,6 +11,7 @@
     "demografia" .demografia
     "generos" .generos
     "contenidoAdulto" .contenidoAdulto
+    "finalizada" .finalizada
     "coverPath" .coverPath
     "url" .url
     "totalVolumenes" .totalVolumenes

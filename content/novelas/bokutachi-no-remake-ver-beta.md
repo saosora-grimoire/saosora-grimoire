@@ -14,6 +14,7 @@ generos:
   - "Romance"
   - "Recuentos de la vida"
 portada: "turret-translations/v01"
+estado: "finalizado"
 relacionadas:
   - "070"
 sinopsis: |

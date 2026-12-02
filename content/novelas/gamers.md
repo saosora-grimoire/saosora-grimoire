@@ -14,6 +14,7 @@ generos:
   - "Recuentos de la vida"
   - "Romance"
 portada: "gladheim-translations/v01"
+estado: "finalizado"
 sinopsis: |
   Amano Keita es un estudiante ordinario de 16 años que ama los juegos. A el le gusta jugar solo, y se ha acostumbrado a su “vida normal y aburrida”, hasta que un día recibe la invitación de la chica más popular de la escuela, Tendo Karen, para unirse al “Club de los Videojuegos”.
 

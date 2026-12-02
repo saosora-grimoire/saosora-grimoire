@@ -519,15 +519,16 @@
 
   .novelCardByline {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space2);
+    gap: 0.25rem var(--space2);
     min-inline-size: 0;
   }
 
   .novelAuthor {
     min-inline-size: 0;
-    flex: 1 1 auto;
+    flex: 1 1 6rem;
     font-size: var(--textSm);
     line-height: var(--leadingNormal);
     overflow: hidden;
@@ -535,6 +536,15 @@
     white-space: nowrap;
   }
 
+  .novelCardBadges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3125rem;
+    flex: none;
+  }
+
+  .novelFinishedBadge,
   .novelAdultBadge {
     flex: none;
     display: inline-flex;
@@ -542,14 +552,23 @@
     padding-block: 0.0625rem;
     padding-inline: 0.4375rem;
     border-radius: var(--radiusFull);
-    background-color: var(--colorDangerSoft);
-    border: 1px solid var(--colorDangerBorder);
-    color: var(--colorDanger);
     font-family: var(--fontMono);
     font-size: var(--textXs);
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: 0.02em;
+  }
+
+  .novelFinishedBadge {
+    background-color: var(--colorSuccessSoft);
+    border: 1px solid var(--colorSuccessBorder);
+    color: var(--colorSuccess);
+  }
+
+  .novelAdultBadge {
+    background-color: var(--colorDangerSoft);
+    border: 1px solid var(--colorDangerBorder);
+    color: var(--colorDanger);
   }
 
   /* ========================================================================
@@ -995,6 +1014,7 @@
     .releaseCard.isPending,
     .releaseCardLink,
     .novelCardLink,
+    .novelFinishedBadge,
     .novelAdultBadge,
     .supportCard,
     .profileCard,
@@ -1021,6 +1041,7 @@
       color: ButtonText;
     }
 
+    .novelFinishedBadge,
     .novelAdultBadge {
       background-color: Canvas;
       color: CanvasText;

@@ -14,6 +14,7 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "turret-translations/v01"
+estado: "finalizado"
 relacionadas:
   - "011"
 sinopsis: |

@@ -41,6 +41,7 @@
 {{- $heroCoverJpg := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.jpg" $coversBase $heroCoverPath) "" -}}
 {{- $transitionName := printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)) -}}
 {{- $isAdult := eq (.Params.contenidoAdulto | default false) true -}}
+{{- $isFinished := eq (lower (strings.TrimSpace (.Params.estado | default ""))) "finalizado" -}}
 {{- $isTranslation := not (eq (.Params.sinTraduccion | default false) true) -}}
 
 <div class="containerLayout novelPage">
@@ -67,9 +68,14 @@
 
     <div class="novelHeroBody">
       <h1 id="novelTitleHeading" class="novelTitle">{{ .Title }}</h1>
-      {{- if $isAdult -}}
+      {{- if or $isFinished $isAdult -}}
       <p class="novelMetaBadges">
+        {{- if $isFinished -}}
+        <span class="novelFinishedBadge">Finalizada</span>
+        {{- end -}}
+        {{- if $isAdult -}}
         <span class="novelAdultBadge">+18 · Contenido adulto</span>
+        {{- end -}}
       </p>
       {{- end -}}
 
@@ -381,6 +387,13 @@
       </div>
       {{- end -}}
 
+      {{- if $isFinished -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Estado</dt>
+        <dd class="detailValue">Finalizado</dd>
+      </div>
+      {{- end -}}
+
       {{- if $isAdult -}}
       <div class="detailItem">
         <dt class="detailLabel">Clasificación</dt>
@@ -501,16 +514,23 @@
             </span>
             <span class="relatedCardMeta">
               <span class="relatedCardTitle">{{ $item.title }}</span>
-              {{- if or (ne $item.autor "") $item.contenidoAdulto }}
+              {{- if or (ne $item.autor "") $item.finalizada $item.contenidoAdulto }}
               <span class="relatedCardByline">
                 {{- with $item.autor }}
                 <span class="relatedCardAuthor textSecondary">{{ . }}</span>
                 {{- end }}
-                {{- if $item.contenidoAdulto -}}
-                <span class="relatedAdultBadge">
-                  +18<span class="visuallyHidden"> (Contenido adulto)</span>
+                {{- if or $item.finalizada $item.contenidoAdulto }}
+                <span class="relatedCardBadges">
+                  {{- if $item.finalizada -}}
+                  <span class="relatedFinishedBadge">Finalizada</span>
+                  {{- end -}}
+                  {{- if $item.contenidoAdulto -}}
+                  <span class="relatedAdultBadge">
+                    +18<span class="visuallyHidden"> (Contenido adulto)</span>
+                  </span>
+                  {{- end -}}
                 </span>
-                {{- end -}}
+                {{- end }}
               </span>
               {{- end }}
             </span>

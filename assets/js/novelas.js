@@ -52,6 +52,7 @@
     query: "",
     demographics: new Set(),
     genres: new Set(),
+    onlyFinished: false,
     onlyAdult: false,
     sort: sortSelect ? sortSelect.value || "titleAsc" : "titleAsc",
     page: 1,
@@ -82,6 +83,7 @@
         demografia: item.demografia || "",
         generos,
         genreSet: new Set(generos),
+        finalizada: Boolean(item.finalizada),
         contenidoAdulto: Boolean(item.contenidoAdulto),
         coverPath: item.coverPath || "",
         url: item.url || "#",
@@ -145,6 +147,19 @@
     return svg;
   }
 
+  function createCardBadge(className, text, hiddenNoteText = "") {
+    const badge = document.createElement("span");
+    badge.className = className;
+    badge.textContent = text;
+    if (hiddenNoteText) {
+      const hiddenNote = document.createElement("span");
+      hiddenNote.className = "visuallyHidden";
+      hiddenNote.textContent = hiddenNoteText;
+      badge.append(hiddenNote);
+    }
+    return badge;
+  }
+
   function buildCatalogCard(item, indexOnPage) {
     const article = document.createElement("article");
     article.className = "catalogCard";
@@ -191,7 +206,7 @@
     title.textContent = item.title;
     meta.append(title);
 
-    if (item.autor || item.contenidoAdulto) {
+    if (item.autor || item.finalizada || item.contenidoAdulto) {
       const byline = document.createElement("span");
       byline.className = "catalogCardByline";
 
@@ -202,17 +217,22 @@
         byline.append(author);
       }
 
-      if (item.contenidoAdulto) {
-        const adultBadge = document.createElement("span");
-        adultBadge.className = "catalogAdultBadge";
-        adultBadge.textContent = "+18";
-
-        const hiddenNote = document.createElement("span");
-        hiddenNote.className = "visuallyHidden";
-        hiddenNote.textContent = " (Contenido adulto)";
-        adultBadge.append(hiddenNote);
-
-        byline.append(adultBadge);
+      if (item.finalizada || item.contenidoAdulto) {
+        const badges = document.createElement("span");
+        badges.className = "catalogCardBadges";
+        if (item.finalizada) {
+          badges.append(createCardBadge("catalogFinishedBadge", "Finalizada"));
+        }
+        if (item.contenidoAdulto) {
+          badges.append(
+            createCardBadge(
+              "catalogAdultBadge",
+              "+18",
+              " (Contenido adulto)",
+            ),
+          );
+        }
+        byline.append(badges);
       }
 
       meta.append(byline);
@@ -282,6 +302,10 @@
         }
       }
 
+      if (catalogState.onlyFinished && !item.finalizada) {
+        return false;
+      }
+
       if (catalogState.onlyAdult && !item.contenidoAdulto) {
         return false;
       }
@@ -343,6 +367,9 @@
 
     const tags = [];
 
+    if (catalogState.onlyFinished) {
+      tags.push({ type: "finalizada", value: "Solo finalizadas" });
+    }
     if (catalogState.onlyAdult) {
       tags.push({ type: "contenidoAdulto", value: "Solo +18" });
     }
@@ -385,6 +412,7 @@
     const activeCount =
       catalogState.demographics.size +
       catalogState.genres.size +
+      (catalogState.onlyFinished ? 1 : 0) +
       (catalogState.onlyAdult ? 1 : 0);
 
     if (filterToggleButton) {
@@ -473,6 +501,8 @@
         checkbox.checked = catalogState.demographics.has(checkbox.value);
       } else if (checkbox.name === "genero") {
         checkbox.checked = catalogState.genres.has(checkbox.value);
+      } else if (checkbox.name === "finalizada") {
+        checkbox.checked = catalogState.onlyFinished;
       } else if (checkbox.name === "contenidoAdulto") {
         checkbox.checked = catalogState.onlyAdult;
       }
@@ -482,6 +512,7 @@
   function clearFilters({ clearSearch = false } = {}) {
     catalogState.demographics.clear();
     catalogState.genres.clear();
+    catalogState.onlyFinished = false;
     catalogState.onlyAdult = false;
     syncCheckboxesFromState();
     syncFilterUi();
@@ -569,6 +600,8 @@
         } else {
           catalogState.genres.delete(checkbox.value);
         }
+      } else if (checkbox.name === "finalizada") {
+        catalogState.onlyFinished = checkbox.checked;
       } else if (checkbox.name === "contenidoAdulto") {
         catalogState.onlyAdult = checkbox.checked;
       }
@@ -595,6 +628,8 @@
         catalogState.demographics.delete(filterValue);
       } else if (filterType === "genero") {
         catalogState.genres.delete(filterValue);
+      } else if (filterType === "finalizada") {
+        catalogState.onlyFinished = false;
       } else if (filterType === "contenidoAdulto") {
         catalogState.onlyAdult = false;
       }

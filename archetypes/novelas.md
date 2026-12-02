@@ -10,6 +10,7 @@ ilustrador: ""
 demografia: ""
 generos: []
 portada: ""
+# estado: "finalizado"              # Opcional: indica que la obra ha finalizado ("finalizado")
 # sinTraduccion: true               # Opcional: obra en español sin grupo traductor ni traductor (oculta scanGroupTitle y créditos de traducción)
 # contenidoAdulto: true             # Opcional: indica si la obra contiene material +18
 # relacionadas: []                  # Opcional: lista de IDs (3 dígitos) de series relacionadas o del mismo universo

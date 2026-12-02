@@ -82,7 +82,7 @@ Las plantillas hijas disponen de cuatro bloques:
 - **Tema inicial:** `assets/js/theme.js` se carga de forma **síncrona** en `<head>` tras `<meta name="color-scheme">` para evitar FOUC.
 - **Estilos y JS comunes:** `assets/css/main.css` y `assets/js/main.js` (`defer`) se compilan con `minify | fingerprint` en `baseof.html`. Cada vista inyecta únicamente su propio `<vista>.css` y `<vista>.js`.
 - **Partials compartidos con caché (`partialCached`):**
-  - `layouts/partials/catalogItems.html`: recorre `content/novelas` una sola vez por build (clave `"novelas-catalog"`) y devuelve `coversBaseURL`, `items` ordenados alfabéticamente, `itemsById`, listas únicas de `demografias` y `generos`, `hasAdultContent` y `totalPublishedVolumes`.
+  - `layouts/partials/catalogItems.html`: recorre `content/novelas` una sola vez por build (clave `"novelas-catalog"`) y devuelve `coversBaseURL`, `items` ordenados alfabéticamente, `itemsById`, listas únicas de `demografias` y `generos`, `hasAdultContent`, `hasFinishedContent` y `totalPublishedVolumes`.
   - `layouts/partials/latestReleases.html`: aplana los volúmenes publicados con `fechaActualizacion` (clave `"latest-releases"`) y los ordena del más reciente al más antiguo.
 
 ### Configuración en `hugo.toml`
@@ -126,7 +126,7 @@ Las plantillas hijas disponen de cuatro bloques:
 ### F. Fichas de Novelas, Portadas y Modal (`layouts/novelas/single.html` + `assets/js/novel.js`)
 
 - **Esquema YAML (`content/novelas/*.md` y `archetypes/novelas.md`):**
-  - Campos principales: `title`, `description`, `id` (3 dígitos `"001"`–`"999"`, uso interno, no se muestra en UI), `nombreJapones`, `nombreIngles`, `autor`, `ilustrador`, `demografia`, `generos`, `portada` (ruta corta `<grupo>/<archivo>` sin `id` ni extensión, ej. `"every-translation/v01"`), `sinTraduccion` (booleano opcional para obras originales en español: oculta `.scanGroupTitle`, subtítulo de grupo y los créditos de traducción en el modal y portada), `contenidoAdulto` (booleano opcional), `relacionadas` (lista opcional de `id` de 3 dígitos de obras del mismo universo), `nota` (Markdown opcional), `sinopsis` (Markdown multilínea) y `descargas`. Cuando `nombreJapones` y `nombreIngles` están vacíos, `single.html` muestra un único campo `Nombre` con `.Title`.
+  - Campos principales: `title`, `description`, `id` (3 dígitos `"001"`–`"999"`, uso interno, no se muestra en UI), `nombreJapones`, `nombreIngles`, `autor`, `ilustrador`, `demografia`, `generos`, `portada` (ruta corta `<grupo>/<archivo>` sin `id` ni extensión, ej. `"every-translation/v01"`), `estado` (opcional, `"finalizado"` para obras completadas: muestra badge `Finalizada` en cabecera/tarjetas y `Estado: Finalizado` en información de la obra), `sinTraduccion` (booleano opcional para obras originales en español: oculta `.scanGroupTitle`, subtítulo de grupo y los créditos de traducción en el modal y portada), `contenidoAdulto` (booleano opcional), `relacionadas` (lista opcional de `id` de 3 dígitos de obras del mismo universo), `nota` (Markdown opcional), `sinopsis` (Markdown multilínea) y `descargas`. Cuando `nombreJapones` y `nombreIngles` están vacíos, `single.html` muestra un único campo `Nombre` con `.Title`.
   - Cada grupo en `descargas` define `grupo`, `slugGrupo` opcional y `volumenes`. Por defecto `slugGrupo` se deriva de `grupo` con `urlize` colapsando guiones; debe indicarse `slugGrupo` explícito en `kebab-case` ASCII cuando el nombre visible difiera de la carpeta real en R2 o contenga caracteres especiales (`&`, apóstrofos, tildes).
   - Cada volumen define `numero` (entero o decimal), `estado` (`"publicado"` | `"no publicado"`), `fechaActualizacion` (`YYYY-MM-DD`), `creditos` (`traductor`, `grupo` heredable del grupo padre si se omite, `maquetador`), `mediafire`, o `patreon` (URL directa a la publicación cuando es exclusivo).
   - Claves opcionales de variante y portada por volumen: `sufijoPortada` (ej. `"-ex"`, `"-plus2"`), `archivoPortada` (nombre base completo sin extensión; sustituye `numero` + `sufijoPortada`), `variante` (alias de respaldo `etiqueta`; los valores con prefijo `+` se adjuntan al número y el resto se muestra como badge) y `orden` (decimal para desempatar variantes con el mismo `numero`).
@@ -148,7 +148,7 @@ Las plantillas hijas disponen de cuatro bloques:
 ### H. Catálogo (`/novelas/`: `layouts/novelas/list.html` + `list.json` + `assets/js/novelas.js`)
 
 - Hugo renderiza por SSR los primeros `20` ítems (`$pageSize`) de `catalogItems.html` y genera `/novelas/index.json` mediante `layouts/novelas/list.json`.
-- `novelas.js` carga el índice JSON bajo demanda al interactuar con la búsqueda (`title`, `nombreJapones` y `nombreIngles`, normalizando tildes/diacríticos), filtros combinados (`demografia`, `generos` con coincidencia total, `contenidoAdulto`), ordenamiento (`titleAsc`, `titleDesc`, `recentDesc`, `volumesDesc`) y paginación en cliente.
+- `novelas.js` carga el índice JSON bajo demanda al interactuar con la búsqueda (`title`, `nombreJapones` y `nombreIngles`, normalizando tildes/diacríticos), filtros combinados (`demografia`, `generos` con coincidencia total, `finalizada`, `contenidoAdulto`), ordenamiento (`titleAsc`, `titleDesc`, `recentDesc`, `volumesDesc`) y paginación en cliente.
 
 ### I. Ranking y Automatización (`.github/workflows/update-ranking.yml` + `scripts/fetch-ranking.js`)
 

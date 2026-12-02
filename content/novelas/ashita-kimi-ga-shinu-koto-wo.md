@@ -13,6 +13,7 @@ generos:
   - "Recuentos de la vida"
   - "Romance"
 portada: "gambarimasu-translations/v01"
+estado: "finalizado"
 sinopsis: |
   Pensé que mis sueños nunca se harían realidad. Hasta que aquel día me enamoré de ti.
 

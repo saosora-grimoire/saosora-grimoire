@@ -13,6 +13,7 @@ generos:
   - "Romance"
   - "Sobrenatural"
 portada: "gambarimasu-translations/v01"
+estado: "finalizado"
 sinopsis: |
   Youichi Kamisuki es un estudiante universitario con la habilidad especial de ver experiencias pasadas al mirar a los ojos de alguien. Durante otro tedioso día en la escuela, fija la mirada en los ojos de un gato callejero y se encuentra con una chica llamada Misato Yuzuhara—Miri—quien puede ver el futuro.
 

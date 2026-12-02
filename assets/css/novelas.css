@@ -735,15 +735,16 @@
 
   .catalogCardByline {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space2);
+    gap: 0.25rem var(--space2);
     min-inline-size: 0;
   }
 
   .catalogCardAuthor {
     min-inline-size: 0;
-    flex: 1 1 auto;
+    flex: 1 1 6rem;
     font-size: var(--textXs);
     line-height: var(--leadingNormal);
     overflow: hidden;
@@ -751,6 +752,15 @@
     white-space: nowrap;
   }
 
+  .catalogCardBadges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3125rem;
+    flex: none;
+  }
+
+  .catalogFinishedBadge,
   .catalogAdultBadge {
     flex: none;
     display: inline-flex;
@@ -758,14 +768,23 @@
     padding-block: 0.0625rem;
     padding-inline: 0.4375rem;
     border-radius: var(--radiusFull);
-    background-color: var(--colorDangerSoft);
-    border: 1px solid var(--colorDangerBorder);
-    color: var(--colorDanger);
     font-family: var(--fontMono);
     font-size: var(--textXs);
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: 0.02em;
+  }
+
+  .catalogFinishedBadge {
+    background-color: var(--colorSuccessSoft);
+    border: 1px solid var(--colorSuccessBorder);
+    color: var(--colorSuccess);
+  }
+
+  .catalogAdultBadge {
+    background-color: var(--colorDangerSoft);
+    border: 1px solid var(--colorDangerBorder);
+    color: var(--colorDanger);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -960,6 +979,7 @@
       backdrop-filter: none;
     }
 
+    .catalogFinishedBadge,
     .catalogAdultBadge {
       background-color: Canvas;
       color: CanvasText;

@@ -221,6 +221,13 @@
     const stats = document.createElement("span");
     stats.className = "rankingCardStats";
 
+    if (novel.finalizada) {
+      const finishedBadge = document.createElement("span");
+      finishedBadge.className = "rankingFinishedBadge";
+      finishedBadge.textContent = "Finalizada";
+      stats.append(finishedBadge);
+    }
+
     if (novel.contenidoAdulto) {
       const adultBadge = document.createElement("span");
       adultBadge.className = "rankingAdultBadge";

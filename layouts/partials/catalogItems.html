@@ -3,6 +3,7 @@
 {{- $demoSet := dict -}}
 {{- $genreSet := dict -}}
 {{- $adultCount := 0 -}}
+{{- $finishedCount := 0 -}}
 {{- $totalPublishedVolumes := 0 -}}
 
 {{- range .RegularPages -}}
@@ -56,6 +57,12 @@
     {{- $adultCount = add $adultCount 1 -}}
   {{- end -}}
 
+  {{- $novelStatus := lower (strings.TrimSpace (.Params.estado | default "")) -}}
+  {{- $isFinished := eq $novelStatus "finalizado" -}}
+  {{- if $isFinished -}}
+    {{- $finishedCount = add $finishedCount 1 -}}
+  {{- end -}}
+
   {{- $items = $items | append (dict
     "id" $novelId
     "transitionName" (printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)))
@@ -67,6 +74,7 @@
     "demografia" $demografia
     "generos" $cleanGenres
     "contenidoAdulto" $isAdult
+    "finalizada" $isFinished
     "coverPath" $coverPath
     "url" .RelPermalink
     "totalVolumenes" $publishedCount
@@ -109,5 +117,6 @@
   "demografias" $demografias
   "generos" $generos
   "hasAdultContent" (gt $adultCount 0)
+  "hasFinishedContent" (gt $finishedCount 0)
   "totalPublishedVolumes" $totalPublishedVolumes
 ) -}}

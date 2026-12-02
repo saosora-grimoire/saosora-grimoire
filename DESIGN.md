@@ -46,7 +46,9 @@ Todas las variables siguen `camelCase`. Los tokens adaptativos emplean `light-da
 
 | Variable                | Claro                   | Oscuro                    | Uso                                                           |
 | ----------------------- | ----------------------- | ------------------------- | ------------------------------------------------------------- |
-| `--colorSuccess`        | `#15803d`               | `#4ade80`                 | Estados completados o disponibles                             |
+| `--colorSuccess`        | `#15803d`               | `#4ade80`                 | Estados completados o disponibles y texto `Finalizada`        |
+| `--colorSuccessSoft`    | `rgb(21 128 61 / 0.11)` | `rgb(74 222 128 / 0.16)`  | Fondo de badges `Finalizada`                                  |
+| `--colorSuccessBorder`  | `rgb(21 128 61 / 0.32)` | `rgb(74 222 128 / 0.38)`  | Borde de badges `Finalizada`                                  |
 | `--colorWarning`        | `#b45309`               | `#fbbf24`                 | Avisos, notas editoriales y entregas no publicadas            |
 | `--colorDanger`         | `#b91c1c`               | `#f87171`                 | Errores, advertencias críticas y texto `+18`                  |
 | `--colorDangerSoft`     | `rgb(185 28 28 / 0.11)` | `rgb(248 113 113 / 0.16)` | Fondo de badges `+18`                                         |
@@ -210,6 +212,7 @@ Familias tipográficas: **Inter Variable** (UI y display, con soporte `latin-ext
 - **Footer:** `4` columnas desde `48rem`, cabecera de marca centrada + `3` columnas desde `30rem`, y `1` columna centrada en móvil estrecho.
 - **Tarjetas de novela:** portada superior `1 / 1.43` sobre `--bgSurface` con borde `--borderSubtle`, título truncado a `2` líneas y fila inferior con autor truncado y badges; al hover en puntero fino realza borde a `--colorAccentBorder`, sombra `--shadowMd` y título a `--colorAccent`.
 - **Badges de estado y clasificación:**
+  - `Finalizada`: cápsula compacta con `--colorSuccessSoft`, `--colorSuccessBorder` y `--colorSuccess`.
   - `+18`: cápsula compacta con `--colorDangerSoft`, `--colorDangerBorder` y `--colorDanger`.
   - `Patreon`: cápsula con `--colorPatreonSoft`, `--colorPatreonBorder` y `--colorPatreon`.
   - `No publicado`: tarjeta con fondo `--bgCanvas`, borde discontinuo, portada/título atenuados (`opacity: 0.55`) y badge en `--colorWarning` sobre tinte cálido.

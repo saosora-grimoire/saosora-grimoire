@@ -159,6 +159,18 @@
       </fieldset>
       {{- end -}}
 
+      {{- if $catalog.hasFinishedContent -}}
+      <fieldset class="filterGroup">
+        <legend class="filterGroupLegend">Estado</legend>
+        <div class="filterOptions">
+          <label class="filterChip">
+            <input class="filterCheckbox" type="checkbox" name="finalizada" value="finalizada" />
+            <span class="filterChipLabel">Solo finalizadas</span>
+          </label>
+        </div>
+      </fieldset>
+      {{- end -}}
+
       {{- if $catalog.hasAdultContent -}}
       <fieldset class="filterGroup">
         <legend class="filterGroupLegend">Clasificación</legend>
@@ -220,16 +232,23 @@
           </span>
           <span class="catalogCardMeta">
             <span class="catalogCardTitle">{{ $item.title }}</span>
-            {{- if or (ne $item.autor "") $item.contenidoAdulto }}
+            {{- if or (ne $item.autor "") $item.finalizada $item.contenidoAdulto }}
             <span class="catalogCardByline">
               {{- with $item.autor }}
               <span class="catalogCardAuthor textSecondary">{{ . }}</span>
               {{- end }}
-              {{- if $item.contenidoAdulto -}}
-              <span class="catalogAdultBadge">
-                +18<span class="visuallyHidden"> (Contenido adulto)</span>
+              {{- if or $item.finalizada $item.contenidoAdulto }}
+              <span class="catalogCardBadges">
+                {{- if $item.finalizada -}}
+                <span class="catalogFinishedBadge">Finalizada</span>
+                {{- end -}}
+                {{- if $item.contenidoAdulto -}}
+                <span class="catalogAdultBadge">
+                  +18<span class="visuallyHidden"> (Contenido adulto)</span>
+                </span>
+                {{- end -}}
               </span>
-              {{- end -}}
+              {{- end }}
             </span>
             {{- end }}
           </span>

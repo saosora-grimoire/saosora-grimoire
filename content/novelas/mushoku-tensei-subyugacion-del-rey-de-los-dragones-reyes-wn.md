@@ -16,6 +16,7 @@ generos:
   - "Fantasía"
   - "Romance"
 portada: "lucius-seneca/v01-chj-spa"
+estado: "finalizado"
 relacionadas:
   - "047"
   - "048"
