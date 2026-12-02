@@ -124,9 +124,10 @@ function fetchCloudflareData(query, variables) {
   });
 }
 
-function processPeriod(periodData, pathMap, novelsById) {
-  let totalVisits = 0;
-  const novelVisits = new Map();
+function processPeriod(periodName, periodData, pathMap, novelsById) {
+  let totalViews = 0;
+  const novelViews = new Map();
+  const rawRows = Array.isArray(periodData) ? periodData.length : 0;
 
   if (Array.isArray(periodData)) {
     for (const item of periodData) {
@@ -135,23 +136,27 @@ function processPeriod(periodData, pathMap, novelsById) {
       const novel = pathMap.get(normalized);
       if (!novel) continue;
 
-      const visits = Number(item?.sum?.visits) || 0;
-      if (visits <= 0) continue;
+      const views = Number(item?.count) || 0;
+      if (views <= 0) continue;
 
-      novelVisits.set(
+      novelViews.set(
         novel.novelId,
-        (novelVisits.get(novel.novelId) || 0) + visits,
+        (novelViews.get(novel.novelId) || 0) + views,
       );
-      totalVisits += visits;
+      totalViews += views;
     }
   }
 
+  console.log(
+    `[${periodName}] Filas devueltas por Cloudflare: ${rawRows} | Novelas con vistas: ${novelViews.size} | Total vistas: ${totalViews}`,
+  );
+
   const result = [];
 
-  for (const [novelId, views] of novelVisits.entries()) {
+  for (const [novelId, views] of novelViews.entries()) {
     if (views <= 0) continue;
 
-    const percentage = totalVisits > 0 ? (views / totalVisits) * 100 : 0;
+    const percentage = totalViews > 0 ? (views / totalViews) * 100 : 0;
     const novelMeta = novelsById.get(novelId);
     const title = novelMeta ? novelMeta.title : novelId;
 
@@ -203,28 +208,28 @@ async function main() {
       viewer {
         accounts(filter: { accountTag: $accountTag }) {
           days7: rumPageloadEventsAdaptiveGroups(
-            filter: { datetime_geq: $start7, datetime_leq: $end },
+            filter: { datetime_geq: $start7, datetime_leq: $end, requestPath_like: "/novelas/%" },
             limit: 5000,
-            orderBy: [sum_visits_DESC]
+            orderBy: [count_DESC]
           ) {
+            count
             dimensions { requestPath }
-            sum { visits }
           }
           days21: rumPageloadEventsAdaptiveGroups(
-            filter: { datetime_geq: $start21, datetime_leq: $end },
+            filter: { datetime_geq: $start21, datetime_leq: $end, requestPath_like: "/novelas/%" },
             limit: 5000,
-            orderBy: [sum_visits_DESC]
+            orderBy: [count_DESC]
           ) {
+            count
             dimensions { requestPath }
-            sum { visits }
           }
           days30: rumPageloadEventsAdaptiveGroups(
-            filter: { datetime_geq: $start30, datetime_leq: $end },
+            filter: { datetime_geq: $start30, datetime_leq: $end, requestPath_like: "/novelas/%" },
             limit: 5000,
-            orderBy: [sum_visits_DESC]
+            orderBy: [count_DESC]
           ) {
+            count
             dimensions { requestPath }
-            sum { visits }
           }
         }
       }
@@ -260,9 +265,9 @@ async function main() {
     }
 
     const periods = {
-      days7: processPeriod(accountData.days7, pathMap, novelsById),
-      days21: processPeriod(accountData.days21, pathMap, novelsById),
-      days30: processPeriod(accountData.days30, pathMap, novelsById),
+      days7: processPeriod("days7", accountData.days7, pathMap, novelsById),
+      days21: processPeriod("days21", accountData.days21, pathMap, novelsById),
+      days30: processPeriod("days30", accountData.days30, pathMap, novelsById),
     };
 
     if (!hasPeriodsChanged(periods)) {
