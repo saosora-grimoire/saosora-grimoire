@@ -1,5 +1,14 @@
 @layer components {
   .donationsPage {
+    --colorPaypalPrimary: light-dark(#003087, #179bd7);
+    --colorPaypalSecondary: light-dark(#0070ba, #5cc2ff);
+    --colorPaypalSoft: var(--colorAccentSoft);
+    --colorPaypalHoverBg: light-dark(
+      rgb(0 102 204 / 0.17),
+      rgb(77 163 255 / 0.24)
+    );
+    --colorPaypalBorder: var(--colorAccentBorder);
+
     --colorPatreon: light-dark(#c6202f, #ff7a85);
     --colorPatreonSoft: light-dark(
       rgb(255 66 77 / 0.11),
@@ -380,14 +389,22 @@
       transform var(--durationPress) var(--easeOut);
   }
 
-  .donationButtonPrimary {
-    background-color: var(--colorAccent);
-    color: var(--colorOnAccent);
+  .donationButtonPaypal {
+    --paypalPrimary: var(--colorPaypalPrimary);
+    --paypalSecondary: var(--colorPaypalSecondary);
+
+    background-color: var(--colorPaypalSoft);
+    border: 1px solid var(--colorPaypalBorder);
+    color: var(--textPrimary);
     box-shadow: var(--shadowXs);
   }
 
-  .donationButtonPrimary:active {
-    background-color: var(--colorAccentActive);
+  .donationButtonPaypal .buttonIcon {
+    color: var(--colorAccent);
+  }
+
+  .donationButtonPaypal:active {
+    background-color: var(--bgActive);
   }
 
   .donationButtonPatreon {
@@ -407,8 +424,9 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .donationButtonPrimary:hover {
-      background-color: var(--colorAccentHover);
+    .donationButtonPaypal:hover {
+      background-color: var(--colorPaypalHoverBg);
+      border-color: var(--colorAccent);
       box-shadow: var(--shadowSm);
     }
 
@@ -650,9 +668,11 @@
       box-shadow: none;
     }
 
-    .donationButtonPrimary {
-      background-color: ButtonFace;
-      color: ButtonText;
+    .donationButtonPaypal {
+      --paypalPrimary: CanvasText;
+      --paypalSecondary: CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
     }
 
     .donationButtonPatreon {
