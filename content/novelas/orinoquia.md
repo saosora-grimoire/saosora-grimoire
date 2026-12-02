@@ -2,11 +2,12 @@
 title: "ORINOQUIA"
 description: "Lee ORINOQUIA en español. Descarga los volúmenes publicados de esta novela de ciencia ficción, drama político y misterio. Maquetación de calidad por Saosora."
 id: "063"
-nombreJapones: "ORINOQUIA"
-nombreIngles: "Orinoquia"
+nombreJapones: ""
+nombreIngles: ""
 autor: "Ismael Zúñiga"
 ilustrador: ""
-demografia: "Seinen (Maduro, Adultos)"
+demografia: ""
+sinTraduccion: true
 generos:
   - "Ciencia ficción"
   - "Drama político"

@@ -69,6 +69,7 @@
     return rawItems.map((item) => {
       const generos = Array.isArray(item.generos) ? item.generos : [];
       const searchParts = [
+        normalizeSearchText(item.title),
         normalizeSearchText(item.nombreJapones),
         normalizeSearchText(item.nombreIngles),
       ].filter(Boolean);

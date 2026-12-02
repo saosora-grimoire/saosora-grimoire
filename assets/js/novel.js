@@ -272,7 +272,9 @@
       downloadModalTitle.replaceChildren(...titleNodes);
     }
     if (downloadModalGroup) {
-      downloadModalGroup.textContent = trigger.dataset.groupName || "";
+      const groupName = (trigger.dataset.groupName || "").trim();
+      downloadModalGroup.textContent = groupName;
+      downloadModalGroup.hidden = !groupName;
     }
     if (modalTranslator) {
       modalTranslator.textContent =

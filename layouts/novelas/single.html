@@ -41,6 +41,7 @@
 {{- $heroCoverJpg := cond (and (ne $coversBase "") (ne $heroCoverPath "")) (printf "%s/%s.jpg" $coversBase $heroCoverPath) "" -}}
 {{- $transitionName := printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)) -}}
 {{- $isAdult := eq (.Params.contenidoAdulto | default false) true -}}
+{{- $isTranslation := not (eq (.Params.sinTraduccion | default false) true) -}}
 
 <div class="containerLayout novelPage">
   <!-- 1. Cabecera: portada principal, título, autor/ilustrador y sinopsis -->
@@ -191,8 +192,12 @@
         {{- end -}}
         {{- $sortedVolumes = sort $sortedVolumes "sortKey" "asc" -}}
 
+      {{- if $isTranslation -}}
       <section class="scanGroup" aria-labelledby="{{ $groupHeadingId }}">
         <h3 id="{{ $groupHeadingId }}" class="scanGroupTitle">{{ $groupName }}</h3>
+      {{- else -}}
+      <div class="scanGroup">
+      {{- end }}
 
         <div class="volumesGrid">
           {{- range $sortedVolumes -}}
@@ -255,22 +260,24 @@
               data-volume-base="{{ $modalBaseText }}"
               data-volume-variant="{{ $modalVariantText }}"
               data-volume-label="{{ $fullVolumeLabel }}"
-              data-group-name="{{ $groupName }}"
               data-updated="{{ $isoDate }}"
               data-updated-label="{{ $formattedDate }}"
+              {{- if $isTranslation }}
+              data-group-name="{{ $groupName }}"
               data-translator="{{ $translator }}"
               data-scan="{{ $scanCredit }}"
+              {{- end }}
               data-typesetter="{{ $typesetter }}"
               data-mediafire="{{ $mediafireUrl }}"
               data-patreon="{{ $patreonUrl }}"
               {{- if $isPatreon }}
-              aria-label="{{ $fullVolumeLabel }} de {{ $groupName }}, exclusivo de Patreon"
+              aria-label="{{ $fullVolumeLabel }}{{ if $isTranslation }} de {{ $groupName }}{{ end }}, exclusivo de Patreon"
               {{- else }}
-              aria-label="Descargar {{ $fullVolumeLabel }} de {{ $groupName }}"
+              aria-label="Descargar {{ $fullVolumeLabel }}{{ if $isTranslation }} de {{ $groupName }}{{ end }}"
               {{- end }}
               {{- else }}
               disabled
-              aria-label="{{ $fullVolumeLabel }} de {{ $groupName }}, no publicado"
+              aria-label="{{ $fullVolumeLabel }}{{ if $isTranslation }} de {{ $groupName }}{{ end }}, no publicado"
               {{- end }}
             >
               {{- if and (ne $volCoverAvif "") (ne $volCoverJpg "") -}}
@@ -312,7 +319,11 @@
           </article>
           {{- end -}}
         </div>
+      {{- if $isTranslation -}}
       </section>
+      {{- else -}}
+      </div>
+      {{- end }}
       {{- end -}}
     </div>
     {{- else -}}
@@ -341,17 +352,25 @@
       </div>
       {{- end -}}
 
-      {{- with .Params.nombreJapones -}}
+      {{- $hasAltNames := or (ne (strings.TrimSpace (.Params.nombreJapones | default "")) "") (ne (strings.TrimSpace (.Params.nombreIngles | default "")) "") -}}
+      {{- if $hasAltNames -}}
+        {{- with .Params.nombreJapones -}}
       <div class="detailItem">
         <dt class="detailLabel">Nombre en japonés</dt>
         <dd class="detailValue" lang="ja-Latn">{{ . }}</dd>
       </div>
-      {{- end -}}
+        {{- end -}}
 
-      {{- with .Params.nombreIngles -}}
+        {{- with .Params.nombreIngles -}}
       <div class="detailItem">
         <dt class="detailLabel">Nombre en inglés</dt>
         <dd class="detailValue" lang="en">{{ . }}</dd>
+      </div>
+        {{- end -}}
+      {{- else -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Nombre</dt>
+        <dd class="detailValue">{{ .Title }}</dd>
       </div>
       {{- end -}}
 
@@ -539,6 +558,7 @@
     </header>
 
     <dl class="modalMetaList">
+      {{- if $isTranslation -}}
       <div class="modalMetaItem">
         <dt class="modalMetaLabel">Traductor</dt>
         <dd id="modalTranslator" class="modalMetaValue"></dd>
@@ -548,6 +568,7 @@
         <dt class="modalMetaLabel">Grupo traductor</dt>
         <dd id="modalScan" class="modalMetaValue"></dd>
       </div>
+      {{- end -}}
 
       <div class="modalMetaItem">
         <dt class="modalMetaLabel">Maquetador</dt>

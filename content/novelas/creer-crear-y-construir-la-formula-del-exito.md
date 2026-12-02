@@ -2,11 +2,12 @@
 title: "Creer, Crear y Construir, la Fórmula del Éxito"
 description: "Lee Creer, Crear y Construir, la Fórmula del Éxito en español. Descarga los volúmenes publicados de este libro de auto ayuda y educativo. Maquetación de calidad por Saosora."
 id: "038"
-nombreJapones: "Creer, Crear y Construir, la Fórmula del Éxito"
-nombreIngles: "Creer, Crear y Construir, la Fórmula del Éxito"
+nombreJapones: ""
+nombreIngles: ""
 autor: "Kevin Alain"
 ilustrador: ""
 demografia: ""
+sinTraduccion: true
 generos:
   - "Auto ayuda"
   - "Educativo"

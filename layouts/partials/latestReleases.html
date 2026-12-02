@@ -5,6 +5,7 @@
   {{- $novelTitle := .Title -}}
   {{- $novelUrl := .RelPermalink -}}
   {{- $author := strings.TrimSpace (.Params.autor | default "") -}}
+  {{- $isTranslation := not (eq (.Params.sinTraduccion | default false) true) -}}
   {{- $rawId := printf "%v" (.Params.id | default "") -}}
   {{- $idClean := strings.TrimLeft "0" $rawId -}}
   {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
@@ -51,9 +52,12 @@
         {{- $volumeLabel := cond $isAttachedVariant (printf "Vol. %s%s" $numStr $variant) (printf "Vol. %s" $numStr) -}}
         {{- $variantBadge := cond $isAttachedVariant "" $variant -}}
 
-        {{- $scanGroup := $groupName -}}
-        {{- with .creditos -}}
-          {{- $scanGroup = strings.TrimSpace (.grupo | default $groupName) -}}
+        {{- $scanGroup := "" -}}
+        {{- if $isTranslation -}}
+          {{- $scanGroup = $groupName -}}
+          {{- with .creditos -}}
+            {{- $scanGroup = strings.TrimSpace (.grupo | default $groupName) -}}
+          {{- end -}}
         {{- end -}}
 
         {{- $releases = $releases | append (dict
