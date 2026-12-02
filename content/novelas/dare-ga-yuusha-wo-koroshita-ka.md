@@ -35,7 +35,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -44,6 +43,5 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

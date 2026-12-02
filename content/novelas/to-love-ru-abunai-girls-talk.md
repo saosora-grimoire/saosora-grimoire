@@ -29,6 +29,5 @@ descargas:
           traductor: "Ivrea"
           grupo: "Ivrea"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

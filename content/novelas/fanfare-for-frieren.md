@@ -31,6 +31,5 @@ descargas:
           traductor: "Ricardo Pichardo de la Rosa"
           grupo: "ininaP"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -36,6 +36,5 @@ descargas:
           traductor: "Mark"
           grupo: "Gambarimasu Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

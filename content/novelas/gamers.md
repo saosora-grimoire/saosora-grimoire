@@ -32,7 +32,6 @@ descargas:
           traductor: "Gladheim Translations"
           grupo: "Gladheim Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -41,7 +40,6 @@ descargas:
           traductor: "Gladheim Translations"
           grupo: "Gladheim Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
   - grupo: "Astral Novel"
     volumenes:
@@ -52,7 +50,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 4
         estado: "publicado"
@@ -61,7 +58,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 5
         estado: "publicado"
@@ -70,7 +66,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 6
         estado: "publicado"
@@ -79,7 +74,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 7
         estado: "publicado"
@@ -88,7 +82,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 8
         estado: "publicado"
@@ -97,7 +90,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 8.5
         estado: "publicado"
@@ -106,7 +98,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 9
         estado: "publicado"
@@ -115,7 +106,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 10
         estado: "publicado"
@@ -124,7 +114,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 11
         estado: "publicado"
@@ -133,7 +122,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 11.5
         estado: "publicado"
@@ -142,7 +130,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 12
         estado: "publicado"
@@ -151,7 +138,6 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 12.5
         estado: "publicado"
@@ -160,6 +146,5 @@ descargas:
           traductor: "Askarot"
           grupo: "Astral Novel"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

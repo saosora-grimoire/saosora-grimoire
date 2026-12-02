@@ -34,6 +34,5 @@ descargas:
           traductor: "Diego"
           grupo: "Kasnia Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

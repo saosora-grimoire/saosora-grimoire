@@ -30,7 +30,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -39,7 +38,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -48,7 +46,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 4
         estado: "publicado"
@@ -57,7 +54,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 5
         estado: "publicado"
@@ -66,7 +62,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 6
         estado: "publicado"
@@ -75,7 +70,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 7
         estado: "publicado"
@@ -84,7 +78,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 8
         estado: "publicado"
@@ -93,7 +86,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 9
         estado: "publicado"
@@ -102,7 +94,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 10
         estado: "publicado"
@@ -111,7 +102,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 11
         estado: "publicado"
@@ -120,7 +110,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 12
         estado: "publicado"
@@ -129,7 +118,6 @@ descargas:
           traductor: "Every Translations"
           grupo: "Every Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
   - grupo: "True Flames Project"
     volumenes:
@@ -140,7 +128,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 14
         estado: "publicado"
@@ -149,7 +136,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 15
         estado: "publicado"
@@ -158,7 +144,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 16
         estado: "publicado"
@@ -167,7 +152,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 17
         estado: "publicado"
@@ -176,7 +160,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 18
         estado: "publicado"
@@ -185,7 +168,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 19
         estado: "publicado"
@@ -194,7 +176,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 20
         estado: "publicado"
@@ -203,7 +184,6 @@ descargas:
           traductor: "Jaden"
           grupo: "True Flames Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
   - grupo: "Akira Translations"
     volumenes:
@@ -214,7 +194,6 @@ descargas:
           traductor: "Akira"
           grupo: "Akira Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 22
         estado: "publicado"
@@ -223,7 +202,6 @@ descargas:
           traductor: "Akira"
           grupo: "Akira Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 23
         estado: "publicado"
@@ -232,7 +210,6 @@ descargas:
           traductor: "Akira"
           grupo: "Akira Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 24
         estado: "publicado"
@@ -241,7 +218,6 @@ descargas:
           traductor: "Akira"
           grupo: "Akira Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
   - grupo: "Kasnia Project"
     volumenes:
@@ -252,7 +228,6 @@ descargas:
           traductor: "Diego"
           grupo: "Kasnia Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 26
         estado: "publicado"
@@ -261,7 +236,6 @@ descargas:
           traductor: "Diego"
           grupo: "Kasnia Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 27
         estado: "publicado"
@@ -270,7 +244,6 @@ descargas:
           traductor: "Diego"
           grupo: "Kasnia Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 28
         estado: "publicado"
@@ -279,6 +252,5 @@ descargas:
           traductor: "Diego"
           grupo: "Kasnia Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

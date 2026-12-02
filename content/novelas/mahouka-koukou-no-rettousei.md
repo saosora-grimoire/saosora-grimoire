@@ -38,7 +38,6 @@ descargas:
           traductor: "Light Novels, Manga and more"
           grupo: "Light Novels, Manga and more"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -47,7 +46,6 @@ descargas:
           traductor: "Light Novels, Manga and more"
           grupo: "Light Novels, Manga and more"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -56,7 +54,6 @@ descargas:
           traductor: "Light Novels, Manga and more"
           grupo: "Light Novels, Manga and more"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 4
         estado: "publicado"
@@ -65,7 +62,6 @@ descargas:
           traductor: "Light Novels, Manga and more"
           grupo: "Light Novels, Manga and more"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 5
         estado: "publicado"
@@ -74,7 +70,6 @@ descargas:
           traductor: "Light Novels, Manga and more"
           grupo: "Light Novels, Manga and more"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 6
         estado: "publicado"
@@ -83,7 +78,6 @@ descargas:
           traductor: "Light Novels, Manga and more"
           grupo: "Light Novels, Manga and more"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 7
         estado: "publicado"
@@ -92,6 +86,5 @@ descargas:
           traductor: "Light Novels, Manga and more"
           grupo: "Light Novels, Manga and more"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

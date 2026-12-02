@@ -46,7 +46,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 1
         variante: "SHJ · SPA"
@@ -58,6 +57,5 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

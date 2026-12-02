@@ -32,6 +32,5 @@ descargas:
           traductor: "Rouss_Trad"
           grupo: "Pabellón Literario"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -39,6 +39,5 @@ descargas:
           traductor: "Krienled"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

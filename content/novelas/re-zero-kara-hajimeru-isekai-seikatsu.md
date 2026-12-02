@@ -38,7 +38,6 @@ descargas:
           traductor: "Ale ツ"
           grupo: "Ale ツ Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 11
         estado: "publicado"
@@ -47,6 +46,5 @@ descargas:
           traductor: "Ale ツ"
           grupo: "Ale ツ Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

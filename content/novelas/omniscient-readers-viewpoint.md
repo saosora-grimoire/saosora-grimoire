@@ -36,6 +36,5 @@ descargas:
           traductor: "Tu novela ligera"
           grupo: "Tu novela ligera"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -32,6 +32,5 @@ descargas:
           traductor: "Akira"
           grupo: "Akira Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

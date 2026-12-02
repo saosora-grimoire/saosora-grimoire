@@ -35,6 +35,5 @@ descargas:
           traductor: "RonyAndre"
           grupo: "Reversi Blog"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

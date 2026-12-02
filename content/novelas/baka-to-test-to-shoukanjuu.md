@@ -32,7 +32,6 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -41,7 +40,6 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -50,7 +48,6 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3.5
         estado: "publicado"
@@ -59,6 +56,5 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

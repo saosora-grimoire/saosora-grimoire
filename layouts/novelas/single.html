@@ -232,7 +232,6 @@
             {{- $isPublished := eq $statusLower "publicado" -}}
             {{- $patreonUrl := strings.TrimSpace (.patreon | default "") -}}
             {{- $isPatreon := and $isPublished (ne $patreonUrl "") -}}
-            {{- $driveUrl := cond $isPatreon "" (strings.TrimSpace (.drive | default "")) -}}
             {{- $mediafireUrl := cond $isPatreon "" (strings.TrimSpace (.mediafire | default "")) -}}
 
             {{- $rawDate := .fechaActualizacion -}}
@@ -262,7 +261,6 @@
               data-translator="{{ $translator }}"
               data-scan="{{ $scanCredit }}"
               data-typesetter="{{ $typesetter }}"
-              data-drive="{{ $driveUrl }}"
               data-mediafire="{{ $mediafireUrl }}"
               data-patreon="{{ $patreonUrl }}"
               {{- if $isPatreon }}
@@ -575,23 +573,6 @@
     </p>
 
     <div id="modalActions" class="modalActions">
-      <a
-        id="modalDriveLink"
-        class="modalButton pressable"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg class="buttonIcon" width="18" height="18" aria-hidden="true">
-          <use href="{{ $novelsSprite }}#iconDownload"></use>
-        </svg>
-        <span>Google Drive</span>
-        <svg class="buttonIconExternal" width="16" height="16" aria-hidden="true">
-          <use href="{{ $novelsSprite }}#iconExternal"></use>
-        </svg>
-        <span class="visuallyHidden">, se abre en una nueva pestaña</span>
-      </a>
-
       <a
         id="modalMediafireLink"
         class="modalButton pressable"

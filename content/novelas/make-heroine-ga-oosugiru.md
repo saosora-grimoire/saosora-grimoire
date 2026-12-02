@@ -41,7 +41,6 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 5
         estado: "publicado"
@@ -50,7 +49,6 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 6
         estado: "publicado"
@@ -59,7 +57,6 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 7
         estado: "publicado"
@@ -68,7 +65,6 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 7.5
         estado: "publicado"
@@ -77,7 +73,6 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 8
         estado: "publicado"
@@ -86,7 +81,6 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 8.5
         estado: "publicado"
@@ -95,6 +89,5 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

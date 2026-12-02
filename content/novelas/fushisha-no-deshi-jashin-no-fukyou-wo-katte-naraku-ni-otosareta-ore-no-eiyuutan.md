@@ -36,7 +36,6 @@ descargas:
           traductor: "Sukuna"
           grupo: "Megami no Manga"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -45,7 +44,6 @@ descargas:
           traductor: "Sukuna"
           grupo: "Megami no Manga"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 4
         estado: "publicado"
@@ -54,6 +52,5 @@ descargas:
           traductor: "Sukuna"
           grupo: "Megami no Manga"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

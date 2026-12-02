@@ -43,6 +43,5 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

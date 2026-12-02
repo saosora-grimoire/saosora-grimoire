@@ -41,6 +41,5 @@ descargas:
           traductor: "Vlady"
           grupo: "Anime y Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

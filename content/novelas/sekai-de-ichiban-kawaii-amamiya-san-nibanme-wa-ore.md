@@ -32,7 +32,6 @@ descargas:
           traductor: "Shadow, Mark, Aki"
           grupo: "Domen Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -41,6 +40,5 @@ descargas:
           traductor: "Shadow, Mark, Shiin"
           grupo: "Domen Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -38,7 +38,6 @@ descargas:
           traductor: "Mark"
           grupo: "Gambarimasu Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -47,6 +46,5 @@ descargas:
           traductor: "Mark"
           grupo: "Gambarimasu Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

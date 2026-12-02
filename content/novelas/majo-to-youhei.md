@@ -33,6 +33,5 @@ descargas:
           traductor: "News"
           grupo: "Reset no Fansub & Legends no Fansub"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

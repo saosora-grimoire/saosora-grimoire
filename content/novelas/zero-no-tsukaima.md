@@ -39,7 +39,6 @@ descargas:
           traductor: "Kamijou Jon, KarlosC"
           grupo: "IndexZero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -48,7 +47,6 @@ descargas:
           traductor: "Kamijou Jon, Ryuuzaki, KarlosC"
           grupo: "IndexZero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -57,6 +55,5 @@ descargas:
           traductor: "Kamijou Jon"
           grupo: "IndexZero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

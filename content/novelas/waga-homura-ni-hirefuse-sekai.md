@@ -33,6 +33,5 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

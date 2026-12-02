@@ -215,7 +215,7 @@ Familias tipográficas: **Inter Variable** (UI y display, con soporte `latin-ext
   - `No publicado`: tarjeta con fondo `--bgCanvas`, borde discontinuo, portada/título atenuados (`opacity: 0.55`) y badge en `--colorWarning` sobre tinte cálido.
   - Variantes de volumen (`Ex`, `Parte 2 · ENG`, etc.): píldora neutra en `--bgSubtle` + `--borderDefault`.
   - Medallas de posición en ranking: píldora translúcida oscura sobre la esquina superior izquierda de la portada, con acabados oro, plata y bronce para el Top 3.
-- **Modales:** ventana centrada (`29rem` máx.) sobre `--bgElevated` con `--shadowLg`, telón `--bgScrim` con desenfoque sutil (`4px`), entrada/salida suave en escala y opacidad, y acciones de descarga paritarias (o botón destacado `--colorPatreonSoft` cuando aplica).
+- **Modales:** ventana centrada (`29rem` máx.) sobre `--bgElevated` con `--shadowLg`, telón `--bgScrim` con desenfoque sutil (`4px`), entrada/salida suave en escala y opacidad, y botón de descarga (o botón destacado `--colorPatreonSoft` cuando es exclusivo de Patreon).
 
 ### Patrones por vista
 

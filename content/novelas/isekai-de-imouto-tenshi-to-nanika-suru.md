@@ -37,6 +37,5 @@ descargas:
           traductor: "Mark"
           grupo: "Domen Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

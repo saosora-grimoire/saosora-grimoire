@@ -23,6 +23,5 @@ descargas:
           traductor: ""
           grupo: "Kevin Alain"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

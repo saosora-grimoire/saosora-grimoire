@@ -34,7 +34,6 @@ descargas:
           traductor: "Rawi"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 10.5
         variante: "Especial"
@@ -44,7 +43,6 @@ descargas:
           traductor: "Rawi"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 13
         estado: "publicado"
@@ -53,7 +51,6 @@ descargas:
           traductor: "Rawi"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 13.5
         variante: "Especial"
@@ -63,7 +60,6 @@ descargas:
           traductor: "Erb, Asbeltrion"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 14
         estado: "publicado"
@@ -72,7 +68,6 @@ descargas:
           traductor: "Rawi"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 15
         estado: "publicado"
@@ -81,7 +76,6 @@ descargas:
           traductor: "Rawi"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 16
         estado: "publicado"
@@ -90,6 +84,5 @@ descargas:
           traductor: "Rawi"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

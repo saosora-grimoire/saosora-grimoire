@@ -110,7 +110,6 @@
   const modalUpdated = document.getElementById("modalUpdated");
   const modalPatreonNote = document.getElementById("modalPatreonNote");
   const modalActions = document.getElementById("modalActions");
-  const modalDriveLink = document.getElementById("modalDriveLink");
   const modalMediafireLink = document.getElementById("modalMediafireLink");
   const modalPatreonLink = document.getElementById("modalPatreonLink");
   const modalEmptyLinks = document.getElementById("modalEmptyLinks");
@@ -301,15 +300,11 @@
       modalPatreonLink,
       isPatreon ? patreonUrl : "",
     );
-    const hasDrive = configureDownloadLink(
-      modalDriveLink,
-      isPatreon ? "" : trigger.dataset.drive,
-    );
     const hasMediafire = configureDownloadLink(
       modalMediafireLink,
       isPatreon ? "" : trigger.dataset.mediafire,
     );
-    const hasAnyLink = hasPatreon || hasDrive || hasMediafire;
+    const hasAnyLink = hasPatreon || hasMediafire;
 
     if (modalPatreonNote) {
       modalPatreonNote.hidden = !hasPatreon;

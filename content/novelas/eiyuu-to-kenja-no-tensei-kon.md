@@ -37,6 +37,5 @@ descargas:
           traductor: "Mark, Shiin"
           grupo: "Gambarimasu Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

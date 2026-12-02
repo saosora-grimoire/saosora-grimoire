@@ -28,7 +28,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 9
         estado: "publicado"
@@ -37,7 +36,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 10
         estado: "publicado"
@@ -46,7 +44,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 11
         estado: "publicado"
@@ -55,7 +52,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 12
         estado: "publicado"
@@ -64,7 +60,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 13
         estado: "publicado"
@@ -73,7 +68,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 14
         estado: "publicado"
@@ -82,7 +76,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 15
         estado: "publicado"
@@ -91,6 +84,5 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

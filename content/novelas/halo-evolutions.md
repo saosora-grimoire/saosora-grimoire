@@ -32,6 +32,5 @@ descargas:
           traductor: "Administrador, Birkoft77"
           grupo: "Ancuh"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

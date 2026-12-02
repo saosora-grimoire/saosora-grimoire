@@ -33,6 +33,5 @@ descargas:
           traductor: "Ralevon"
           grupo: "Ralevon"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

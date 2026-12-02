@@ -47,7 +47,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 1
         variante: "CHJ · Color"
@@ -59,7 +58,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 1
         variante: "SHJ · B&N"
@@ -71,7 +69,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 1
         variante: "SHJ · Color"
@@ -83,7 +80,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 12
         variante: "Parte 2 · SPA"
@@ -95,7 +91,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 12
         variante: "Parte 2 · ENG"
@@ -107,7 +102,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 24
         variante: "B&N"
@@ -119,7 +113,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 24
         variante: "Color"
@@ -131,7 +124,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 25
         variante: "B&N"
@@ -143,7 +135,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 25
         variante: "Color"
@@ -155,7 +146,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 26
         variante: "B&N"
@@ -167,7 +157,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 26
         variante: "Color"
@@ -179,6 +168,5 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

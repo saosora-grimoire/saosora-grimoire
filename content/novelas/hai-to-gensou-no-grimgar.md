@@ -32,7 +32,6 @@ descargas:
           traductor: "Neko"
           grupo: "Neko Traducciones"
           maquetador: "Zack, Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -41,7 +40,6 @@ descargas:
           traductor: "Neko"
           grupo: "Neko Traducciones"
           maquetador: "Zack, Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -50,7 +48,6 @@ descargas:
           traductor: "Neko"
           grupo: "Neko Traducciones"
           maquetador: "Zack, Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 4
         estado: "publicado"
@@ -59,7 +56,6 @@ descargas:
           traductor: "Neko"
           grupo: "Neko Traducciones"
           maquetador: "Zack, Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 5
         estado: "publicado"
@@ -68,7 +64,6 @@ descargas:
           traductor: "Neko"
           grupo: "Neko Traducciones"
           maquetador: "Zack, Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 6
         estado: "publicado"
@@ -77,7 +72,6 @@ descargas:
           traductor: "Neko"
           grupo: "Neko Traducciones"
           maquetador: "Zack, Saosora"
-        drive: "#"
         mediafire: "#"
   - grupo: "Traducciones Ferindrad"
     volumenes:
@@ -88,7 +82,6 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 14
         estado: "publicado"
@@ -97,7 +90,6 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 14
         variante: "+"
@@ -109,7 +101,6 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 14
         variante: "++"
@@ -121,6 +112,5 @@ descargas:
           traductor: "Ferindrad"
           grupo: "Traducciones Ferindrad"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

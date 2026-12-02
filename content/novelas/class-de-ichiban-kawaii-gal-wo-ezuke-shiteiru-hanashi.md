@@ -31,6 +31,5 @@ descargas:
           traductor: "Vaelthor"
           grupo: "Gambarimasu Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -29,6 +29,5 @@ descargas:
           traductor: "Skillerz115"
           grupo: "Gambarimasu Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

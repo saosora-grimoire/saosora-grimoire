@@ -40,7 +40,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -49,7 +48,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -58,6 +56,5 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

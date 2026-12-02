@@ -31,7 +31,6 @@ descargas:
           traductor: "CanisLycaon"
           grupo: "Kaleid World Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -40,7 +39,6 @@ descargas:
           traductor: "CanisLycaon"
           grupo: "Kaleid World Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -49,6 +47,5 @@ descargas:
           traductor: "CanisLycaon"
           grupo: "Kaleid World Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

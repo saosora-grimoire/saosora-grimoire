@@ -33,6 +33,5 @@ descargas:
           traductor: "Raruk Berg"
           grupo: "El Reino Hechicero"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

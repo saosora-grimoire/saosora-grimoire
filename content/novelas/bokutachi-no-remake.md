@@ -36,7 +36,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 6
         estado: "publicado"
@@ -45,7 +44,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 7
         estado: "publicado"
@@ -54,7 +52,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 8
         estado: "publicado"
@@ -63,7 +60,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 9
         estado: "publicado"
@@ -72,7 +68,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 10
         estado: "publicado"
@@ -81,7 +76,6 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 11
         estado: "publicado"
@@ -90,6 +84,5 @@ descargas:
           traductor: "Frizcop"
           grupo: "Turret Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

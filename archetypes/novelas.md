@@ -34,7 +34,6 @@ descargas:
           traductor: ""
           # grupo: "Nombre del Scan"  # Opcional: hereda descargas[].grupo si se omite
           maquetador: "Saosora"
-        drive: ""
         mediafire: ""
-        # patreon: ""                 # Opcional: enlace directo a la publicación en Patreon (reemplaza drive/mediafire)
+        # patreon: ""                 # Opcional: enlace directo a la publicación en Patreon (reemplaza mediafire)
 ---

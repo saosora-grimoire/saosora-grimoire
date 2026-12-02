@@ -34,6 +34,5 @@ descargas:
           traductor: "Shadow"
           grupo: "Shadow Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

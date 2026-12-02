@@ -33,7 +33,6 @@ descargas:
           traductor: "Darkness"
           grupo: "Darkness Dragons Translation"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -42,7 +41,6 @@ descargas:
           traductor: "Darkness"
           grupo: "Darkness Dragons Translation"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -51,6 +49,5 @@ descargas:
           traductor: "Darkness"
           grupo: "Darkness Dragons Translation"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

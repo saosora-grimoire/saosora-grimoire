@@ -34,6 +34,5 @@ descargas:
           traductor: "Sukuna"
           grupo: "Megami no Manga"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

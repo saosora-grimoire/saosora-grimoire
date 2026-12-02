@@ -34,7 +34,6 @@ descargas:
           traductor: "Chinji"
           grupo: "Legends no Fansub"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 12
         estado: "publicado"
@@ -43,6 +42,5 @@ descargas:
           traductor: "Chinji"
           grupo: "Legends no Fansub"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

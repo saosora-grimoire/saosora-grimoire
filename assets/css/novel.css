@@ -1032,12 +1032,6 @@
     gap: var(--space3);
   }
 
-  @media (width >= 26rem) {
-    .modalActions {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   .modalButton {
     display: inline-flex;
     align-items: center;
@@ -1077,7 +1071,6 @@
   }
 
   .modalButtonPatreon {
-    grid-column: 1 / -1;
     background-color: var(--colorPatreonSoft);
     border-color: var(--colorPatreonBorder);
   }

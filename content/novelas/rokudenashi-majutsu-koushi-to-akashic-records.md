@@ -34,6 +34,5 @@ descargas:
           traductor: "lelouch"
           grupo: "WisheSubs"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -35,7 +35,6 @@ descargas:
           traductor: "Dante"
           grupo: "HiroLsn TLs"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -44,6 +43,5 @@ descargas:
           traductor: "Dante"
           grupo: "HiroLsn TLs"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -31,6 +31,5 @@ descargas:
           traductor: "Gladheim"
           grupo: "Gladheim Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -41,6 +41,5 @@ descargas:
           traductor: "Mayu"
           grupo: "Tamashi’s Project"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

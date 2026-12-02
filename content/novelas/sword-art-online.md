@@ -31,7 +31,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -40,7 +39,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -49,7 +47,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 4
         estado: "publicado"
@@ -58,7 +55,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 5
         estado: "publicado"
@@ -67,7 +63,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 6
         estado: "publicado"
@@ -76,7 +71,6 @@ descargas:
           traductor: "Onigiri"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
   - grupo: "Shinsengumi Translations"
     volumenes:
@@ -87,6 +81,5 @@ descargas:
           traductor: "McKnight"
           grupo: "Shinsengumi Translations"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

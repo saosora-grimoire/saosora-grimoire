@@ -29,6 +29,5 @@ descargas:
           traductor: ""
           grupo: "Ismael Zúñiga"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -39,6 +39,5 @@ descargas:
           traductor: "Artyom"
           grupo: "Artyom"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

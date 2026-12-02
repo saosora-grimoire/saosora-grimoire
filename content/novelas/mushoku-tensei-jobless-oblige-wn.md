@@ -52,7 +52,6 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 1
         variante: "ENG"
@@ -64,6 +63,5 @@ descargas:
           traductor: "Lucius Seneca"
           grupo: "Lucius Seneca"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

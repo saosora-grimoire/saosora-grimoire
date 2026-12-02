@@ -30,7 +30,6 @@ descargas:
           traductor: "dulcita228"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -39,7 +38,6 @@ descargas:
           traductor: "dulcita228"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 3
         estado: "publicado"
@@ -48,6 +46,5 @@ descargas:
           traductor: "dulcita228"
           grupo: "Onigiri Novels"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

@@ -33,6 +33,5 @@ descargas:
           traductor: "TheMike"
           grupo: "TheMike Traducciones"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---

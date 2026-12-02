@@ -34,7 +34,6 @@ descargas:
           traductor: "Dark Guild Fansub"
           grupo: "Dark Guild Fansub"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
       - numero: 2
         estado: "publicado"
@@ -43,6 +42,5 @@ descargas:
           traductor: "Dark Guild Fansub"
           grupo: "Dark Guild Fansub"
           maquetador: "Saosora"
-        drive: "#"
         mediafire: "#"
 ---
