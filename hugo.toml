@@ -2,6 +2,7 @@ baseURL = 'https://saosoragrimoire.com'
 defaultContentLanguage = 'es'
 locale = 'es'
 title = 'Saosora Grimoire'
+disableKinds = ['taxonomy', 'term']
 
 [params]
   description = 'Maquetación de novelas ligeras al formato ePub (libro electrónico) por Saosora, miembro de Zeepubs.'
@@ -12,3 +13,4 @@ title = 'Saosora Grimoire'
   patreonURL = 'https://patreon.com/Saosora'
   paypalURL = 'https://paypal.me/Saosora'
   coversBaseURL = 'https://img.saosoragrimoire.com'
+  contactEmail = 'saosora15@gmail.com'

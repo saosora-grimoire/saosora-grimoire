@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /novelas/index.json
+
+Sitemap: https://saosoragrimoire.com/sitemap.xml

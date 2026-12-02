@@ -1,0 +1,309 @@
+{{- define "css" -}}
+  {{- $legalCSS := resources.Get "css/legal.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $legalCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "main" -}}
+{{- $legalSprite := "img/svg/legal.svg" | relURL -}}
+{{- $contactEmail := site.Params.contactEmail | default "saosora15@gmail.com" -}}
+{{- $dmcaMailHref := printf "mailto:%s?subject=%s" $contactEmail (urlquery "[DMCA] Solicitud de retirada de contenido") -}}
+{{- $rawDate := strings.TrimSpace (printf "%v" (.Params.fechaActualizacion | default "")) -}}
+{{- $isoDate := "" -}}
+{{- $formattedDate := "" -}}
+{{- if ne $rawDate "" -}}
+  {{- $parsedTime := time.AsTime .Params.fechaActualizacion -}}
+  {{- $isoDate = $parsedTime.Format "2006-01-02" -}}
+  {{- $formattedDate = $parsedTime | time.Format ":date_medium" -}}
+{{- end -}}
+
+<div class="containerLayout legalPage">
+  <!-- 1. Cabecera DMCA -->
+  <header class="legalHero">
+    <div class="legalHeroMeta">
+      <span class="legalCategoryPill">Aviso legal · Propiedad intelectual</span>
+      {{- if ne $formattedDate "" }}
+      <span class="legalDatePill">
+        Actualizado el <time datetime="{{ $isoDate }}">{{ $formattedDate }}</time>
+      </span>
+      {{- end }}
+    </div>
+
+    <h1 class="legalTitle">{{ .Title }}</h1>
+
+    <p class="legalDescription textSecondary">
+      <strong>{{ site.Title }}</strong> respeta los derechos de propiedad intelectual de autores, ilustradores,
+      traductores y editoriales. Si eres titular de derechos o representante autorizado y deseas solicitar la retirada
+      de una obra concreta de este sitio, aquí detallamos el procedimiento directo.
+    </p>
+
+    <nav class="legalJumpNav" aria-label="Secciones de la página">
+      <ul class="legalJumpList">
+        <li><a class="legalJumpLink pressable" href="#alcanceLegal">Naturaleza y alcance</a></li>
+        <li><a class="legalJumpLink pressable" href="#requisitosNotificacion">Requisitos del reclamo</a></li>
+        <li><a class="legalJumpLink pressable" href="#procedimientoRetirada">Procedimiento paso a paso</a></li>
+        <li><a class="legalJumpLink pressable" href="#contactoLegal">Contacto directo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 2. Puntos esenciales -->
+  <section class="legalSection">
+    <div class="legalSectionHeader">
+      <h2 class="legalSectionTitle">Resumen de cumplimiento</h2>
+    </div>
+
+    <div class="legalSummaryGrid">
+      <article class="legalSummaryCard">
+        <header class="legalSummaryHeader">
+          <div class="legalIconBadge" aria-hidden="true">
+            <svg class="legalIconSvg" width="20" height="20">
+              <use href="{{ $legalSprite }}#iconDocument"></use>
+            </svg>
+          </div>
+          <h3 class="legalSummaryTitle">Catálogo de maquetación</h3>
+        </header>
+        <p class="legalSummaryBody textSecondary">
+          Este sitio recopila maquetaciones artesanales en formato ePub realizadas sobre traducciones de fans. Todos
+          los derechos de las obras originales pertenecen exclusivamente a sus respectivos creadores y editoriales.
+        </p>
+      </article>
+
+      <article class="legalSummaryCard">
+        <header class="legalSummaryHeader">
+          <div class="legalIconBadge" aria-hidden="true">
+            <svg class="legalIconSvg" width="20" height="20">
+              <use href="{{ $legalSprite }}#iconDatabase"></use>
+            </svg>
+          </div>
+          <h3 class="legalSummaryTitle">Alojamiento externo</h3>
+        </header>
+        <p class="legalSummaryBody textSecondary">
+          Los archivos ePub descargables no se almacenan en los servidores de {{ site.Title }}, sino en plataformas
+          externas como MediaFire (y entregas anticipadas en Patreon).
+        </p>
+      </article>
+
+      <article class="legalSummaryCard">
+        <header class="legalSummaryHeader">
+          <div class="legalIconBadge" aria-hidden="true">
+            <svg class="legalIconSvg" width="20" height="20">
+              <use href="{{ $legalSprite }}#iconMail"></use>
+            </svg>
+          </div>
+          <h3 class="legalSummaryTitle">Atención por correo</h3>
+        </header>
+        <p class="legalSummaryBody textSecondary">
+          Las solicitudes válidas recibidas en
+          <a class="legalInlineLink" href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
+          se revisan con prioridad para retirar los enlaces y fichas afectadas a la brevedad posible.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. Naturaleza del sitio y alcance -->
+  <section id="alcanceLegal" class="legalSection">
+    <div class="legalSectionHeader">
+      <h2 class="legalSectionTitle">Naturaleza del sitio y descargo de responsabilidad</h2>
+    </div>
+
+    <div class="legalCard">
+      <div class="legalProse">
+        <p>
+          <strong>{{ site.Title }}</strong> es un sitio informativo y de difusión de maquetaciones en formato
+          <strong>ePub</strong> elaboradas por fans de novelas ligeras. No reclamamos propiedad intelectual sobre las
+          obras literarias, ilustraciones, personajes ni marcas mencionadas en el catálogo.
+        </p>
+        <p>
+          Los enlaces de descarga publicados en cada ficha redirigen a archivos alojados en servicios de terceros
+          (<strong>MediaFire</strong>) y, en el caso de lanzamientos anticipados, a publicaciones en
+          <strong>Patreon</strong>. Las portadas mostradas en el sitio cumplen una función estrictamente identificativa
+          dentro del catálogo.
+        </p>
+        <p>
+          Animamos a quienes disfruten de estas historias a adquirir las ediciones oficiales y apoyar directamente a los
+          autores, ilustradores y editoriales cuando las obras cuenten con publicación oficial en su idioma o región.
+        </p>
+      </div>
+
+      <aside class="legalNotice" aria-label="Alcance sobre almacenamiento externo">
+        <svg class="legalNoticeIcon" width="20" height="20" aria-hidden="true">
+          <use href="{{ $legalSprite }}#iconAlert"></use>
+        </svg>
+        <div class="legalNoticeContent">
+          <p>
+            <strong>Retirada en el sitio y en servidores externos:</strong> al aprobar una solicitud de retirada,
+            eliminaremos los enlaces de descarga y la ficha o volúmenes indicados dentro de
+            <strong>saosoragrimoire.com</strong>. Dado que los archivos residen en <strong>MediaFire</strong>, también
+            puedes ejercer tu reclamo directamente ante dicho proveedor si lo consideras necesario.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. Requisitos de la notificación -->
+  <section id="requisitosNotificacion" class="legalSection">
+    <div class="legalSectionHeader">
+      <h2 class="legalSectionTitle">Requisitos para una notificación válida</h2>
+    </div>
+    <p class="legalSectionLead textSecondary">
+      Para verificar que el reclamo proviene del titular legítimo o de su representante autorizado y localizar la obra
+      exacta sin errores, incluye los siguientes datos en tu mensaje:
+    </p>
+
+    <div class="legalCard">
+      <ul class="legalBulletList" role="list">
+        <li class="legalBulletItem">
+          <svg class="legalBulletIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconCheck"></use>
+          </svg>
+          <span class="legalBulletContent">
+            <strong>Identificación del titular o representante:</strong> nombre completo, editorial o entidad titular de
+            los derechos y cargo o autorización para actuar en su nombre.
+          </span>
+        </li>
+        <li class="legalBulletItem">
+          <svg class="legalBulletIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconCheck"></use>
+          </svg>
+          <span class="legalBulletContent">
+            <strong>Obra protegida:</strong> título oficial de la novela ligera o serie cuyos derechos consideras
+            vulnerados y, si aplica, referencia a la edición oficial o registro correspondiente.
+          </span>
+        </li>
+        <li class="legalBulletItem">
+          <svg class="legalBulletIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconCheck"></use>
+          </svg>
+          <span class="legalBulletContent">
+            <strong>Ubicación exacta en este sitio:</strong> la URL completa dentro de
+            <code class="legalCode">saosoragrimoire.com/novelas/...</code> e indicación de si la solicitud abarca toda la
+            ficha o volúmenes concretos.
+          </span>
+        </li>
+        <li class="legalBulletItem">
+          <svg class="legalBulletIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconCheck"></use>
+          </svg>
+          <span class="legalBulletContent">
+            <strong>Medio de contacto:</strong> dirección de correo electrónico válida (preferiblemente corporativa o de
+            la editorial) donde podamos confirmar la ejecución de la retirada.
+          </span>
+        </li>
+        <li class="legalBulletItem">
+          <svg class="legalBulletIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconCheck"></use>
+          </svg>
+          <span class="legalBulletContent">
+            <strong>Declaración de buena fe:</strong> manifestación expresa de que el uso o enlazado del material no
+            cuenta con autorización del titular de los derechos, su agente o la ley aplicable.
+          </span>
+        </li>
+        <li class="legalBulletItem">
+          <svg class="legalBulletIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconCheck"></use>
+          </svg>
+          <span class="legalBulletContent">
+            <strong>Declaración de exactitud:</strong> confirmación de que la información proporcionada en la notificación
+            es verídica y de que actúas con facultad legal para solicitar la retirada.
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Procedimiento paso a paso -->
+  <section id="procedimientoRetirada" class="legalSection">
+    <div class="legalSectionHeader">
+      <h2 class="legalSectionTitle">Procedimiento de retirada</h2>
+    </div>
+    <p class="legalSectionLead textSecondary">
+      Sigue estos cuatro pasos para presentar una solicitud de retirada DMCA por correo electrónico.
+    </p>
+
+    <ol class="legalStepsList" role="list">
+      <li class="legalStepItem">
+        <span class="legalStepNumber" aria-hidden="true">01</span>
+        <div class="legalStepContent">
+          <h3 class="legalStepTitle">Identifica las URLs exactas</h3>
+          <p class="legalStepDescription textSecondary">
+            Copia el enlace específico de la obra en el catálogo (y, si aplica, los volúmenes exactos) para evitar
+            ambigüedades con títulos similares o series derivadas.
+          </p>
+        </div>
+      </li>
+
+      <li class="legalStepItem">
+        <span class="legalStepNumber" aria-hidden="true">02</span>
+        <div class="legalStepContent">
+          <h3 class="legalStepTitle">Envía la notificación por correo</h3>
+          <p class="legalStepDescription textSecondary">
+            Escribe a
+            <a class="legalInlineLink" href="{{ $dmcaMailHref }}">{{ $contactEmail }}</a>
+            incluyendo el asunto <code class="legalCode">[DMCA] Solicitud de retirada - Nombre de la obra</code> y los
+            datos indicados arriba.
+          </p>
+        </div>
+      </li>
+
+      <li class="legalStepItem">
+        <span class="legalStepNumber" aria-hidden="true">03</span>
+        <div class="legalStepContent">
+          <h3 class="legalStepTitle">Verificación de la solicitud</h3>
+          <p class="legalStepDescription textSecondary">
+            Revisaremos la documentación recibida para comprobar su validez, la titularidad alegada y la correspondencia
+            con los elementos listados en la página.
+          </p>
+        </div>
+      </li>
+
+      <li class="legalStepItem">
+        <span class="legalStepNumber" aria-hidden="true">04</span>
+        <div class="legalStepContent">
+          <h3 class="legalStepTitle">Retirada y confirmación</h3>
+          <p class="legalStepDescription textSecondary">
+            Una vez verificada la petición, retiraremos los enlaces hacia MediaFire y/o la ficha de la novela de
+            <strong>saosoragrimoire.com</strong> a la brevedad posible y te responderemos confirmando el cambio.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 6. Contacto directo -->
+  <section id="contactoLegal" class="legalSection">
+    <div class="legalContactBanner glassSurface">
+      <div class="legalContactIdentity">
+        <div class="legalContactMark" aria-hidden="true">
+          <svg class="legalContactMarkIcon" width="24" height="24">
+            <use href="{{ $legalSprite }}#iconMail"></use>
+          </svg>
+        </div>
+        <div class="legalContactCopy">
+          <h2 class="legalContactTitle">Canal oficial para notificaciones DMCA</h2>
+          <p class="legalContactDescription textSecondary">
+            Envía tu solicitud directamente a <strong>{{ $contactEmail }}</strong> con la información requerida para
+            gestionar la retirada de la obra correspondiente.
+          </p>
+        </div>
+      </div>
+
+      <div class="legalContactActions">
+        <a class="legalButton legalButtonPrimary pressable" href="{{ $dmcaMailHref }}">
+          <svg class="legalButtonIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconMail"></use>
+          </svg>
+          <span>Escribir a {{ $contactEmail }}</span>
+        </a>
+        <a class="legalButton legalButtonSecondary pressable" href="{{ "/privacidad/" | relURL }}">
+          <svg class="legalButtonIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconShield"></use>
+          </svg>
+          <span>Ver Privacidad</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+{{- end -}}

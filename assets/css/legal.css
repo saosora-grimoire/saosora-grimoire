@@ -1,0 +1,722 @@
+@layer components {
+  .legalPage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--space6), 5vw, var(--space8));
+    padding-block-start: clamp(var(--space3), 2.5vw, var(--space6));
+  }
+
+  /* ========================================================================
+     1. Cabecera legal e índice de secciones
+     ======================================================================== */
+  .legalHero {
+    display: grid;
+    justify-items: start;
+    gap: var(--space3);
+  }
+
+  .legalHeroMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space2);
+  }
+
+  .legalCategoryPill,
+  .legalDatePill,
+  .legalTagPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    font-size: var(--textXs);
+    font-weight: 600;
+  }
+
+  .legalCategoryPill {
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  .legalDatePill,
+  .legalTagPill {
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderDefault);
+    color: var(--textSecondary);
+    font-family: var(--fontMono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .legalTitle {
+    font-size: var(--text3xl);
+    font-weight: 700;
+    line-height: var(--leadingTight);
+    letter-spacing: var(--trackingDisplay);
+    color: var(--textPrimary);
+  }
+
+  .legalDescription {
+    max-inline-size: var(--proseMax);
+    font-size: clamp(var(--textBase), 0.95rem + 0.35vw, var(--textLg));
+    line-height: var(--leadingRelaxed);
+  }
+
+  .legalJumpNav {
+    inline-size: 100%;
+    padding-block-start: var(--space2);
+  }
+
+  .legalJumpList {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: var(--space2);
+  }
+
+  .legalJumpLink {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
+    padding-block: var(--space1);
+    padding-inline: var(--space4);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    color: var(--textSecondary);
+    font-size: var(--textSm);
+    font-weight: 500;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    box-shadow: var(--shadowXs);
+    transition:
+      color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      background-color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .legalJumpLink:hover {
+      color: var(--colorAccent);
+      border-color: var(--colorAccentBorder);
+      background-color: var(--colorAccentSoft);
+    }
+  }
+
+  /* ========================================================================
+     Estructura compartida de secciones
+     ======================================================================== */
+  .legalSection {
+    container: legalSection / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .legalSectionHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2) var(--space4);
+  }
+
+  .legalSectionTitle {
+    font-size: var(--text2xl);
+    font-weight: 700;
+    letter-spacing: var(--trackingHeading);
+    color: var(--textPrimary);
+  }
+
+  .legalSectionLead {
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  /* ========================================================================
+     2. Tarjetas de resumen rápido (3 columnas con subgrid)
+     ======================================================================== */
+  .legalSummaryGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  .legalSummaryCard {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space3);
+    padding: var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    min-inline-size: 0;
+  }
+
+  @container legalSection (inline-size >= 48rem) {
+    .legalSummaryGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+    }
+
+    .legalSummaryCard {
+      grid-row: span 2;
+      grid-template-rows: auto 1fr;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  .legalSummaryHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space3);
+  }
+
+  .legalIconBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .legalIconSvg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .legalSummaryTitle,
+  .legalSpecTitle {
+    font-size: var(--textLg);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .legalSummaryBody {
+    font-size: var(--textSm);
+    line-height: var(--leadingRelaxed);
+  }
+
+  /* ========================================================================
+     3. Bloques de lectura legal, listas y enlaces en línea
+     ======================================================================== */
+  .legalCard {
+    display: grid;
+    gap: var(--space4);
+    padding: clamp(var(--space4), 3vw, var(--space6));
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    min-inline-size: 0;
+  }
+
+  .legalProse {
+    display: grid;
+    gap: var(--space3);
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingRelaxed);
+    color: var(--textSecondary);
+  }
+
+  .legalProse strong,
+  .legalBulletContent strong,
+  .legalStepDescription strong,
+  .legalNoticeContent strong {
+    font-weight: 600;
+    color: var(--textPrimary);
+  }
+
+  .legalSubheading {
+    font-size: var(--textLg);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .legalCode {
+    font-family: var(--fontMono);
+    font-size: 0.9em;
+    padding-block: 0.0625rem;
+    padding-inline: var(--space2);
+    border-radius: var(--radiusXs);
+    background-color: var(--bgSubtle);
+    border: 1px solid var(--borderSubtle);
+    color: var(--textPrimary);
+    overflow-wrap: anywhere;
+  }
+
+  .legalInlineLink {
+    color: var(--textLink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    border-radius: var(--radiusXs);
+    overflow-wrap: anywhere;
+    transition: color var(--durationFast) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .legalInlineLink:hover {
+      color: var(--colorAccentHover);
+    }
+  }
+
+  .legalBulletList {
+    display: grid;
+    gap: var(--space3);
+    max-inline-size: var(--proseMax);
+  }
+
+  .legalBulletItem {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space3);
+    font-size: var(--textSm);
+    line-height: var(--leadingRelaxed);
+    color: var(--textSecondary);
+  }
+
+  .legalBulletIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--colorAccent);
+    flex: none;
+    margin-block-start: 0.25rem;
+  }
+
+  .legalBulletContent {
+    min-inline-size: 0;
+  }
+
+  /* ========================================================================
+     4. Pasos numerados (procedimiento DMCA)
+     ======================================================================== */
+  .legalStepsList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  @container legalSection (inline-size >= 40rem) {
+    .legalStepsList {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .legalStepItem {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space4);
+    padding: var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    min-inline-size: 0;
+  }
+
+  .legalStepNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-family: var(--fontMono);
+    font-size: var(--textSm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+
+  .legalStepContent {
+    display: grid;
+    gap: var(--space1);
+    min-inline-size: 0;
+  }
+
+  .legalStepTitle {
+    font-size: var(--textLg);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .legalStepDescription {
+    font-size: var(--textSm);
+    line-height: var(--leadingRelaxed);
+  }
+
+  /* ========================================================================
+     5. Tarjetas técnicas y listas de definición (almacenamiento / terceros)
+     ======================================================================== */
+  .legalSpecGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space4);
+  }
+
+  @container legalSection (inline-size >= 44rem) {
+    .legalSpecGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .legalSpecCard {
+    display: grid;
+    align-content: start;
+    gap: var(--space3);
+    padding: var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    box-shadow: var(--shadowSm);
+    min-inline-size: 0;
+  }
+
+  .legalSpecHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2) var(--space3);
+  }
+
+  .legalSpecIdentity {
+    display: flex;
+    align-items: center;
+    gap: var(--space3);
+    min-inline-size: 0;
+  }
+
+  .legalSpecBody {
+    font-size: var(--textSm);
+    line-height: var(--leadingRelaxed);
+  }
+
+  .legalDefinitionList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space3);
+  }
+
+  @container legalSection (inline-size >= 40rem) {
+    .legalDefinitionList {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space3) var(--space5);
+    }
+  }
+
+  .legalDefinitionItem {
+    display: grid;
+    gap: 0.25rem;
+    padding-block-end: var(--space3);
+    border-block-end: 1px solid var(--borderSubtle);
+    min-inline-size: 0;
+  }
+
+  .legalDefinitionItem:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  @container legalSection (inline-size >= 40rem) {
+    .legalDefinitionItem:nth-last-child(2):nth-child(odd) {
+      padding-block-end: 0;
+      border-block-end: 0;
+    }
+  }
+
+  .legalDefinitionTerm {
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+    color: var(--textTertiary);
+  }
+
+  .legalDefinitionValue {
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+    color: var(--textPrimary);
+    overflow-wrap: anywhere;
+  }
+
+  /* ========================================================================
+     6. Aviso destacado (callout)
+     ======================================================================== */
+  .legalNotice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space3);
+    padding: var(--space4) var(--space5);
+    border-radius: var(--radiusLg);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderDefault);
+    border-inline-start: 3px solid var(--colorWarning);
+    box-shadow: var(--shadowXs);
+    min-inline-size: 0;
+  }
+
+  .legalNotice.isAccent {
+    border-inline-start-color: var(--colorAccent);
+  }
+
+  .legalNoticeIcon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--colorWarning);
+    flex: none;
+    margin-block-start: 0.125rem;
+  }
+
+  .legalNotice.isAccent .legalNoticeIcon {
+    color: var(--colorAccent);
+  }
+
+  .legalNoticeContent {
+    display: grid;
+    gap: var(--space2);
+    min-inline-size: 0;
+    max-inline-size: var(--proseMax);
+    font-size: var(--textSm);
+    line-height: var(--leadingNormal);
+    color: var(--textSecondary);
+  }
+
+  /* ========================================================================
+     7. Banner final de contacto (Crystal Liquid)
+     ======================================================================== */
+  .legalContactBanner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space5);
+    padding: clamp(var(--space5), 3vw, var(--space6));
+    border-radius: var(--radiusLg);
+  }
+
+  @container legalSection (inline-size >= 48rem) {
+    .legalContactBanner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .legalContactIdentity {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space4);
+    min-inline-size: 0;
+  }
+
+  @container legalSection (inline-size >= 48rem) {
+    .legalContactIdentity {
+      align-items: center;
+    }
+  }
+
+  .legalContactMark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--radiusMd);
+    background-color: var(--bgElevated);
+    border: 1px solid var(--borderDefault);
+    color: var(--colorAccent);
+    box-shadow: var(--shadowXs);
+    flex: none;
+  }
+
+  .legalContactMarkIcon {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+  }
+
+  .legalContactCopy {
+    display: grid;
+    gap: var(--space1);
+    min-inline-size: 0;
+  }
+
+  .legalContactTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .legalContactDescription {
+    max-inline-size: var(--proseMax);
+    font-size: var(--textBase);
+    line-height: var(--leadingNormal);
+  }
+
+  .legalContactActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space3);
+    flex-shrink: 0;
+  }
+
+  .legalButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline: var(--space5);
+    border-radius: var(--radiusFull);
+    font-size: var(--textSm);
+    font-weight: 600;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .legalButtonPrimary {
+    background-color: var(--colorAccent);
+    color: var(--colorOnAccent);
+    box-shadow: var(--shadowXs);
+  }
+
+  .legalButtonPrimary:active {
+    background-color: var(--colorAccentActive);
+  }
+
+  .legalButtonSecondary {
+    background-color: var(--bgElevated);
+    border: 1px solid var(--borderDefault);
+    color: var(--textPrimary);
+    box-shadow: var(--shadowXs);
+  }
+
+  .legalButtonSecondary:active {
+    background-color: var(--bgActive);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .legalButtonPrimary:hover {
+      background-color: var(--colorAccentHover);
+      box-shadow: var(--shadowSm);
+    }
+
+    .legalButtonSecondary:hover {
+      border-color: var(--colorAccentBorder);
+      color: var(--colorAccent);
+      box-shadow: var(--shadowSm);
+    }
+  }
+
+  .legalButtonIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+    pointer-events: none;
+  }
+
+  /* ========================================================================
+     Suavizado squircle progresivo y preferencias del sistema
+     ======================================================================== */
+  @supports (corner-shape: squircle) {
+    .legalSummaryCard,
+    .legalIconBadge,
+    .legalCard,
+    .legalStepItem,
+    .legalStepNumber,
+    .legalSpecCard,
+    .legalNotice,
+    .legalContactBanner,
+    .legalContactMark {
+      corner-shape: squircle;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .legalJumpLink {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .legalJumpLink,
+    .legalInlineLink,
+    .legalButton {
+      transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .legalSummaryCard,
+    .legalCard,
+    .legalStepItem,
+    .legalSpecCard,
+    .legalNotice,
+    .legalJumpLink,
+    .legalButtonSecondary {
+      border-color: var(--borderStrong);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .legalCategoryPill,
+    .legalDatePill,
+    .legalTagPill,
+    .legalJumpLink,
+    .legalSummaryCard,
+    .legalIconBadge,
+    .legalCard,
+    .legalStepItem,
+    .legalStepNumber,
+    .legalSpecCard,
+    .legalNotice,
+    .legalContactBanner,
+    .legalContactMark,
+    .legalButton {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .legalButtonPrimary {
+      background-color: ButtonFace;
+      color: ButtonText;
+    }
+
+    .legalButtonSecondary {
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}

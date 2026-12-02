@@ -34,12 +34,14 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── default.md              # Plantilla base para contenido general
 │   └── novelas.md              # Plantilla YAML base para fichas de novelas ligeras
 ├── assets/
-│   ├── css/                    # Hojas por vista (<vista>.css) y main.css común
+│   ├── css/                    # Hojas por vista (<vista>.css), legal.css compartido y main.css común
 │   └── js/                     # theme.js (head síncrono), main.js (diferido) y scripts por vista (<vista>.js)
 ├── content/
 │   ├── comisiones/_index.md    # Sección del servicio de comisiones
+│   ├── dmca/_index.md          # Sección legal DMCA y derechos de autor
 │   ├── donaciones/_index.md    # Sección de donaciones e historial editable en front matter
 │   ├── novelas/                # Fichas Markdown (YAML) de novelas ligeras y _index.md
+│   ├── privacidad/_index.md    # Sección de política de privacidad
 │   └── ranking/_index.md       # Sección del ranking
 ├── data/
 │   └── ranking.json            # Estadísticas de visitas (7, 21 y 30 días) generadas desde Cloudflare RUM
@@ -47,8 +49,10 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── _default/baseof.html    # Plantilla base común a todas las páginas
 │   ├── partials/               # catalogItems.html y latestReleases.html (con partialCached)
 │   ├── comisiones/list.html    # Vista estática de comisiones
+│   ├── dmca/list.html          # Vista estática de DMCA y derechos de autor
 │   ├── donaciones/list.html    # Vista estática de donaciones
 │   ├── novelas/                # single.html, list.html y list.json (índice JSON del catálogo)
+│   ├── privacidad/list.html    # Vista estática de política de privacidad
 │   ├── ranking/list.html       # Vista de ranking con datos embebidos en JSON
 │   └── index.html              # Portada principal
 ├── scripts/
@@ -84,8 +88,8 @@ Las plantillas hijas disponen de cuatro bloques:
 ### Configuración en `hugo.toml`
 
 - `baseURL = 'https://saosoragrimoire.com'` (Cloudflare Pages).
-- `defaultContentLanguage = 'es'` y `locale = 'es'` (no usar `languageCode`, obsoleto en Hugo ≥ 0.158).
-- `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `patreonURL`, `paypalURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2).
+- `defaultContentLanguage = 'es'`, `locale = 'es'` (no usar `languageCode`, obsoleto en Hugo ≥ 0.158) y `disableKinds = ['taxonomy', 'term']` (el catálogo filtra por campos personalizados sin taxonomías nativas).
+- `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `patreonURL`, `paypalURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2), `contactEmail`.
 
 ---
 
@@ -112,12 +116,12 @@ Las plantillas hijas disponen de cuatro bloques:
 ### D. Sprites SVG (`static/img/svg/`)
 
 - Todo icono nuevo se define dentro de `<defs><symbol viewBox="...">` usando `currentColor` en `fill` o `stroke`.
-- `main.svg` contiene solo iconos globales del layout y redes (`iconMenu`, `iconClose`, `iconTheme*`, `iconArrowUp`, `iconSocial*`). Cada vista con iconos propios usa su sprite dedicado (`comisiones.svg`, `donaciones.svg`, `home.svg`, `novela.svg`, `novelas.svg`, `ranking.svg`).
+- `main.svg` contiene solo iconos globales del layout y redes (`iconMenu`, `iconClose`, `iconTheme*`, `iconArrowUp`, `iconSocial*`). Cada vista con iconos propios usa su sprite dedicado (`comisiones.svg`, `donaciones.svg`, `home.svg`, `novela.svg`, `novelas.svg`, `ranking.svg`) o compartido en el caso de las páginas legales (`legal.svg`).
 
 ### E. View Transitions API, `@container` y `tdewolff/minify`
 
 - `<link rel="expect" href="#mainContent" blocking="render" />` en `baseof.html` estabiliza el snapshot antes del cambio de vista.
-- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** convierte a minúsculas los nombres dentro de `::view-transition-*(...)`, pero preserva mayúsculas en la propiedad `view-transition-name:`. Dado que la coincidencia es sensible a mayúsculas, todo `view-transition-name` referenciado por `::view-transition-*()` debe ir en minúsculas sin camelCase (como `header` en `.siteHeader` o `novelcover-<id>` en portadas principales de novela, nunca en volúmenes). Los nombres de contenedores en `container:` / `@container` (`commissionsSection`, `donationsSection`, `homeSection`, `novelPage`, `novelSection`, `catalogPage`, `rankingPage`) sí conservan su capitalización tras minificar; un elemento con `container-type` solo puede consultarse desde sus descendientes.
+- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** convierte a minúsculas los nombres dentro de `::view-transition-*(...)`, pero preserva mayúsculas en la propiedad `view-transition-name:`. Dado que la coincidencia es sensible a mayúsculas, todo `view-transition-name` referenciado por `::view-transition-*()` debe ir en minúsculas sin camelCase (como `header` en `.siteHeader` o `novelcover-<id>` en portadas principales de novela, nunca en volúmenes). Los nombres de contenedores en `container:` / `@container` (`commissionsSection`, `donationsSection`, `homeSection`, `legalSection`, `novelPage`, `novelSection`, `catalogPage`, `rankingPage`) sí conservan su capitalización tras minificar; un elemento con `container-type` solo puede consultarse desde sus descendientes.
 
 ### F. Fichas de Novelas, Portadas y Modal (`layouts/novelas/single.html` + `assets/js/novel.js`)
 
@@ -162,6 +166,11 @@ Las plantillas hijas disponen de cuatro bloques:
 - Página estática generada desde `content/donaciones/_index.md` con `assets/css/donaciones.css` y `static/img/svg/donaciones.svg`, sin JavaScript específico de vista.
 - Lee `paypalURL` desde `site.Params` para el bloque de PayPal vinculado al medio animado `donaciones` en `static/img/gif/` (`.avif` vía `<picture>` con respaldo `.gif`), y define en plantilla los planes mensuales de Patreon (`Básico` y `Élite`).
 - Renderiza el historial desde `historialDonaciones` en el front matter de `content/donaciones/_index.md` (cada entrada acepta `monto`, `fecha` en `YYYY-MM-DD` y `mensaje` opcional).
+
+### L. Páginas Legales (`/dmca/` y `/privacidad/`: `layouts/dmca/list.html` y `layouts/privacidad/list.html`)
+
+- Páginas estáticas generadas desde `content/dmca/_index.md` y `content/privacidad/_index.md` que comparten `assets/css/legal.css` y `static/img/svg/legal.svg`, sin JavaScript específico de vista.
+- Ambas leen `fechaActualizacion` (`YYYY-MM-DD`) desde su front matter y `contactEmail` desde `site.Params`; `/privacidad/` también consume `xURL`, `xHandle`, `youtubeURL`, `patreonURL` y `paypalURL` de `site.Params`.
 
 ---
 
