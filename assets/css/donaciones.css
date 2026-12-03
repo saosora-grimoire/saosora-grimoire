@@ -445,173 +445,98 @@
   }
 
   /* ========================================================================
-     4. Historial de donaciones (tabla responsiva)
+     4. Historial de donaciones (muro de tarjetas adaptable)
      ======================================================================== */
-  .historyTableWrap {
-    overflow: auto;
-    max-inline-size: 100%;
-    max-block-size: min(32rem, 75dvh);
+  .historyGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: var(--space4);
+    min-inline-size: 0;
+  }
+
+  .historyCard {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space3);
+    padding: var(--space4);
     border-radius: var(--radiusLg);
     background-color: var(--bgSurface);
     border: 1px solid var(--borderSubtle);
     box-shadow: var(--shadowSm);
+    min-inline-size: 0;
   }
 
-  .historyTableWrap:focus-visible {
-    outline: 2px solid var(--colorAccent);
-    outline-offset: 2px;
+  @container donationsSection (inline-size >= 44rem) {
+    .historyGrid {
+      gap: var(--space5);
+    }
+
+    .historyCard {
+      padding: var(--space5);
+    }
   }
 
-  .historyTable {
-    --labelMonto: "Monto";
-    --labelMensaje: "Mensaje";
-
-    inline-size: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    text-align: start;
-  }
-
-  .historyTable thead {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 1;
-  }
-
-  .historyTable thead th {
-    padding-block: var(--space3);
-    padding-inline: var(--space4);
-    background-color: var(--bgSubtle);
-    border-block-end: 1px solid var(--borderDefault);
-    color: var(--textTertiary);
-    font-size: var(--textXs);
-    font-weight: 600;
-    letter-spacing: var(--trackingLabel);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .historyTable tbody th,
-  .historyTable tbody td {
-    padding-block: var(--space3);
-    padding-inline: var(--space4);
+  .historyCardHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space2) var(--space3);
+    padding-block-end: var(--space3);
     border-block-end: 1px solid var(--borderSubtle);
-    vertical-align: top;
-    font-size: var(--textSm);
-    line-height: var(--leadingNormal);
-  }
-
-  .historyTable tbody tr:last-child th,
-  .historyTable tbody tr:last-child td {
-    border-block-end: 0;
-  }
-
-  .historyDateCell {
-    font-family: var(--fontMono);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--textSecondary);
-    white-space: nowrap;
-  }
-
-  .historyAmountCell {
-    white-space: nowrap;
   }
 
   .historyAmount {
     display: inline-flex;
     align-items: center;
-    padding-block: 0.125rem;
-    padding-inline: var(--space2);
-    border-radius: var(--radiusXs);
+    gap: 0.375rem;
+    padding-block: 0.25rem;
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
     background-color: var(--colorAccentSoft);
     border: 1px solid var(--colorAccentBorder);
     color: var(--colorAccent);
     font-family: var(--fontMono);
-    font-size: var(--textXs);
+    font-size: var(--textSm);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
 
-  .historyMessageCell {
-    color: var(--textPrimary);
-    min-inline-size: 14rem;
+  .historyAmount.isMuted {
+    background-color: var(--bgSubtle);
+    border-color: var(--borderDefault);
+    color: var(--textTertiary);
   }
 
-  @container donationsSection (inline-size < 36rem) {
-    .historyTableWrap {
-      overflow: visible;
-      max-block-size: none;
-      background-color: transparent;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
+  .historyAmountIcon {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    flex: none;
+  }
 
-    .historyTable,
-    .historyTable tbody,
-    .historyTable tr,
-    .historyTable tbody th,
-    .historyTable td {
-      display: block;
-    }
+  .historyDate {
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--textTertiary);
+    white-space: nowrap;
+  }
 
-    .historyTable thead {
-      display: none;
-    }
+  .historyMessage {
+    padding-inline-start: var(--space3);
+    border-inline-start: 2px solid var(--colorAccentBorder);
+    font-size: var(--textBase);
+    line-height: var(--leadingRelaxed);
+    color: var(--textPrimary);
+    overflow-wrap: break-word;
+  }
 
-    .historyTable tbody {
-      display: grid;
-      gap: var(--space3);
-    }
-
-    .historyTable tbody tr {
-      padding: var(--space4);
-      border-radius: var(--radiusLg);
-      background-color: var(--bgSurface);
-      border: 1px solid var(--borderSubtle);
-      box-shadow: var(--shadowSm);
-    }
-
-    .historyTable tbody th,
-    .historyTable tbody td {
-      padding: 0;
-      border-block-end: 0;
-      min-inline-size: 0;
-      white-space: normal;
-    }
-
-    .historyTable tbody th.historyDateCell {
-      padding-block-end: var(--space2);
-      margin-block-end: var(--space2);
-      border-block-end: 1px solid var(--borderSubtle);
-      font-size: var(--textXs);
-    }
-
-    .historyTable tbody td + td {
-      margin-block-start: var(--space2);
-    }
-
-    .historyTable tbody td:nth-child(2)::before {
-      content: var(--labelMonto) ": ";
-      font-size: var(--textXs);
-      font-weight: 600;
-      letter-spacing: var(--trackingLabel);
-      text-transform: uppercase;
-      color: var(--textTertiary);
-      margin-inline-end: var(--space1);
-    }
-
-    .historyTable tbody td:nth-child(3)::before {
-      content: var(--labelMensaje) ": ";
-      display: block;
-      font-size: var(--textXs);
-      font-weight: 600;
-      letter-spacing: var(--trackingLabel);
-      text-transform: uppercase;
-      color: var(--textTertiary);
-      margin-block-end: 0.125rem;
-    }
+  .historyMessage.isEmpty {
+    border-inline-start-color: var(--borderDefault);
+    font-size: var(--textSm);
+    font-style: italic;
+    color: var(--textTertiary);
   }
 
   .historyEmpty {
@@ -629,7 +554,7 @@
     .paypalCard,
     .paypalMedia,
     .patreonCard,
-    .historyTableWrap,
+    .historyCard,
     .historyEmpty {
       corner-shape: squircle;
     }
@@ -647,7 +572,7 @@
   @media (prefers-contrast: more) {
     .paypalCard,
     .patreonCard,
-    .historyTableWrap,
+    .historyCard,
     .historyEmpty {
       border-color: var(--borderStrong);
     }
@@ -660,7 +585,7 @@
     .paypalMedia,
     .patreonCard,
     .patreonTierBadge,
-    .historyTableWrap,
+    .historyCard,
     .historyAmount,
     .historyEmpty,
     .donationButton {

@@ -4,5 +4,5 @@ description: "Apoya las maquetaciones de novelas ligeras en formato ePub de Saos
 historialDonaciones:
   - monto: "$3,48 USD"
     fecha: "2026-07-11"
-    mensaje: "-"
+    mensaje: "no es mucho pero me encanta el cariño que le están dando a SAO :D"
 ---

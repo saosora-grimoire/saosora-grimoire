@@ -194,54 +194,45 @@
     </p>
 
     {{- if gt (len $donationsHistory) 0 }}
-    <div class="historyTableWrap" tabindex="0" role="region" aria-labelledby="donationHistoryHeading">
-      <table class="historyTable">
-        <caption class="visuallyHidden">Historial de donaciones realizadas al proyecto</caption>
-        <thead>
-          <tr>
-            <th scope="col">Fecha</th>
-            <th scope="col">Monto</th>
-            <th scope="col">Mensaje</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{- range $donationsHistory }}
-            {{- $rawDate := strings.TrimSpace (printf "%v" (.fecha | default "")) -}}
-            {{- $isoDate := "" -}}
-            {{- $formattedDate := "" -}}
-            {{- if ne $rawDate "" -}}
-              {{- $parsedDate := time.AsTime .fecha -}}
-              {{- $isoDate = $parsedDate.Format "2006-01-02" -}}
-              {{- $formattedDate = $parsedDate | time.Format ":date_medium" -}}
-            {{- end -}}
-            {{- $amount := strings.TrimSpace (printf "%v" (.monto | default "")) -}}
-            {{- $message := strings.TrimSpace (printf "%v" (.mensaje | default "")) -}}
-          <tr>
-            <th scope="row" class="historyDateCell">
-              {{- if ne $formattedDate "" -}}
-              <time class="historyDate" datetime="{{ $isoDate }}">{{ $formattedDate }}</time>
-              {{- else -}}
-              <span class="textMuted" aria-label="Sin fecha">—</span>
-              {{- end -}}
-            </th>
-            <td class="historyAmountCell">
-              {{- if ne $amount "" -}}
-              <span class="historyAmount">{{ $amount }}</span>
-              {{- else -}}
-              <span class="textMuted" aria-label="Sin monto">—</span>
-              {{- end -}}
-            </td>
-            <td class="historyMessageCell">
-              {{- if ne $message "" -}}
-                {{ $message }}
-              {{- else -}}
-              <span class="textMuted" aria-label="Sin mensaje">—</span>
-              {{- end -}}
-            </td>
-          </tr>
-          {{- end }}
-        </tbody>
-      </table>
+    <div class="historyGrid">
+      {{- range $donationsHistory }}
+        {{- $rawDate := strings.TrimSpace (printf "%v" (.fecha | default "")) -}}
+        {{- $isoDate := "" -}}
+        {{- $formattedDate := "" -}}
+        {{- if ne $rawDate "" -}}
+          {{- $parsedDate := time.AsTime .fecha -}}
+          {{- $isoDate = $parsedDate.Format "2006-01-02" -}}
+          {{- $formattedDate = $parsedDate | time.Format ":date_medium" -}}
+        {{- end -}}
+        {{- $amount := strings.TrimSpace (printf "%v" (.monto | default "")) -}}
+        {{- $message := strings.TrimSpace (printf "%v" (.mensaje | default "")) -}}
+      <article class="historyCard">
+        <header class="historyCardHeader">
+          {{- if ne $amount "" -}}
+          <span class="historyAmount">
+            <svg class="historyAmountIcon" width="14" height="14" aria-hidden="true">
+              <use href="{{ $donacionesSprite }}#iconHeart"></use>
+            </svg>
+            <span>{{ $amount }}</span>
+          </span>
+          {{- else -}}
+          <span class="historyAmount isMuted" aria-label="Sin monto">—</span>
+          {{- end -}}
+
+          {{- if ne $formattedDate "" -}}
+          <time class="historyDate" datetime="{{ $isoDate }}">{{ $formattedDate }}</time>
+          {{- else -}}
+          <span class="historyDate textMuted" aria-label="Sin fecha">—</span>
+          {{- end -}}
+        </header>
+
+        {{- if ne $message "" -}}
+        <p class="historyMessage">{{ $message }}</p>
+        {{- else -}}
+        <p class="historyMessage isEmpty">Aporte sin mensaje adjunto.</p>
+        {{- end -}}
+      </article>
+      {{- end }}
     </div>
     {{- else }}
     <p class="historyEmpty textSecondary">Aún no hay donaciones registradas en el historial.</p>
