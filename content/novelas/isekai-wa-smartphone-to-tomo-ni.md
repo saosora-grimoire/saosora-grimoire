@@ -1,22 +1,22 @@
 ---
-title: "Isekai wa Smartphone to Tomo ni"
-description: "Lee Isekai wa Smartphone to Tomo ni en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y ciencia ficción. Maquetación de calidad por Saosora."
+title: Isekai wa Smartphone to Tomo ni
+description: Lee Isekai wa Smartphone to Tomo ni en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y ciencia ficción. Maquetación de calidad por Saosora.
 id: "031"
-nombreJapones: "Isekai wa Smartphone to Tomo ni"
-nombreIngles: "In Another World With My Smartphone"
-autor: "Patora Fuyuhara"
-ilustrador: "Eiji Usatsuka"
-demografia: "Shounen (Juvenil, Chicos)"
+nombreJapones: Isekai wa Smartphone to Tomo ni
+nombreIngles: In Another World With My Smartphone
+autor: Patora Fuyuhara
+ilustrador: Eiji Usatsuka
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Ciencia ficción"
-  - "Comedia"
-  - "Fantasía"
-  - "Recuentos de la vida"
-  - "Romance"
-  - "Sobrenatural"
-portada: "hirolsn-tls/v01"
+  - Acción
+  - Aventura
+  - Ciencia ficción
+  - Comedia
+  - Fantasía
+  - Recuentos de la vida
+  - Romance
+  - Sobrenatural
+portada: hirolsn-tls/v01
 sinopsis: |
   Después de un extraño accidente en el que algunos vientos  relampagueantes lo mataron, Mochizuki Touya, de 15 años, se despierta para encontrarse cara a cara con Dios.
 
@@ -26,22 +26,32 @@ sinopsis: |
 
   ¡Las cortinas se levantan en un cuento épico de espadas, hechicería, y aplicaciones de smartphone!
 descargas:
-  - grupo: "HiroLsn TLs"
+  - grupo: HiroLsn TLs
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-09-26"
         creditos:
-          traductor: "Dante"
-          grupo: "HiroLsn TLs"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Dante
+          grupo: HiroLsn TLs
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/oprn69l2mu356ah/Isekai_wa_Smartphone_to_Tomo_ni_-_V01_%255BHiroLsn_TLs%255D.epub/file
       - numero: 2
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-09-26"
         creditos:
-          traductor: "Dante"
-          grupo: "HiroLsn TLs"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Dante
+          grupo: HiroLsn TLs
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/gpzoandwwuf811s/Isekai_wa_Smartphone_to_Tomo_ni_-_V02_%255BHiroLsn_TLs%255D.epub/file
+  - grupo: True Flames Project
+    volumenes:
+      - numero: 3
+        estado: publicado
+        fechaActualizacion: "2025-09-26"
+        creditos:
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        patreon: https://www.patreon.com/Saosora/posts/isekai-wa-to-ni-139866387?collection=1478572
 ---
