@@ -1,20 +1,20 @@
 ---
-title: "Bokutachi no Remake! Ver. β"
-description: "Lee Bokutachi no Remake! Ver. β en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, drama y escolar. Maquetación de calidad por Saosora."
+title: Bokutachi no Remake! Ver. β
+description: Lee Bokutachi no Remake! Ver. β en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, drama y escolar. Maquetación de calidad por Saosora.
 id: "071"
-nombreJapones: "Bokutachi no Remake! Ver. β"
-nombreIngles: "Remake our Life! Ver. β"
-autor: "Nachi Kio"
-ilustrador: "Eretto"
-demografia: "Shounen (Juvenil, Chicos)"
+nombreJapones: Bokutachi no Remake! Ver. β
+nombreIngles: Remake our Life! Ver. β
+autor: Nachi Kio
+ilustrador: Eretto
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Comedia"
-  - "Drama"
-  - "Escolar"
-  - "Romance"
-  - "Recuentos de la vida"
-portada: "turret-translations/v01"
-estado: "finalizado"
+  - Comedia
+  - Drama
+  - Escolar
+  - Romance
+  - Recuentos de la vida
+portada: turret-translations/v01
+estado: finalizado
 relacionadas:
   - "070"
 sinopsis: |
@@ -32,30 +32,30 @@ sinopsis: |
 
   ¡Ahora, la historia donde recreamos nuestra juventud empieza de nuevo desde aquí!
 descargas:
-  - grupo: "Turret Translations"
+  - grupo: Turret Translations
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-23"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/nd1585nn59fv4xr/Remake_Our_Life%2521_Ver._%25CE%25B2_-_V01_%255BTurret_Translations%255D.epub/file
       - numero: 2
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-23"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/13ua2me0fc6cixl/Remake_Our_Life%2521_Ver._%25CE%25B2_-_V02_%255BTurret_Translations%255D.epub/file
       - numero: 3
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-23"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/h4ml5sq6wn8znfu/Remake_Our_Life%2521_Ver._%25CE%25B2_-_V03_%255BTurret_Translations%255D.epub/file
 ---
