@@ -1,18 +1,18 @@
 ---
-title: "Blade & Bastard"
-description: "Lee Blade & Bastard en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y fantasía. Maquetación de calidad por Saosora."
+title: Blade & Bastard
+description: Lee Blade & Bastard en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y fantasía. Maquetación de calidad por Saosora.
 id: "008"
-nombreJapones: "Blade & Bastard"
-nombreIngles: "Blade & Bastard"
-autor: "Kumo Kagyu"
-ilustrador: "so-bin"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Blade & Bastard
+nombreIngles: Blade & Bastard
+autor: Kumo Kagyu
+ilustrador: so-bin
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Fantasía"
-  - "Terror"
-portada: "el-reino-hechicero/v01"
+  - Acción
+  - Aventura
+  - Fantasía
+  - Terror
+portada: el-reino-hechicero/v01
 sinopsis: |
   ¿Y si al final de tu aventura perdieras hasta tu alma? En ese caso, el próximo aventurero tendrá que hacerlo mejor.
 
@@ -24,14 +24,14 @@ sinopsis: |
 
   Con Garbage a su lado, Iarumas se adentra en la mazmorra en busca de pistas sobre su pasado, evitando a los monstruos, trampas y una inevitable muerte permanente.
 descargas:
-  - grupo: "El Reino Hechicero"
+  - grupo: El Reino Hechicero
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-05-24"
         creditos:
-          traductor: "Raruk Berg"
-          grupo: "El Reino Hechicero"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Raruk Berg
+          grupo: El Reino Hechicero
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/sbunn45dlimdy1j/Blade_%2526_B%2Ast%2Ard_-_V01_%255BReino_Hechicero%255D.epub/file
 ---
