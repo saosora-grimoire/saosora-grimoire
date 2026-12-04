@@ -1,22 +1,22 @@
 ---
-title: "Mushoku Tensei - Jobless Oblige WN"
-description: "Lee Mushoku Tensei - Jobless Oblige WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Mushoku Tensei - Jobless Oblige WN
+description: Lee Mushoku Tensei - Jobless Oblige WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "050"
-nombreJapones: "Mushoku Tensei - Jobless Oblige WN"
+nombreJapones: Mushoku Tensei - Jobless Oblige WN
 nombreIngles: "Mushoku Tensei: Jobless Oblige"
-autor: "Rifujin na Magonote"
+autor: Rifujin na Magonote
 ilustrador: ""
-demografia: "Seinen (Maduro, Adultos)"
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "lucius-seneca/v01-spa"
-estado: "finalizado"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: traducciones-seneca/v01-spa
+estado: finalizado
 relacionadas:
   - "047"
   - "048"
@@ -41,28 +41,28 @@ sinopsis: |
 
   Autor: Rifujin na Magonote
 descargas:
-  - grupo: "Lucius Seneca"
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
-        variante: "SPA"
+        variante: SPA
         orden: 1.1
         sufijoPortada: "-spa"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-01-12"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 1
-        variante: "ENG"
+        variante: ENG
         orden: 1.5
         sufijoPortada: "-eng"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-10-26"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
 ---
