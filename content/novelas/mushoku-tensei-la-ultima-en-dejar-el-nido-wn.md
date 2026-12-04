@@ -1,8 +1,8 @@
 ---
-title: Mushoku Tensei - La Última en Dejar el Nido WN
+title: Mushoku Tensei - La Última en Dejar el Nido
 description: Lee Mushoku Tensei - La Última en Dejar el Nido WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "051"
-nombreJapones: Mushoku Tensei - La Última en Dejar el Nido WN
+nombreJapones: Mushoku Tensei - La Última en Dejar el Nido
 nombreIngles: "Mushoku Tensei: The Last One to Leave the Nest"
 autor: Rifujin na Magonote
 ilustrador: ""
@@ -47,7 +47,6 @@ descargas:
         fechaActualizacion: "2026-03-03"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -58,7 +57,6 @@ descargas:
         fechaActualizacion: "2026-03-03"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
 ---
