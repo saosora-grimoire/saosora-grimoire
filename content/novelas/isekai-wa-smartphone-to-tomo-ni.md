@@ -88,7 +88,7 @@ descargas:
         patreon: https://www.patreon.com/posts/141003739
       - numero: 8
         estado: publicado
-        fechaActualizacion: "2026-12-04"
+        fechaActualizacion: "2025-10-26"
         creditos:
           traductor: Jaden
           grupo: True Flames Project
@@ -96,7 +96,7 @@ descargas:
         patreon: https://www.patreon.com/posts/142257140
       - numero: 9
         estado: publicado
-        fechaActualizacion: "2026-12-04"
+        fechaActualizacion: "2025-10-30"
         creditos:
           traductor: Jaden
           grupo: True Flames Project
@@ -104,7 +104,7 @@ descargas:
         patreon: https://www.patreon.com/posts/142449908
       - numero: 10
         estado: publicado
-        fechaActualizacion: "2026-12-04"
+        fechaActualizacion: "2025-11-01"
         creditos:
           traductor: Jaden
           grupo: True Flames Project
