@@ -1,19 +1,19 @@
 ---
-title: "Bokutachi no Remake!"
-description: "Lee Bokutachi no Remake! en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, drama y escolar. Maquetación de calidad por Saosora."
+title: Bokutachi no Remake!
+description: Lee Bokutachi no Remake! en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, drama y escolar. Maquetación de calidad por Saosora.
 id: "070"
-nombreJapones: "Bokutachi no Remake!"
-nombreIngles: "Remake our Life!"
-autor: "Nachi Kio"
-ilustrador: "Eretto"
-demografia: "Shounen (Juvenil, Chicos)"
+nombreJapones: Bokutachi no Remake!
+nombreIngles: Remake our Life!
+autor: Nachi Kio
+ilustrador: Eretto
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Comedia"
-  - "Drama"
-  - "Escolar"
-  - "Romance"
-  - "Recuentos de la vida"
-portada: "turret-translations/v05"
+  - Comedia
+  - Drama
+  - Escolar
+  - Romance
+  - Recuentos de la vida
+portada: turret-translations/v05
 relacionadas:
   - "071"
 sinopsis: |
@@ -27,62 +27,62 @@ sinopsis: |
 
   [¡Bono electrónico! Incluye una historia corta recién escrita].
 descargas:
-  - grupo: "Turret Translations"
+  - grupo: Turret Translations
     volumenes:
       - numero: 5
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-23"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/jze4c6lvnuq3r29/Remake_Our_Life%2521_-_V05_%255BTurret_Translations%255D.epub/file
       - numero: 6
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-23"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/kelvpxiqcyitzde/Remake_Our_Life%2521_-_V06_%255BTurret_Translations%255D.epub/file
       - numero: 7
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-23"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/n4q6szjjz5yltkg/Remake_Our_Life%2521_-_V07_%255BTurret_Translations%255D.epub/file
       - numero: 8
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-08-07"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/7sjypqizezwsscz/Remake_Our_Life%2521_-_V08_%255BTurret_Translations%255D.epub/file
       - numero: 9
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-08-07"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/6gz8gv0hrugjj8w/Remake_Our_Life%2521_-_V09_%255BTurret_Translations%255D.epub/file
       - numero: 10
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-08-25"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/chfrwxrhyw37tae/Remake_Our_Life%2521_-_V10_%255BTurret_Translations%255D.epub/file
       - numero: 11
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-08-25"
         creditos:
-          traductor: "Frizcop"
-          grupo: "Turret Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Frizcop
+          grupo: Turret Translations
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/suop8pgpt20enlx/Remake_Our_Life%2521_-_V11_%255BTurret_Translations%255D.epub/file
 ---
