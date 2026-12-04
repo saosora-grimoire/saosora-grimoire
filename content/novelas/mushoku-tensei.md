@@ -35,7 +35,7 @@ sinopsis: |
 
   Reencarnado como un bebé, está decidido a vivir esta vida sin arrepentimientos. Aprovechando los conocimientos de su vida anterior, despierta un talento para la magia—¿Cómo se desarrollará su nueva vida?
 descargas:
-  - grupo: Traducciones Seneca
+  - grupo: Lucius Seneca
     volumenes:
       - numero: 1
         variante: CHJ · B&N
