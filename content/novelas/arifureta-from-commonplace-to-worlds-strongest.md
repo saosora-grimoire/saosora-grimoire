@@ -3,22 +3,22 @@ title: "Arifureta: From Commonplace to World's Strongest"
 description: "Lee Arifureta: From Commonplace to World's Strongest en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y ciencia ficción. Maquetación de calidad por Saosora."
 id: "003"
 nombreJapones: "Arifureta: From Commonplace to World's Strongest"
-nombreIngles: "Arifureta Shokugyou de Sekai Saikyou"
-autor: "Ryo Shirakome"
-ilustrador: "Takayaki"
-demografia: "Seinen (Maduro, Adultos)"
+nombreIngles: Arifureta Shokugyou de Sekai Saikyou
+autor: Ryo Shirakome
+ilustrador: Takayaki
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Ciencia ficción"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Misterio"
-  - "Romance"
-  - "Sobrenatural"
-portada: "true-flames-project/v01"
+  - Acción
+  - Aventura
+  - Ciencia ficción
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Misterio
+  - Romance
+  - Sobrenatural
+portada: true-flames-project/v01
 relacionadas:
   - "004"
 sinopsis: |
@@ -30,88 +30,88 @@ sinopsis: |
 
   ¿Podrá sobrevivir en este peligroso mundo de monstruos y demonios con sólo el nivel de fuerza de un herrero glorificado?.
 descargas:
-  - grupo: "True Flames Project"
+  - grupo: True Flames Project
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/958mcamylh1flmt/Arifureta_-_V01_%255BTrue_Flames_Project%255D.epub/file
       - numero: 2
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/obn4yi84swq6frk/Arifureta_-_V02_%255BTrue_Flames_Project%255D.epub/file
       - numero: 3
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/dspijmjuy4kgzp7/Arifureta_-_V03_%255BTrue_Flames_Project%255D.epub/file
       - numero: 4
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/rlfcefo0kw0njai/Arifureta_-_V04_%255BTrue_Flames_Project%255D.epub/file
       - numero: 5
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/4eteabu3p3wkip6/Arifureta_-_V05_%255BTrue_Flames_Project%255D.epub/file
       - numero: 6
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/rjdgf9owmt4f7y5/Arifureta_-_V06_%255BTrue_Flames_Project%255D.epub/file
       - numero: 7
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/nj96oskzfqqhepc/Arifureta_-_V07_%255BTrue_Flames_Project%255D.epub/file
       - numero: 8
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-01-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/tveeoj9n1ipp07c/Arifureta_-_V08_%255BTrue_Flames_Project%255D.epub/file
       - numero: 9
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-01-24"
         creditos:
-          traductor: "Jaden"
-          grupo: "True Flames Project"
-          maquetador: "Saosora"
-        mediafire: "#"
-  - grupo: "Bell Traducciones"
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/7gl0gpogt0w3kiu/Arifureta_-_V09_%255BTrue_Flames_Project%255D.epub/file
+  - grupo: Bell Traducciones
     volumenes:
       - numero: 14
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-03-19"
         creditos:
-          traductor: "Dierch"
-          grupo: "Bell Traducciones"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Dierch
+          grupo: Bell Traducciones
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/joy1uhd9dmezizn/Arifureta_-_V14_%255BBell_Traducciones%255D.epub/file
 ---
