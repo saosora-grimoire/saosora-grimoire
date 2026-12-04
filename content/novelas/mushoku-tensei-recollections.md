@@ -1,8 +1,8 @@
 ---
-title: Mushoku Tensei Recollections
-description: Lee Mushoku Tensei Recollections en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
+title: Mushoku Tensei - Recollections
+description: Lee Mushoku Tensei - Recollections en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "056"
-nombreJapones: Mushoku Tensei Recollections
+nombreJapones: Mushoku Tensei - Recollections
 nombreIngles: Jobless Reincarnation ~ It will be All Out if I Go to Another World ~ Recollections
 autor: Rifujin na Magonote
 ilustrador: Shirotaka
