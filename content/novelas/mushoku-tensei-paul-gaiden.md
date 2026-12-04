@@ -1,22 +1,22 @@
 ---
-title: "Mushoku Tensei - Paul Gaiden"
-description: "Lee Mushoku Tensei - Paul Gaiden en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Mushoku Tensei - Paul Gaiden
+description: Lee Mushoku Tensei - Paul Gaiden en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "055"
-nombreJapones: "Mushoku Tensei - Paul Gaiden"
+nombreJapones: Mushoku Tensei - Paul Gaiden
 nombreIngles: "Mushoku Tensei: Paul Gaiden"
-autor: "Rifujin na Magonote"
+autor: Rifujin na Magonote
 ilustrador: ""
-demografia: "Seinen (Maduro, Adultos)"
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "lucius-seneca/v01-chj-spa"
-estado: "finalizado"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: traducciones-seneca/v01-chj-spa
+estado: finalizado
 relacionadas:
   - "047"
   - "048"
@@ -35,28 +35,28 @@ sinopsis: |
 
   Esta historia se publicó originalmente como un arco argumental principal en el juego para móviles Mushoku Tensei: Game ni Nattemo Honki Dasu y fue escrita bajo la supervisión del autor original, Rifujin na Magonote.
 descargas:
-  - grupo: "Lucius Seneca"
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
-        variante: "CHJ · SPA"
+        variante: CHJ · SPA
         orden: 1.1
         sufijoPortada: "-chj-spa"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-05-17"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 1
-        variante: "SHJ · SPA"
+        variante: SHJ · SPA
         orden: 1.2
         sufijoPortada: "-shj-spa"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-05-17"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
 ---
