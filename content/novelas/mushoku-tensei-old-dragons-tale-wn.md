@@ -1,8 +1,8 @@
 ---
-title: Mushoku Tensei - Old Dragon’s Tale WN
-description: Lee Mushoku Tensei - Old Dragon’s Tale WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
+title: Mushoku Tensei - Old Dragon’s Tale
+description: Lee Mushoku Tensei - Old Dragon’s Tale en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "054"
-nombreJapones: Mushoku Tensei - Old Dragon’s Tale WN
+nombreJapones: Mushoku Tensei - Old Dragon’s Tale
 nombreIngles: "Mushoku Tensei: Old Dragon’s Tale"
 autor: Rifujin na Magonote
 ilustrador: ""
@@ -55,7 +55,6 @@ descargas:
         fechaActualizacion: "2026-08-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -66,7 +65,6 @@ descargas:
         fechaActualizacion: "2026-08-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -77,7 +75,6 @@ descargas:
         fechaActualizacion: "2026-08-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -88,7 +85,6 @@ descargas:
         fechaActualizacion: "2026-08-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
 ---
