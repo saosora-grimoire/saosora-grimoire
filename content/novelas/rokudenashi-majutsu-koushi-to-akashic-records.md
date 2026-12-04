@@ -43,4 +43,14 @@ descargas:
           grupo: WisheSubs
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/153264169
+  - grupo: Gambarimasu Translations
+    volumenes:
+      - numero: 3
+        estado: publicado
+        fechaActualizacion: "2026-03-17"
+        creditos:
+          traductor: Mark
+          grupo: Gambarimasu Translations
+          maquetador: Saosora
+        mediafire: "#"
 ---
