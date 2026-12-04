@@ -1,19 +1,19 @@
 ---
-title: "Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta"
-description: "Lee Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, drama y escolar. Maquetación de calidad por Saosora."
+title: Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta
+description: Lee Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, drama y escolar. Maquetación de calidad por Saosora.
 id: "037"
-nombreJapones: "Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta"
-nombreIngles: "I Became Friends with the Second Cutest Girl in My Class"
-autor: "Takata"
-ilustrador: "Azuri Hyuuga"
-demografia: "Shounen (Juvenil, Chicos)"
+nombreJapones: Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta
+nombreIngles: I Became Friends with the Second Cutest Girl in My Class
+autor: Takata
+ilustrador: Azuri Hyuuga
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Comedia"
-  - "Drama"
-  - "Escolar"
-  - "Recuentos de la vida"
-  - "Romance"
-portada: "tamashis-project/v04"
+  - Comedia
+  - Drama
+  - Escolar
+  - Recuentos de la vida
+  - Romance
+portada: tamashis-project/v04
 sinopsis: |
   Para Maki Maehara, quien ni siquiera tenía conocidos, su primera amiga, Umi Asanagi, apareció en su vida.
 
@@ -31,15 +31,15 @@ sinopsis: |
 
   Una comedia romántica de “amigos” de la vida real entre un chico sombrío y la segunda heroína
 descargas:
-  - grupo: "Tamashi’s Project"
-    slugGrupo: "tamashis-project"
+  - grupo: Tamashi’s Project
+    slugGrupo: tamashis-project
     volumenes:
       - numero: 4
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-06-24"
         creditos:
-          traductor: "Mayu"
-          grupo: "Tamashi’s Project"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Mayu
+          grupo: Tamashi’s Project
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/9byp5xtjsbxkyez/Kurasu_de_Nibanme_ni_Kawaii_Onna_no_Ko_to_Tomodachi_ni_Natta_-_V04_%255BTamashi%25E2%2580%2599s_Project%255D.epub/file
 ---
