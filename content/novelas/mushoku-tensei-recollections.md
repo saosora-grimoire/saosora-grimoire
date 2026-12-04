@@ -1,21 +1,21 @@
 ---
-title: "Mushoku Tensei Recollections"
-description: "Lee Mushoku Tensei Recollections en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Mushoku Tensei Recollections
+description: Lee Mushoku Tensei Recollections en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "056"
-nombreJapones: "Mushoku Tensei Recollections"
-nombreIngles: "Jobless Reincarnation ~ It will be All Out if I Go to Another World ~ Recollections"
-autor: "Rifujin na Magonote"
-ilustrador: "Shirotaka"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Mushoku Tensei Recollections
+nombreIngles: Jobless Reincarnation ~ It will be All Out if I Go to Another World ~ Recollections
+autor: Rifujin na Magonote
+ilustrador: Shirotaka
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "lucius-seneca/v01"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: traducciones-seneca/v01
 relacionadas:
   - "047"
   - "048"
@@ -42,22 +42,22 @@ sinopsis: |
   - Introducción de personajes
   - Una colección de ilustraciones en color de las portadas y frontispicios de los volúmenes 1 a 10
 descargas:
-  - grupo: "Lucius Seneca"
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-07-22"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 2
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-05-07"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
 ---
