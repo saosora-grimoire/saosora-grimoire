@@ -1,22 +1,22 @@
 ---
-title: "Mushoku Tensei - Nanahoshi la Gourmet WN"
-description: "Lee Mushoku Tensei - Nanahoshi la Gourmet WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Mushoku Tensei - Nanahoshi la Gourmet WN
+description: Lee Mushoku Tensei - Nanahoshi la Gourmet WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "052"
-nombreJapones: "Mushoku Tensei - Nanahoshi la Gourmet WN"
+nombreJapones: Mushoku Tensei - Nanahoshi la Gourmet WN
 nombreIngles: "Mushoku Tensei: Nanahoshi the Gourmet"
-autor: "Rifujin na Magonote"
+autor: Rifujin na Magonote
 ilustrador: ""
-demografia: "Seinen (Maduro, Adultos)"
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "lucius-seneca/v01-spa"
-estado: "finalizado"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: traducciones-seneca/v01-spa
+estado: finalizado
 relacionadas:
   - "047"
   - "048"
@@ -37,28 +37,28 @@ sinopsis: |
 
   **Nota:** Esto no fue escrito pensando en quienes no han leído la historia principal. Si te interesa pero aún no la has leído, te recomiendo encarecidamente leer primero la historia principal.
 descargas:
-  - grupo: "Lucius Seneca"
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
-        variante: "SPA"
+        variante: SPA
         orden: 1.1
         sufijoPortada: "-spa"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-11-18"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 1
-        variante: "ENG"
+        variante: ENG
         orden: 1.5
         sufijoPortada: "-eng"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-11-18"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
 ---
