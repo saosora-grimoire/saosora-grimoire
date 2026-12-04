@@ -1,8 +1,8 @@
 ---
-title: Mushoku Tensei - Jobless Oblige WN
-description: Lee Mushoku Tensei - Jobless Oblige WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
+title: Mushoku Tensei - Jobless Oblige
+description: Lee Mushoku Tensei - Jobless Oblige en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "050"
-nombreJapones: Mushoku Tensei - Jobless Oblige WN
+nombreJapones: Mushoku Tensei - Jobless Oblige
 nombreIngles: "Mushoku Tensei: Jobless Oblige"
 autor: Rifujin na Magonote
 ilustrador: ""
@@ -51,7 +51,6 @@ descargas:
         fechaActualizacion: "2026-01-12"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -62,7 +61,6 @@ descargas:
         fechaActualizacion: "2025-10-26"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
 ---
