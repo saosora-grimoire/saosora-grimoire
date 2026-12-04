@@ -1,6 +1,6 @@
 ---
 title: Mushoku Tensei - Benind the Scenes
-description: Lee Mushoku Tensei Behind the Scenes en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
+description: Lee Mushoku Tensei - Behind the Scenes en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "048"
 nombreJapones: Mushoku Tensei - Detrás de Escenas
 nombreIngles: Mushoku Tensei - Behind the Scenes
