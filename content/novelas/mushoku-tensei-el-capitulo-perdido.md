@@ -1,22 +1,22 @@
 ---
-title: "Mushoku Tensei - El Capítulo Perdido"
-description: "Lee Mushoku Tensei - El Capítulo Perdido en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Mushoku Tensei - El Capítulo Perdido
+description: Lee Mushoku Tensei - El Capítulo Perdido en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "049"
-nombreJapones: "Mushoku Tensei - El Capítulo Perdido"
+nombreJapones: Mushoku Tensei - El Capítulo Perdido
 nombreIngles: "Mushoku Tensei: The Lost Chapter"
-autor: "Rifujin na Magonote"
-ilustrador: "Shirotaka"
-demografia: "Seinen (Maduro, Adultos)"
+autor: Rifujin na Magonote
+ilustrador: Shirotaka
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "lucius-seneca/v01-spa"
-estado: "finalizado"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: traducciones-seneca/v01-spa
+estado: finalizado
 relacionadas:
   - "047"
   - "048"
@@ -37,28 +37,28 @@ sinopsis: |
 
   Incluso después de la batalla final, la vida continúa. ¿Qué pensamientos persisten en la mente de Rudeus y qué acciones tomará?
 descargas:
-  - grupo: "Lucius Seneca"
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
-        variante: "SPA"
+        variante: SPA
         orden: 1.1
         sufijoPortada: "-spa"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-08-30"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 1
-        variante: "ENG"
+        variante: ENG
         orden: 1.5
         sufijoPortada: "-eng"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-08-18"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
 ---
