@@ -1,22 +1,22 @@
 ---
-title: "Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN"
-description: "Lee Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN
+description: Lee Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "059"
-nombreJapones: "Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN"
+nombreJapones: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN
 nombreIngles: "Mushoku Tensei: Subjugation of the King of the King Dragons"
-autor: "Rifujin na Magonote"
+autor: Rifujin na Magonote
 ilustrador: ""
-demografia: "Seinen (Maduro, Adultos)"
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "lucius-seneca/v01-chj-spa"
-estado: "finalizado"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: traducciones-seneca/v01-chj-spa
+estado: finalizado
 relacionadas:
   - "047"
   - "048"
@@ -39,50 +39,50 @@ sinopsis: |
 
   Autor: Rifujin na Magonote.
 descargas:
-  - grupo: "Lucius Seneca"
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
-        variante: "CHJ · SPA"
+        variante: CHJ · SPA
         orden: 1.1
         sufijoPortada: "-chj-spa"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-01-21"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 1
-        variante: "SHJ · SPA"
+        variante: SHJ · SPA
         orden: 1.2
         sufijoPortada: "-shj-spa"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-01-21"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 1
-        variante: "JH · ENG"
+        variante: JH · ENG
         orden: 1.8
         sufijoPortada: "-jh-eng"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-01-21"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
       - numero: 1
-        variante: "NJH · ENG"
+        variante: NJH · ENG
         orden: 1.9
         sufijoPortada: "-njh-eng"
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-01-21"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
 ---
