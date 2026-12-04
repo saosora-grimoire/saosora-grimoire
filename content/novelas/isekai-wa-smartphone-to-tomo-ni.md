@@ -70,4 +70,20 @@ descargas:
           grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/140101800
+      - numero: 6
+        estado: publicado
+        fechaActualizacion: "2025-10-10"
+        creditos:
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/140933265
+      - numero: 7
+        estado: publicado
+        fechaActualizacion: "2025-10-11"
+        creditos:
+          traductor: Jaden
+          grupo: True Flames Project
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/141003739
 ---
