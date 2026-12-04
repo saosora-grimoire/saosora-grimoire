@@ -16,7 +16,7 @@ generos:
   - Fantasía
   - Romance
   - Sin Censura
-portada: lucius-seneca/v01-chj-bn
+portada: traducciones-seneca/v01-chj-bn
 relacionadas:
   - "048"
   - "049"
@@ -35,7 +35,7 @@ sinopsis: |
 
   Reencarnado como un bebé, está decidido a vivir esta vida sin arrepentimientos. Aprovechando los conocimientos de su vida anterior, despierta un talento para la magia—¿Cómo se desarrollará su nueva vida?
 descargas:
-  - grupo: Lucius Seneca
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
         variante: CHJ · B&N
