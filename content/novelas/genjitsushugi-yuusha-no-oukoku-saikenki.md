@@ -1,20 +1,20 @@
 ---
-title: "Genjitsushugi Yuusha no Oukoku Saikenki"
-description: "Lee Genjitsushugi Yuusha no Oukoku Saikenki en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y bélico. Maquetación de calidad por Saosora."
+title: Genjitsushugi Yuusha no Oukoku Saikenki
+description: Lee Genjitsushugi Yuusha no Oukoku Saikenki en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y bélico. Maquetación de calidad por Saosora.
 id: "020"
-nombreJapones: "Genjitsushugi Yuusha no Oukoku Saikenki"
-nombreIngles: "How a Realist Hero Rebuilt The Kingdom"
-autor: "Dojyomaru"
-ilustrador: "Fuyuyuki"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Genjitsushugi Yuusha no Oukoku Saikenki
+nombreIngles: How a Realist Hero Rebuilt The Kingdom
+autor: Dojyomaru
+ilustrador: Fuyuyuki
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Bélico"
-  - "Drama"
-  - "Fantasía"
-  - "Romance"
-portada: "ralevon/v01"
+  - Acción
+  - Aventura
+  - Bélico
+  - Drama
+  - Fantasía
+  - Romance
+portada: ralevon/v01
 sinopsis: |
   “¡Oh, héroe!”
 
@@ -24,14 +24,14 @@ sinopsis: |
 
   ¿Cuáles son los muchos talentos y habilidades que poseen…? ¿Qué camino llevará su perspectiva realista a Souma y al pueblo de su país? ¡Aquí comienza una revolucionaria serie de fantasía administrativa transferida a otro mundo!
 descargas:
-  - grupo: "Ralevon"
+  - grupo: Ralevon
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-25"
         creditos:
-          traductor: "Ralevon"
-          grupo: "Ralevon"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Ralevon
+          grupo: Ralevon
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/w2bbf3x2zhb6ohg/Genjitsushugi_Yuusha_no_Oukoku_Saikenki_-_V01_%255BRalevon%255D.epub/file
 ---
