@@ -1,20 +1,20 @@
 ---
-title: "Dare ga Yuusha wo Koroshita ka"
-description: "Lee Dare ga Yuusha wo Koroshita ka en español. Descarga los volúmenes traducidos de esta novela ligera de acción, drama y fantasía. Maquetación de calidad por Saosora."
+title: Dare ga Yuusha wo Koroshita ka
+description: Lee Dare ga Yuusha wo Koroshita ka en español. Descarga los volúmenes traducidos de esta novela ligera de acción, drama y fantasía. Maquetación de calidad por Saosora.
 id: "099"
-nombreJapones: "Dare ga Yuusha wo Koroshita ka"
-nombreIngles: "Who Killed The Hero?"
-autor: "Daken"
-ilustrador: "toi8"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Dare ga Yuusha wo Koroshita ka
+nombreIngles: Who Killed The Hero?
+autor: Daken
+ilustrador: toi8
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Drama"
-  - "Fantasía"
-  - "Misterio"
-  - "Recuentos de la vida"
-  - "Sobrenatural"
-portada: "onigiri-novels/v01"
+  - Acción
+  - Drama
+  - Fantasía
+  - Misterio
+  - Recuentos de la vida
+  - Sobrenatural
+portada: onigiri-novels/v01
 sinopsis: |
   Han pasado cuatro años desde la derrota del Señor de los Demonio.
 
@@ -26,22 +26,22 @@ sinopsis: |
 
   ¿Quién mató al Héroe? ¿Fue el Señor de los Demonio… o un camarada?
 descargas:
-  - grupo: "Onigiri Novels"
+  - grupo: Onigiri Novels
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-07-05"
         creditos:
-          traductor: "Onigiri"
-          grupo: "Onigiri Novels"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Onigiri
+          grupo: Onigiri Novels
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/cusfh52ko78bpgj/Who_Killed_The_Hero_-_V01_%255BOnigiri_Novels%255D.epub/file
       - numero: 2
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-12-23"
         creditos:
-          traductor: "Onigiri"
-          grupo: "Onigiri Novels"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Onigiri
+          grupo: Onigiri Novels
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/hlwgy52m6k0j7s1/Who_Killed_The_Hero_-_V02_%255BOnigiri_Novels%255D.epub/file
 ---
