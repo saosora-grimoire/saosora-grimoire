@@ -1,22 +1,22 @@
 ---
-title: "Mushoku Tensei Special Book"
-description: "Lee Mushoku Tensei Special Book en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Mushoku Tensei - Special Book
+description: Lee Mushoku Tensei - Special Book en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "058"
-nombreJapones: "Mushoku Tensei Special Book"
-nombreIngles: "Jobless Reincarnation ~ It will be All Out if I Go to Another World ~ Special Book"
-autor: "Rifujin na Magonote"
-ilustrador: "Shirotaka"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Mushoku Tensei - Special Book
+nombreIngles: Jobless Reincarnation ~ It will be All Out if I Go to Another World ~ Special Book
+autor: Rifujin na Magonote
+ilustrador: Shirotaka
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "lucius-seneca/v01"
-estado: "finalizado"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: traducciones-seneca/v01
+estado: finalizado
 relacionadas:
   - "047"
   - "048"
@@ -35,14 +35,14 @@ sinopsis: |
 
   El cual presenta el recorrido de la serie hasta ahora, muchas historias cortas y valiosas, incluyendo capítulos nunca antes vistos en Japón, y relatos especialmente escritos para esta ocasión. Además, incluye mangas conmemorativos de todos los artistas responsables de la adaptación a los mangas, comentarios de felicitación de personalidades reconocidas, y una extensa entrevista con el autor Rifujin na Magonote y el ilustrador Shirotaka.
 descargas:
-  - grupo: "Lucius Seneca"
+  - grupo: Traducciones Seneca
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-06-24"
         creditos:
-          traductor: "Lucius Seneca"
-          grupo: "Lucius Seneca"
-          maquetador: "Saosora"
+          traductor: Lucius Seneca
+          grupo: Traducciones Seneca
+          maquetador: Saosora
         mediafire: "#"
 ---
