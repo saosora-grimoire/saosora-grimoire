@@ -52,5 +52,15 @@ descargas:
           traductor: Mark
           grupo: Gambarimasu Translations
           maquetador: Saosora
-        mediafire: "#"
+        patreon: https://www.patreon.com/posts/153307213
+  - grupo: Reversed Translations
+    volumenes:
+      - numero: 4
+        estado: publicado
+        fechaActualizacion: "2026-11-29"
+        creditos:
+          traductor: Reversed
+          grupo: Reversed Translations
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/176838739
 ---
