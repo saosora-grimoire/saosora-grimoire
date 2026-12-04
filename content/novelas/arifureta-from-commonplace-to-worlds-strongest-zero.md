@@ -4,21 +4,21 @@ description: "Lee Arifureta: From Commonplace to World's Strongest Zero en espa�
 id: "004"
 nombreJapones: "Arifureta: From Commonplace to World's Strongest Zero"
 nombreIngles: "Arifureta: Shokugyou de Sekai Saikyou Zero"
-autor: "Ryo Shirakome"
-ilustrador: "Takayaki"
-demografia: "Seinen (Maduro, Adultos)"
+autor: Ryo Shirakome
+ilustrador: Takayaki
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Ciencia ficción"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Misterio"
-  - "Romance"
-  - "Sobrenatural"
-portada: "artyom/v01"
+  - Acción
+  - Aventura
+  - Ciencia ficción
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Misterio
+  - Romance
+  - Sobrenatural
+portada: artyom/v01
 relacionadas:
   - "003"
 sinopsis: |
@@ -30,14 +30,14 @@ sinopsis: |
 
   Al final, ¿qué decidirá nuestro improbable héroe?
 descargas:
-  - grupo: "Artyom"
+  - grupo: Artyom
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-03-04"
         creditos:
-          traductor: "Artyom"
-          grupo: "Artyom"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Artyom
+          grupo: Artyom
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/aap1s3zj29henwh/Arifureta_Zero_-_V01_%255BArtyom%255D.epub/file
 ---
