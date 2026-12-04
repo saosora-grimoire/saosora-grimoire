@@ -35,4 +35,12 @@ descargas:
           grupo: WisheSubs
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/153147556
+      - numero: 2
+        estado: publicado
+        fechaActualizacion: "2026-03-17"
+        creditos:
+          traductor: lelouch
+          grupo: WisheSubs
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/153264169
 ---
