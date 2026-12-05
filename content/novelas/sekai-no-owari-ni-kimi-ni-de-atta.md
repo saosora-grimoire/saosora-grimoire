@@ -1,19 +1,19 @@
 ---
-title: "Sekai no Owari ni Kimi ni de atta"
-description: "Lee Sekai no Owari ni Kimi ni de atta en español. Descarga los volúmenes traducidos de esta novela ligera de aventura, ciencia ficción y drama. Maquetación de calidad por Saosora."
+title: Sekai no Owari ni Kimi ni de atta
+description: Lee Sekai no Owari ni Kimi ni de atta en español. Descarga los volúmenes traducidos de esta novela ligera de aventura, ciencia ficción y drama. Maquetación de calidad por Saosora.
 id: "079"
-nombreJapones: "Sekai no Owari ni Kimi ni de atta"
-nombreIngles: "I Met You After the End of the World"
-autor: "Onii sanbomber"
-ilustrador: "misekiss"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Sekai no Owari ni Kimi ni de atta
+nombreIngles: I Met You After the End of the World
+autor: Onii sanbomber
+ilustrador: misekiss
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Aventura"
-  - "Ciencia ficción"
-  - "Drama"
-  - "Erótico"
-  - "Romance"
-portada: "gambarimasu-translations/v03"
+  - Aventura
+  - Ciencia ficción
+  - Drama
+  - Erótico
+  - Romance
+portada: gambarimasu-translations/v03
 sinopsis: |
   ¡La tercera parte de la serie post-apocalíptica [Asalariado x JK]!
 
@@ -27,14 +27,13 @@ sinopsis: |
 
   El largo camino del tiempo está lleno de recuerdos agridulces. ¿Encontrarán lo que están buscando?
 descargas:
-  - grupo: "Gambarimasu Translations"
+  - grupo: Gambarimasu Translations
     volumenes:
       - numero: 3
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-10-25"
         creditos:
-          traductor: "Mark"
-          grupo: "Gambarimasu Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Mark
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/uc1xsyevf8yje75/Sekai_no_Owari_ni_Kimi_ni_de_atta_-_V03_%255BGambarimasu_Translation%255D.epub/file
 ---
