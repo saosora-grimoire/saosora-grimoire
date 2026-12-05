@@ -37,7 +37,6 @@ descargas:
         fechaActualizacion: "2026-03-04"
         creditos:
           traductor: Artyom
-          grupo: Artyom
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/aap1s3zj29henwh/Arifureta_Zero_-_V01_%255BArtyom%255D.epub/file
 ---
