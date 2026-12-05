@@ -50,7 +50,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/c40395ejv6lvb50/Mushoku_Tensei_-_Subyugacion_del_Rey_de_los_Dragones_Reyes_%255BCHJ%255D_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: SHJ · SPA
         orden: 1.2
@@ -60,7 +60,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/x6xnv9rg8kjxsv9/Mushoku_Tensei_-_Subyugacion_del_Rey_de_los_Dragones_Reyes_%255BSHJ%255D_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: JH · ENG
         orden: 1.8
@@ -70,7 +70,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/74jys5dcfdsnqls/Mushoku_Tensei_-_Subjugation_of_the_King_of_the_King_Dragons_%255BJH%255D.epub/file
       - numero: 1
         variante: NJH · ENG
         orden: 1.9
@@ -80,5 +80,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/8a3md796v782ii3/Mushoku_Tensei_-_Subjugation_of_the_King_of_the_King_Dragons_%255BNJH%255D.epub/file
 ---
