@@ -50,12 +50,12 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/8g6khylguqht5xb/Mushoku_Tensei_-_Recollections_-_V01_Extendido_%255BLucius_Seneca%255D.epub/file
       - numero: 2
         estado: publicado
         fechaActualizacion: "2026-05-07"
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/d2mzdfhjaz4gxqx/Mushoku_Tensei_-_Recollections_-_V02_%255BLucius_Seneca%255D.epub/file
 ---
