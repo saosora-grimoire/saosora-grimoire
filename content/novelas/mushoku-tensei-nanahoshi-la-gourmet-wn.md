@@ -1,5 +1,5 @@
 ---
-title: Mushoku Tensei - Nanahoshi la Gourmet
+title: Mushoku Tensei - Nanahoshi la Gourmet WN
 description: Lee Mushoku Tensei - Nanahoshi la Gourmet WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "052"
 nombreJapones: Mushoku Tensei - Nanahoshi la Gourmet
