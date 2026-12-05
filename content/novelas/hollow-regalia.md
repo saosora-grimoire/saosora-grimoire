@@ -29,7 +29,6 @@ descargas:
         fechaActualizacion: "2025-09-21"
         creditos:
           traductor: CanisLycaon
-          grupo: Kaleid World Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/udkbv70n91o4gnv/Hollow_Regalia_-_Vol_01_%255BCanisLycaon%255D.epub/file
       - numero: 2
@@ -37,7 +36,6 @@ descargas:
         fechaActualizacion: "2024-12-12"
         creditos:
           traductor: CanisLycaon
-          grupo: Kaleid World Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/sj9joe9oah8du34/Hollow_Regalia_-_Vol_02_%255BCanisLycaon%255D.epub/file
       - numero: 3
@@ -45,7 +43,6 @@ descargas:
         fechaActualizacion: "2025-03-01"
         creditos:
           traductor: CanisLycaon
-          grupo: Kaleid World Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/qulc2u9rpovtthj/Hollow_Regalia_-_Vol_03_%255BCanisLycaon%255D.epub/file
 ---
