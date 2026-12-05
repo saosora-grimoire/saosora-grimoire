@@ -42,7 +42,6 @@ descargas:
         fechaActualizacion: "2025-06-24"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
 ---
