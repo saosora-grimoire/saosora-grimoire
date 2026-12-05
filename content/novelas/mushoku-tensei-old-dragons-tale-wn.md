@@ -1,5 +1,5 @@
 ---
-title: Mushoku Tensei - Old Dragon’s Tale
+title: Mushoku Tensei - Old Dragon’s Tale WN
 description: Lee Mushoku Tensei - Old Dragon’s Tale en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "054"
 nombreJapones: Mushoku Tensei - Old Dragon’s Tale
