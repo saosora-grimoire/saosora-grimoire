@@ -48,7 +48,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/2pusksebt938do5/Mushoku_Tensei_-_La_%25C3%259Altima_en_Dejar_el_Nido_ESP_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: ENG
         orden: 1.5
@@ -58,5 +58,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/5hby8zukj8zit5k/Mushoku_Tensei_-_The_Last_One_to_Leave_the_Nest_ENG_%255BLucius_Seneca%255D.epub/file
 ---
