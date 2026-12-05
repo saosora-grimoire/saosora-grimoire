@@ -33,7 +33,6 @@ descargas:
         fechaActualizacion: "2025-07-05"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/cusfh52ko78bpgj/Who_Killed_The_Hero_-_V01_%255BOnigiri_Novels%255D.epub/file
       - numero: 2
@@ -41,7 +40,6 @@ descargas:
         fechaActualizacion: "2025-12-23"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/hlwgy52m6k0j7s1/Who_Killed_The_Hero_-_V02_%255BOnigiri_Novels%255D.epub/file
 ---
