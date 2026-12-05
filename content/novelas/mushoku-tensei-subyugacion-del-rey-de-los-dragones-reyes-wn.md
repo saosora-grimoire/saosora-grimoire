@@ -1,8 +1,8 @@
 ---
-title: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN
-description: Lee Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
+title: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes
+description: Lee Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "059"
-nombreJapones: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN
+nombreJapones: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes
 nombreIngles: "Mushoku Tensei: Subjugation of the King of the King Dragons"
 autor: Rifujin na Magonote
 ilustrador: ""
@@ -49,7 +49,6 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -60,7 +59,6 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -71,7 +69,6 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -82,7 +79,6 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
 ---
