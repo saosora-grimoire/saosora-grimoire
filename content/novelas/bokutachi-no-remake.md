@@ -34,7 +34,6 @@ descargas:
         fechaActualizacion: "2025-03-23"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/jze4c6lvnuq3r29/Remake_Our_Life%2521_-_V05_%255BTurret_Translations%255D.epub/file
       - numero: 6
@@ -42,7 +41,6 @@ descargas:
         fechaActualizacion: "2025-03-23"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/kelvpxiqcyitzde/Remake_Our_Life%2521_-_V06_%255BTurret_Translations%255D.epub/file
       - numero: 7
@@ -50,7 +48,6 @@ descargas:
         fechaActualizacion: "2025-03-23"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/n4q6szjjz5yltkg/Remake_Our_Life%2521_-_V07_%255BTurret_Translations%255D.epub/file
       - numero: 8
@@ -58,7 +55,6 @@ descargas:
         fechaActualizacion: "2025-08-07"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/7sjypqizezwsscz/Remake_Our_Life%2521_-_V08_%255BTurret_Translations%255D.epub/file
       - numero: 9
@@ -66,7 +62,6 @@ descargas:
         fechaActualizacion: "2025-08-07"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/6gz8gv0hrugjj8w/Remake_Our_Life%2521_-_V09_%255BTurret_Translations%255D.epub/file
       - numero: 10
@@ -74,7 +69,6 @@ descargas:
         fechaActualizacion: "2026-08-25"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/chfrwxrhyw37tae/Remake_Our_Life%2521_-_V10_%255BTurret_Translations%255D.epub/file
       - numero: 11
@@ -82,7 +76,6 @@ descargas:
         fechaActualizacion: "2026-08-25"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/suop8pgpt20enlx/Remake_Our_Life%2521_-_V11_%255BTurret_Translations%255D.epub/file
 ---
