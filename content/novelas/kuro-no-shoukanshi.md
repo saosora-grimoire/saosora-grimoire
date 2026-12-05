@@ -1,19 +1,19 @@
 ---
-title: "Kuro no Shoukanshi"
-description: "Lee Kuro no Shoukanshi en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Kuro no Shoukanshi
+description: Lee Kuro no Shoukanshi en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "007"
-nombreJapones: "Kuro no Shoukanshi"
-nombreIngles: "Black Summoner ~A combat maniac's ascension~"
-autor: "Mayoi Doufu"
-ilustrador: "Kurogin (DIGS), DaiXt"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Kuro no Shoukanshi
+nombreIngles: Black Summoner ~A combat maniac's ascension~
+autor: Mayoi Doufu
+ilustrador: Kurogin (DIGS), DaiXt
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Fantasía"
-  - "Romance"
-portada: "legends-no-fansub/v11"
+  - Acción
+  - Aventura
+  - Comedia
+  - Fantasía
+  - Romance
+portada: legends-no-fansub/v11
 sinopsis: |
   Incluso después de que Kelvin ha derrotado a Gustav en batalla, la lucha de Sera y Bell continúa.
 
@@ -25,22 +25,20 @@ sinopsis: |
 
   ¡Únete al viaje mientras esta Parca vestido de negro y sus amigos finalmente llevan la lucha a los Apóstoles en el undécimo volumen de este viaje épico!
 descargas:
-  - grupo: "Legends no Fansub"
+  - grupo: Legends no Fansub
     volumenes:
       - numero: 11
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-24"
         creditos:
-          traductor: "Chinji"
-          grupo: "Legends no Fansub"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Chinji
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/ncn245gas0xbz1r/Black_Summoner_-_V11_%255BLegends_no_Fansub%255D.epub/file
       - numero: 12
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-12"
         creditos:
-          traductor: "Chinji"
-          grupo: "Legends no Fansub"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Chinji
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/ak24io68ykae521/Black_Summoner_-_V12_%255BLegends_no_Fansub%255D.epub/file
 ---
