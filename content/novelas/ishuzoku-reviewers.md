@@ -30,7 +30,6 @@ descargas:
         fechaActualizacion: "2026-11-14"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/aatnx35jx5nzcs3/Ishuzoku_Reviewers_-_V01_%255BOnigiri_Novels%255D.epub/file
 ---
