@@ -32,7 +32,6 @@ descargas:
         fechaActualizacion: "2026-03-17"
         creditos:
           traductor: lelouch
-          grupo: WisheSubs
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/153147556
       - numero: 2
@@ -40,7 +39,6 @@ descargas:
         fechaActualizacion: "2026-03-17"
         creditos:
           traductor: lelouch
-          grupo: WisheSubs
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/153264169
   - grupo: Gambarimasu Translations
@@ -50,7 +48,6 @@ descargas:
         fechaActualizacion: "2026-03-17"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/153307213
   - grupo: Reversed Translations
@@ -60,7 +57,6 @@ descargas:
         fechaActualizacion: "2026-11-29"
         creditos:
           traductor: Reversed
-          grupo: Reversed Translations
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/176838739
 ---
