@@ -35,7 +35,6 @@ descargas:
         fechaActualizacion: "2025-03-03"
         creditos:
           traductor: Mark, Shiin
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/u00ojiwn8wh6dqn/Eiyuu_to_Kenja_no_Tensei_kon_-_V01_%255BDomen_Translations%255D.epub/file
 ---
