@@ -29,7 +29,6 @@ descargas:
         fechaActualizacion: "2026-08-25"
         creditos:
           traductor: dulcita228
-          grupo: Onigiri Novels
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/vtijindo6sgwyf7/Akuyaku_Reijo_nano_de_Last_Boss_o_Kattemimashita_-_V01_%255BOnigiri_Novels%255D.epub/file
       - numero: 2
@@ -37,7 +36,6 @@ descargas:
         fechaActualizacion: "2026-10-07"
         creditos:
           traductor: dulcita228
-          grupo: Onigiri Novels
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/gdofwpslzx2oru5/Akuyaku_Reijo_nano_de_Last_Boss_o_Kattemimashita_-_V02_%255BOnigiri_Novels%255D.epub/file
 ---
