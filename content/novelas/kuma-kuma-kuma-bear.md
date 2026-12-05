@@ -1,19 +1,19 @@
 ---
-title: "Kuma Kuma Kuma Bear"
-description: "Lee Kuma Kuma Kuma Bear en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Kuma Kuma Kuma Bear
+description: Lee Kuma Kuma Kuma Bear en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "036"
-nombreJapones: "Kuma Kuma Kuma Bear"
-nombreIngles: "Bear Bear Bear Kuma"
-autor: "Kumanano"
+nombreJapones: Kuma Kuma Kuma Bear
+nombreIngles: Bear Bear Bear Kuma
+autor: Kumanano
 ilustrador: "029"
-demografia: "Shounen (Juvenil, Chicos)"
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Fantasía"
-  - "Recuentos de la vida"
-portada: "gambarimasu-translations/v17"
+  - Acción
+  - Aventura
+  - Comedia
+  - Fantasía
+  - Recuentos de la vida
+portada: gambarimasu-translations/v17
 sinopsis: |
   **¡PRUEBA TU VALOR!**
 
@@ -23,22 +23,20 @@ sinopsis: |
 
   Decide probar su temple por curiosidad. Sin embargo, ¡su desafío resulta bastante inesperado! ¿Será Yuna capaz de afrontar la prueba?
 descargas:
-  - grupo: "Gambarimasu Translations"
+  - grupo: Gambarimasu Translations
     volumenes:
       - numero: 17
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-02-23"
         creditos:
-          traductor: "Mark"
-          grupo: "Gambarimasu Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Mark
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/p5oclpgnwmrso4d/Kuma_Kuma_Kuma_Bear_-_V17_%255BDomen_Translation%255D.epub/file
       - numero: 18
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-03-14"
         creditos:
-          traductor: "Mark"
-          grupo: "Gambarimasu Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Mark
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/1jxylpwvw6kr906/Kuma_Kuma_Kuma_Bear_-_V18_%255BDomen_Translation%255D.epub/file
 ---
