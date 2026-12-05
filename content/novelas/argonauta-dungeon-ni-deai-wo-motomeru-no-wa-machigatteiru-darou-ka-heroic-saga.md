@@ -39,7 +39,6 @@ descargas:
         fechaActualizacion: "2025-01-27"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/z9tuxzuusg3vasn/Argonauta_-_Danmachi_-_V01_%255BTurret_Translations%255D.epub/file
       - numero: 2
@@ -47,7 +46,6 @@ descargas:
         fechaActualizacion: "2025-01-27"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/gwxglnu6rfmfwib/Argonauta_-_Danmachi_-_V02_%255BTurret_Translations%255D.epub/file
 ---
