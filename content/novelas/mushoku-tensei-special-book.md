@@ -43,5 +43,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/xw2er84g3edt1rw/Mushoku_Tensei_-_Special_Book_%255BLucius_Seneca%255D.epub/file
 ---
