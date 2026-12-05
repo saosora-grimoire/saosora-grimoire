@@ -48,7 +48,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/z4almi1fpi7groj/Mushoku_Tensei_-_El_Cap%25C3%25ADtulo_Perdido_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: ENG
         orden: 1.5
@@ -58,5 +58,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/15apzy82r3md6x0/Mushoku_Tensei_-_The_Lost_Chapter_%255BLucius_Seneca%255D.epub/file
 ---
