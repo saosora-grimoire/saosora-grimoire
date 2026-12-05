@@ -1,19 +1,19 @@
 ---
-title: "Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara"
-description: "Lee Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, erótico y escolar. Maquetación de calidad por Saosora."
+title: Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara
+description: Lee Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, erótico y escolar. Maquetación de calidad por Saosora.
 id: "084"
-nombreJapones: "Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara"
+nombreJapones: Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara
 nombreIngles: ""
-autor: "Kobaya J"
-ilustrador: "Monoto"
-demografia: "Seinen (Maduro, Adultos)"
+autor: Kobaya J
+ilustrador: Monoto
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Comedia"
-  - "Erótico"
-  - "Escolar"
-  - "Recuentos de la vida"
-  - "Romance"
-portada: "megami-no-manga/v01"
+  - Comedia
+  - Erótico
+  - Escolar
+  - Recuentos de la vida
+  - Romance
+portada: megami-no-manga/v01
 sinopsis: |
   ¡Vivir juntos con una novia mayor traviesa es muy emocionante!
 
@@ -25,14 +25,14 @@ sinopsis: |
 
   Una comedia de amor ligeramente traviesa y pura sobre dos personas que no pueden contener su amor mutuo, ¡viviendo sus emocionantes días!
 descargas:
-  - grupo: "Megami no Manga"
+  - grupo: Megami no Manga
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-03-03"
         creditos:
-          traductor: "Sukuna"
-          grupo: "Megami no Manga"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Sukuna
+          grupo: Megami no Manga & Legends no Fansub
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/1zwymbkv4c3wh2h/Sweet_Cohabitation_Romcom_-_V01_%255BMegami_no_Manga%255D.epub/file
 ---
