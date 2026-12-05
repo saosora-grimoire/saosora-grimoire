@@ -21,7 +21,6 @@ descargas:
         estado: publicado
         fechaActualizacion: "2026-06-28"
         creditos:
-          grupo: Kevin Alain
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/o8flrfffhoashu9/Libro_La_Fo%25CC%2581rmula_del_E%25CC%2581xito_-_CCCOOLD_%255BKevin_Alain%255D.epub/file
 ---
