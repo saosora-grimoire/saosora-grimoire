@@ -1,6 +1,6 @@
 ---
-title: Mushoku Tensei - La Última en Dejar el Nido
-description: Lee Mushoku Tensei - La Última en Dejar el Nido WN en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
+title: Mushoku Tensei - La Última en Dejar el Nido WN
+description: Lee Mushoku Tensei - La Última en Dejar el Nido en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "051"
 nombreJapones: Mushoku Tensei - La Última en Dejar el Nido
 nombreIngles: "Mushoku Tensei: The Last One to Leave the Nest"
