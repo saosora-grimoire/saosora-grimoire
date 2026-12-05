@@ -13,7 +13,7 @@ generos:
   - Fantasía
   - Recuentos de la vida
   - Romance
-portada: domen-translations/v01
+portada: gambarimasu-translations/v01
 sinopsis: |
   Yoshida, que trabajaba para una empresa negra, murió en un accidente.
 
@@ -27,7 +27,7 @@ sinopsis: |
 
   Siendo un aventurero, o la tercera generación de dueños de posadas, comienza la segunda vida de Yoshida con una hermana menor que no quiere trabajar.
 descargas:
-  - grupo: Domen Translations
+  - grupo: Gambarimasu Translations
     volumenes:
       - numero: 1
         variante: Cap. 01–21
