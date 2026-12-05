@@ -150,4 +150,11 @@ descargas:
           grupo: Kurosaki-Vizard Translation
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/srwl04vh2dvj8bz/Dungeon_ni_Deai_wo_Motomeru_no_wa_Machigatteiru_Darou_ka_-_V15_%255BK-VT%255D.epub/file
+      - numero: 16
+        estado: publicado
+        fechaActualizacion: "2026-02-10"
+        creditos:
+          traductor: Kurosaki-Vizard
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/150496792
 ---
