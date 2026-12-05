@@ -29,7 +29,6 @@ descargas:
         fechaActualizacion: "2024-12-30"
         creditos:
           traductor: Ricardo Pichardo de la Rosa
-          grupo: ininaP
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/l3xufk65k63qvwh/Fanfare_for_Frieren_%255BPanini%255D.epub/file
 ---
