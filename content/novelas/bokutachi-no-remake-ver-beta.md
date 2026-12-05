@@ -39,7 +39,6 @@ descargas:
         fechaActualizacion: "2025-03-23"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/nd1585nn59fv4xr/Remake_Our_Life%2521_Ver._%25CE%25B2_-_V01_%255BTurret_Translations%255D.epub/file
       - numero: 2
@@ -47,7 +46,6 @@ descargas:
         fechaActualizacion: "2025-03-23"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/13ua2me0fc6cixl/Remake_Our_Life%2521_Ver._%25CE%25B2_-_V02_%255BTurret_Translations%255D.epub/file
       - numero: 3
@@ -55,7 +53,6 @@ descargas:
         fechaActualizacion: "2025-03-23"
         creditos:
           traductor: Frizcop
-          grupo: Turret Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/h4ml5sq6wn8znfu/Remake_Our_Life%2521_Ver._%25CE%25B2_-_V03_%255BTurret_Translations%255D.epub/file
 ---
