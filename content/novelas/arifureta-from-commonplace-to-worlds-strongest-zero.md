@@ -47,26 +47,26 @@ descargas:
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        mediafire: "#"
+        patreon: https://www.patreon.com/posts/123191307
       - numero: 3
         estado: publicado
         fechaActualizacion: "2026-03-04"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        mediafire: "#"
+        patreon: https://www.patreon.com/posts/123191432
       - numero: 4
         estado: publicado
         fechaActualizacion: "2026-03-04"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        mediafire: "#"
+        patreon: https://www.patreon.com/posts/123191530
       - numero: 5
         estado: publicado
         fechaActualizacion: "2026-03-18"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        mediafire: "#"
+        patreon: https://www.patreon.com/posts/153380785
 ---
