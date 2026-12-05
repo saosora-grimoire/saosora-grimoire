@@ -29,7 +29,6 @@ descargas:
         fechaActualizacion: "2026-05-08"
         creditos:
           traductor: Vaelthor
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/vwx4nxqsv2g75y8/Ezuke_Gyaru_-_V01_%255BDomen_Translations%255D.epub/file
 ---
