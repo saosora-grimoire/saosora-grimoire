@@ -30,7 +30,6 @@ descargas:
         fechaActualizacion: "2025-03-19"
         creditos:
           traductor: Skillerz115
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/grt39gz75qhw0ck/Ashita_Kimi_Ga_Shinu_Koto_Wo_-_Volumen_%25C3%259Anico_%255BDomen_Translations%255D.epub/file
 ---
