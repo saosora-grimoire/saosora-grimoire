@@ -31,7 +31,6 @@ descargas:
         fechaActualizacion: "2026-03-04"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/4okdjkerddiv61a/Hikikomori_no_Ore_ga_Kawaii_Guild_Master_-_V01_%255BDomen_Translations%255D.epub/file
       - numero: 2
@@ -39,7 +38,6 @@ descargas:
         fechaActualizacion: "2026-03-04"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/w9ntyi13o17wr2w/Hikikomori_no_Ore_ga_Kawaii_Guild_Master_-_V02_%255BDomen_Translations%255D.epub/file
 ---
