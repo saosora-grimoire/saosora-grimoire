@@ -56,7 +56,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/1luptvyougsn4hu/Mushoku_Tensei_-_Old_Dragon%25E2%2580%2599s_Tale_%255BCHJ%255D_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: SHJ · SPA
         orden: 1.2
@@ -66,7 +66,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/akvmruoks8d9g4o/Mushoku_Tensei_-_Old_Dragon%25E2%2580%2599s_Tale_%255BSHJ%255D_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: JH · ENG
         orden: 1.8
@@ -76,7 +76,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/do78xh78frt2kco/Mushoku_Tensei_-_Old_Dragon%25E2%2580%2599s_Tale_%255BJH%255D_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: NJH · ENG
         orden: 1.9
@@ -86,5 +86,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/d7pv5x6g036rova/Mushoku_Tensei_-_Old_Dragon%25E2%2580%2599s_Tale_%255BNJH%255D_%255BLucius_Seneca%255D.epub/file
 ---
