@@ -49,7 +49,6 @@ descargas:
         fechaActualizacion: "2025-07-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 2
@@ -57,7 +56,6 @@ descargas:
         fechaActualizacion: "2026-05-07"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
 ---
