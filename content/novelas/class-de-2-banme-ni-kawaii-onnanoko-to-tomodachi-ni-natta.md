@@ -39,7 +39,6 @@ descargas:
         fechaActualizacion: "2026-06-24"
         creditos:
           traductor: Mayu
-          grupo: Tamashi’s Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/9byp5xtjsbxkyez/Kurasu_de_Nibanme_ni_Kawaii_Onna_no_Ko_to_Tomodachi_ni_Natta_-_V04_%255BTamashi%25E2%2580%2599s_Project%255D.epub/file
 ---
