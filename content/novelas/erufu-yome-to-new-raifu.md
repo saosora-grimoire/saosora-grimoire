@@ -29,7 +29,6 @@ descargas:
         fechaActualizacion: "2026-01-25"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/mx96xfcq2mp1mik/Erufu_Yome_to_New_Raifu%2521_-_Volumen_%25C3%25BAnico_%255BDomen_Translations%255D.epub/file
 ---
