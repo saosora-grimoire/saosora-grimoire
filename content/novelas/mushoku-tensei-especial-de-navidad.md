@@ -50,7 +50,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/lntp8m677q8hl8e/Mushoku_Tensei_-_Especial_de_Navidad_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: ENG
         orden: 1.5
@@ -60,5 +60,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/vmf2tic60wrnwdl/Mushoku_Tensei_-_Christmas_Special_%255BLucius_Seneca%255D.epub/file
 ---
