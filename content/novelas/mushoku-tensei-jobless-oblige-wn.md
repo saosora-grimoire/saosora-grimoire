@@ -1,5 +1,5 @@
 ---
-title: Mushoku Tensei - Jobless Oblige
+title: Mushoku Tensei - Jobless Oblige WN
 description: Lee Mushoku Tensei - Jobless Oblige en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "050"
 nombreJapones: Mushoku Tensei - Jobless Oblige
