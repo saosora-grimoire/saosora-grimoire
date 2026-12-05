@@ -1,5 +1,5 @@
 ---
-title: Mushoku Tensei - El Capítulo Perdido
+title: Mushoku Tensei - El Capítulo Perdido WN
 description: Lee Mushoku Tensei - El Capítulo Perdido en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "049"
 nombreJapones: Mushoku Tensei - El Capítulo Perdido
