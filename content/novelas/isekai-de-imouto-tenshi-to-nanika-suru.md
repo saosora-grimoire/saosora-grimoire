@@ -32,7 +32,7 @@ descargas:
       - numero: 1
         variante: Cap. 01–21
         estado: publicado
-        fechaActualizacion: "2024-10-15"
+        fechaActualizacion: "2026-12-04"
         creditos:
           traductor: Mark
           maquetador: Saosora
