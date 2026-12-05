@@ -35,7 +35,6 @@ descargas:
         fechaActualizacion: "2024-10-15"
         creditos:
           traductor: Mark
-          grupo: Domen Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/y084dwtnx2cdr8b/Isekai_de_Imouto_Tenshi_to_Nanika_Suru_-_Cap_01%257E21_%255BDomen_Translations%255D.epub/file
 ---
