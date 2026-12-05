@@ -34,7 +34,6 @@ descargas:
         fechaActualizacion: "2025-02-25"
         creditos:
           traductor: Sukuna
-          grupo: Megami no Manga
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/31irc6kqfxcaxy9/Fushisha_no_Deshi_-_V02_%255BMegami_no_Manga%255D.epub/file
       - numero: 3
@@ -42,7 +41,6 @@ descargas:
         fechaActualizacion: "2025-04-15"
         creditos:
           traductor: Sukuna
-          grupo: Megami no Manga
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/ieu3r9m5qfk36kv/Fushisha_no_Deshi_-_V03_%255BMegami_no_Manga%255D.epub/file
       - numero: 4
@@ -50,7 +48,6 @@ descargas:
         fechaActualizacion: "2025-05-06"
         creditos:
           traductor: Sukuna
-          grupo: Megami no Manga
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/f79jt20mcxaqcdd/Fushisha_no_Deshi_-_V04_%255BMegami_no_Manga%255D.epub/file
 ---
