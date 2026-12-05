@@ -1,5 +1,5 @@
 ---
-title: Isekai de Imouto Tenshi to Nanika Suru
+title: Isekai de Imouto Tenshi to Nanika Suru WN
 description: Lee Isekai de Imouto Tenshi to Nanika Suru en español. Descarga los volúmenes traducidos de esta novela web de aventura, comedia y fantasía. Maquetación de calidad por Saosora.
 id: "029"
 nombreJapones: Isekai de Imouto Tenshi to Nanika Suru
