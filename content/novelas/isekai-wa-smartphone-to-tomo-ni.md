@@ -106,33 +106,68 @@ descargas:
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/142653865?collection=1393310
+        patreon: https://www.patreon.com/posts/142653865
       - numero: 12
         estado: publicado
         fechaActualizacion: "2025-11-30"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/144768231?collection=1393310
+        patreon: https://www.patreon.com/posts/144768231
       - numero: 13
         estado: publicado
         fechaActualizacion: "2026-03-01"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/146616201?collection=1393310
+        patreon: https://www.patreon.com/posts/146616201
       - numero: 14
         estado: publicado
         fechaActualizacion: "2026-03-01"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/150415465?collection=1393310
+        patreon: https://www.patreon.com/posts/150415465
       - numero: 15
         estado: publicado
         fechaActualizacion: "2026-03-01"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/150570784?collection=1393310
+        patreon: https://www.patreon.com/posts/150570784
+      - numero: 16
+        estado: publicado
+        fechaActualizacion: "2026-03-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/152059663
+      - numero: 17
+        estado: publicado
+        fechaActualizacion: "2026-12-05"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/152395095?collection=1393310
+      - numero: 18
+        estado: publicado
+        fechaActualizacion: "2026-12-05"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/152907261
+      - numero: 19
+        estado: publicado
+        fechaActualizacion: "2026-12-05"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/152946832
+      - numero: 20
+        estado: publicado
+        fechaActualizacion: "2026-12-05"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/152947503
 ---
