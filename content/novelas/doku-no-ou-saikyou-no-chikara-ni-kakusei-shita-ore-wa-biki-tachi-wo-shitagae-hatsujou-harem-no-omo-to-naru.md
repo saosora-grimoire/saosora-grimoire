@@ -30,7 +30,6 @@ descargas:
         fechaActualizacion: "2025-03-03"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/igprssn9let8199/Doku_no_Ou_-_V01_%255BDomen_Translations%255D.epub/file
       - numero: 2
@@ -38,7 +37,6 @@ descargas:
         fechaActualizacion: "2025-05-06"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/z9cohs5eahga8pz/Doku_no_Ou_-_V02_%255BDomen_Translations%255D.epub/file
 ---
