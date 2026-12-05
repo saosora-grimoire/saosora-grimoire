@@ -1,6 +1,6 @@
 ---
-title: Mushoku Tensei - Paul Gaiden
-description: Lee Mushoku Tensei - Paul Gaiden en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
+title: Mushoku Tensei - Paul Gaiden VN
+description: Lee Mushoku Tensei - Paul Gaiden en español. Descarga los volúmenes traducidos de esta novela visual de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "055"
 nombreJapones: Mushoku Tensei - Paul Gaiden
 nombreIngles: "Mushoku Tensei: Paul Gaiden"
