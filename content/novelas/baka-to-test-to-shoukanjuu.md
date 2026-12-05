@@ -30,7 +30,6 @@ descargas:
         fechaActualizacion: "2024-12-08"
         creditos:
           traductor: Ferindrad
-          grupo: Traducciones Ferindrad
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/ru3j7c6uhlln730/Baka_to_Test_to_Shoukanjuu_-_V01_%255BFerindrad%255D.epub/file
       - numero: 2
@@ -38,7 +37,6 @@ descargas:
         fechaActualizacion: "2025-01-21"
         creditos:
           traductor: Ferindrad
-          grupo: Traducciones Ferindrad
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/wjj45yvjnzrpmhs/Baka_to_Test_to_Shoukanjuu_-_V02_%255BFerindrad%255D.epub/file
       - numero: 3
@@ -46,7 +44,6 @@ descargas:
         fechaActualizacion: "2025-04-13"
         creditos:
           traductor: Ferindrad
-          grupo: Traducciones Ferindrad
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/i8nmi4f1lxm7pfd/Baka_to_Test_to_Shoukanjuu_-_V03_%255BFerindrad%255D.epub/file
       - numero: 3.5
@@ -54,7 +51,6 @@ descargas:
         fechaActualizacion: "2025-04-13"
         creditos:
           traductor: Ferindrad
-          grupo: Traducciones Ferindrad
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/j4m3f12rb899bgj/Baka_to_Test_to_Shoukanjuu_-_V03.5_%255BFerindrad%255D.epub/file
 ---
