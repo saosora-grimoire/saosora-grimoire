@@ -33,7 +33,6 @@ descargas:
         fechaActualizacion: "2025-09-26"
         creditos:
           traductor: Dante
-          grupo: HiroLsn TLs
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/oprn69l2mu356ah/Isekai_wa_Smartphone_to_Tomo_ni_-_V01_%255BHiroLsn_TLs%255D.epub/file
       - numero: 2
@@ -41,7 +40,6 @@ descargas:
         fechaActualizacion: "2025-09-26"
         creditos:
           traductor: Dante
-          grupo: HiroLsn TLs
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/gpzoandwwuf811s/Isekai_wa_Smartphone_to_Tomo_ni_-_V02_%255BHiroLsn_TLs%255D.epub/file
   - grupo: True Flames Project
@@ -51,7 +49,6 @@ descargas:
         fechaActualizacion: "2025-09-26"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/Saosora/posts/isekai-wa-to-ni-139866387?collection=1478572
       - numero: 4
@@ -59,7 +56,6 @@ descargas:
         fechaActualizacion: "2025-09-27"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/139931950
       - numero: 5
@@ -67,7 +63,6 @@ descargas:
         fechaActualizacion: "2025-09-27"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/140101800
       - numero: 6
@@ -75,7 +70,6 @@ descargas:
         fechaActualizacion: "2025-10-10"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/140933265
       - numero: 7
@@ -83,7 +77,6 @@ descargas:
         fechaActualizacion: "2025-10-11"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/141003739
       - numero: 8
@@ -91,7 +84,6 @@ descargas:
         fechaActualizacion: "2025-10-26"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/142257140
       - numero: 9
@@ -99,7 +91,6 @@ descargas:
         fechaActualizacion: "2025-10-30"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/142449908
       - numero: 10
@@ -107,7 +98,41 @@ descargas:
         fechaActualizacion: "2025-11-01"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/142590199
+      - numero: 11
+        estado: publicado
+        fechaActualizacion: "2025-11-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/142653865?collection=1393310
+      - numero: 12
+        estado: publicado
+        fechaActualizacion: "2025-11-30"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/144768231?collection=1393310
+      - numero: 13
+        estado: publicado
+        fechaActualizacion: "2026-03-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/146616201?collection=1393310
+      - numero: 14
+        estado: publicado
+        fechaActualizacion: "2026-03-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/150415465?collection=1393310
+      - numero: 15
+        estado: publicado
+        fechaActualizacion: "2026-03-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/150570784?collection=1393310
 ---
