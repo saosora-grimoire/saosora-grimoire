@@ -45,9 +45,8 @@ descargas:
         fechaActualizacion: "2025-08-19"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/jmdajvv6lpy17b5/Mushoku_Tensei_-_Behind_the_Scenes_-_Volumen_%25C3%259Anico_SPA_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: ENG
         orden: 1.5
@@ -56,7 +55,6 @@ descargas:
         fechaActualizacion: "2025-08-19"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/n3dh8177qyhgt50/Mushoku_Tensei_-_Behind_the_Scenes_-_Unique_Volume_ENG_%255BLucius_Seneca%255D.epub/file
 ---
