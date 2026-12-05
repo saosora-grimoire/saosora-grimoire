@@ -31,7 +31,6 @@ descargas:
         fechaActualizacion: "2025-05-24"
         creditos:
           traductor: Raruk Berg
-          grupo: El Reino Hechicero
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/sbunn45dlimdy1j/Blade_%2526_B%2Ast%2Ard_-_V01_%255BReino_Hechicero%255D.epub/file
 ---
