@@ -47,7 +47,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/1094ulw87cri8xu/Mushoku_Tensei_%25E2%2580%2593_Redundancy_-_V01_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: Color
         orden: 1.02
@@ -57,7 +57,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/owk6y2qgu05untn/Mushoku_Tensei_%25E2%2580%2593_Redundancy_-_V01_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 2
         variante: B&N
         orden: 2.01
@@ -67,7 +67,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/3ckbdrecjkh7sjw/Mushoku_Tensei_%25E2%2580%2593_Redundancy_-_V02_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 2
         variante: Color
         orden: 2.02
@@ -77,7 +77,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/qipparpes4gir3w/Mushoku_Tensei_%25E2%2580%2593_Redundancy_-_V02_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 3
         variante: B&N
         orden: 3.01
@@ -87,7 +87,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/wyabjggcmpwmsgf/Mushoku_Tensei_%25E2%2580%2593_Redundancy_-_V03_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 3
         variante: Color
         orden: 3.02
@@ -97,5 +97,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/2ixtq7a7yvxfirk/Mushoku_Tensei_%25E2%2580%2593_Redundancy_-_V03_Color_%255BLucius_Seneca%255D.epub/file
 ---
