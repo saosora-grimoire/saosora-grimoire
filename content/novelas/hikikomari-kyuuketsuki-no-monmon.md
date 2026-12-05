@@ -27,7 +27,6 @@ descargas:
         fechaActualizacion: "2025-02-23"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/dym83thy1g4j9uf/Hikikomari_Kyuuketsuki_no_Monmon_-_V07_%255BDomen_Translations%255D.epub/file
       - numero: 8
@@ -35,7 +34,6 @@ descargas:
         fechaActualizacion: "2025-02-23"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/kj7vone01k3lx52/Hikikomari_Kyuuketsuki_no_Monmon_-_V08_%255BDomen_Translations%255D.epub/file
 ---
