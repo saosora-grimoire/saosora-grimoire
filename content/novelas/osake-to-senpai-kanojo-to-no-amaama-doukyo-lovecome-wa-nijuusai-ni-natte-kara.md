@@ -29,7 +29,7 @@ descargas:
     volumenes:
       - numero: 1
         estado: publicado
-        fechaActualizacion: "2026-03-03"
+        fechaActualizacion: "2026-12-05"
         creditos:
           traductor: Sukuna
           grupo: Megami no Manga & Legends no Fansub
