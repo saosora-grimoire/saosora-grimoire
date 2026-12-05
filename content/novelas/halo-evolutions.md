@@ -30,7 +30,6 @@ descargas:
         fechaActualizacion: "2025-09-08"
         creditos:
           traductor: Administrador, Birkoft77
-          grupo: Ancuh
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/vlefxmpa9k8x82l/Halo_Evolutions_-_V01_%255BAncuh%255D.epub/file
 ---
