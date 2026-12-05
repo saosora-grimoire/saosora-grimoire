@@ -34,7 +34,6 @@ descargas:
         fechaActualizacion: "2025-02-23"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/pevfxmz0qzxd9sf/Gyakuten_Sekai_de_Yomekiokure_S_Rank_Onna_Bouken-sha_ni_Semarareteimasu_-_V01_%255BDomen_Translations%255D.epub/file
       - numero: 2
@@ -42,7 +41,6 @@ descargas:
         fechaActualizacion: "2025-02-23"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/n5x4b7ytqaqofnb/Gyakuten_Sekai_de_Yomekiokure_S_Rank_Onna_Bouken-sha_ni_Semarareteimasu_-_V02_%255BDomen_Translations%255D.epub/file
       - numero: 3
@@ -50,7 +48,6 @@ descargas:
         fechaActualizacion: "2025-02-23"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/myif9gwqjmnmb7m/Gyakuten_Sekai_de_Yomekiokure_S_Rank_Onna_Bouken-sha_ni_Semarareteimasu_-_V03_%255BDomen_Translations%255D.epub/file
 ---
