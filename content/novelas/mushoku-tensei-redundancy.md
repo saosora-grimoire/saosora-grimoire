@@ -46,7 +46,6 @@ descargas:
         fechaActualizacion: "2024-11-09"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 1
@@ -57,7 +56,6 @@ descargas:
         fechaActualizacion: "2024-11-09"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 2
@@ -68,7 +66,6 @@ descargas:
         fechaActualizacion: "2026-03-03"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 2
@@ -79,7 +76,6 @@ descargas:
         fechaActualizacion: "2026-03-03"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 3
@@ -90,7 +86,6 @@ descargas:
         fechaActualizacion: "2025-10-30"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
       - numero: 3
@@ -101,7 +96,6 @@ descargas:
         fechaActualizacion: "2025-10-30"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
         mediafire: "#"
 ---
