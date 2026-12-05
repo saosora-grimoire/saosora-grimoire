@@ -50,7 +50,7 @@ descargas:
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/Saosora/posts/isekai-wa-to-ni-139866387?collection=1478572
+        patreon: https://www.patreon.com/posts/139866387
       - numero: 4
         estado: publicado
         fechaActualizacion: "2025-09-27"
