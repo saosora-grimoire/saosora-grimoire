@@ -1,5 +1,5 @@
 ---
-title: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes
+title: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes WN
 description: Lee Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "059"
 nombreJapones: Mushoku Tensei - Subyugacion del Rey de los Dragones Reyes
