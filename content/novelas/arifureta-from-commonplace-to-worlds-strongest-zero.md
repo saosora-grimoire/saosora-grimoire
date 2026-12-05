@@ -39,4 +39,34 @@ descargas:
           traductor: Artyom
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/aap1s3zj29henwh/Arifureta_Zero_-_V01_%255BArtyom%255D.epub/file
+  - grupo: True Flames Project
+    volumenes:
+      - numero: 2
+        estado: publicado
+        fechaActualizacion: "2026-03-04"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        mediafire: "#"
+      - numero: 3
+        estado: publicado
+        fechaActualizacion: "2026-03-04"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        mediafire: "#"
+      - numero: 4
+        estado: publicado
+        fechaActualizacion: "2026-03-04"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        mediafire: "#"
+      - numero: 5
+        estado: publicado
+        fechaActualizacion: "2026-03-18"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        mediafire: "#"
 ---
