@@ -30,7 +30,6 @@ descargas:
         fechaActualizacion: "2025-02-23"
         creditos:
           traductor: Mark
-          grupo: Gambarimasu Translations
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/dadfkl9xbkmt2ob/Kishi_no_Watashi_to_Akuma_no_Torihiki_Yuri_no_Kuchizuke_-_Volumen_%25C3%259Anico_%255BDomen_Translations%255D.epub/file
 ---
