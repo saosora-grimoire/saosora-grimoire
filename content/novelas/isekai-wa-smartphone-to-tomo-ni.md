@@ -170,4 +170,11 @@ descargas:
           traductor: Jaden
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/152948231
+      - numero: 19
+        estado: publicado
+        fechaActualizacion: "2026-03-12"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/152946832
 ---
