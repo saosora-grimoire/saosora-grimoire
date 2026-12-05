@@ -1,21 +1,21 @@
 ---
-title: "Re:Monster ~Shisatsu Kara Hajimaru Kaibutsu Tensei-ki~"
-description: "Lee Re:Monster ~Shisatsu Kara Hajimaru Kaibutsu Tensei-ki~ en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Re:Monster ~Shisatsu Kara Hajimaru Kaibutsu Tensei-ki~
+description: Lee Re:Monster ~Shisatsu Kara Hajimaru Kaibutsu Tensei-ki~ en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "069"
-nombreJapones: "Re:Monster ~Shisatsu Kara Hajimaru Kaibutsu Tensei-ki~"
-nombreIngles: "Re:Monster ～Monster reincarnation chronicle starting after being stabbed to death～"
-autor: "Kanekiru Kogitsune"
-ilustrador: "Yamada"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Re:Monster ~Shisatsu Kara Hajimaru Kaibutsu Tensei-ki~
+nombreIngles: Re:Monster ～Monster reincarnation chronicle starting after being stabbed to death～
+autor: Kanekiru Kogitsune
+ilustrador: Yamada
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "Romance"
-portada: "shadow-translations/v01"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Fantasía
+  - Romance
+portada: shadow-translations/v01
 sinopsis: |
   Apuñalado por un acosador y dado por muerto, Gobrou despertó para descubrir que había renacido como la más débil de las criaturas: un simple goblin.
 
@@ -25,14 +25,13 @@ sinopsis: |
 
   Con subordinados capaces y aliados leales a su lado, su feroz ascenso está a punto de comenzar: una saga de supervivencia bañada en sangre, llena de rebelión, evolución y caos monstruoso.
 descargas:
-  - grupo: "Shadow Translations"
+  - grupo: Shadow Translations
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-03-13"
         creditos:
-          traductor: "Shadow"
-          grupo: "Shadow Translations"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Shadow
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/mqm6elkafc7mfue/Re-Monster_-_V01_%255BShadow_Translations%255D.epub/file
 ---
