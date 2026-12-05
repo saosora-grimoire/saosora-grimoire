@@ -3,7 +3,7 @@ title: Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte 
 description: Lee Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, erótico y escolar. Maquetación de calidad por Saosora.
 id: "084"
 nombreJapones: Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara
-nombreIngles: ""
+nombreIngles: Sweet Cohabitation Romcom with My Senior Girlfriend and Alcohol Starts at Twenty
 autor: Kobaya J
 ilustrador: Monoto
 demografia: Seinen (Maduro, Adultos)
