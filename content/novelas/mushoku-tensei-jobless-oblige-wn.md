@@ -52,7 +52,7 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/5d0n8ouzhe4cu2f/Mushoku_Tensei_-_Jobless_Oblige_SPA_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: ENG
         orden: 1.5
@@ -62,5 +62,5 @@ descargas:
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/g4w7di3wxpm09pz/Mushoku_Tensei_-_Jobless_Oblige_ENG_%255BLucius_Seneca%255D.epub/file
 ---
