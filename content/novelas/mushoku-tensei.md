@@ -45,9 +45,8 @@ descargas:
         fechaActualizacion: "2026-11-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/ypcynff8zfylmxh/Mushoku_Tensei_-_V01_Extendido_%255BCHJ%255D_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: CHJ · Color
         orden: 1.12
@@ -56,9 +55,8 @@ descargas:
         fechaActualizacion: "2026-11-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/gtaaundl51jlzgi/Mushoku_Tensei_-_V01_Extendido_%255BCHJ%255D_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: SHJ · B&N
         orden: 1.21
@@ -67,9 +65,8 @@ descargas:
         fechaActualizacion: "2026-11-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/iklhm70sg3508pj/Mushoku_Tensei_-_V01_Extendido_%255BSHJ%255D_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 1
         variante: SHJ · Color
         orden: 1.22
@@ -78,9 +75,8 @@ descargas:
         fechaActualizacion: "2026-11-22"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/omco9d5vypceiwh/Mushoku_Tensei_-_V01_Extendido_%255BSHJ%255D_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 12
         variante: Parte 2 · SPA
         orden: 12.1
@@ -89,9 +85,8 @@ descargas:
         fechaActualizacion: "2026-03-03"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/6z9ioaztlm195mz/Mushoku_Tensei_-_Volumen_12_%255BParte_2%255D_SPA_%255BLucius_Seneca%255D.epub/file
       - numero: 12
         variante: Parte 2 · ENG
         orden: 12.2
@@ -100,9 +95,8 @@ descargas:
         fechaActualizacion: "2026-03-03"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/83ykr4c786tjq57/Mushoku_Tensei_-_Volume_12_%255BPart_2%255D_ENG_%255BLucius_Seneca%255D.epub/file
       - numero: 24
         variante: B&N
         orden: 24.01
@@ -111,9 +105,8 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/j5fr394axhn87qf/Mushoku_Tensei_-_Volumen_24_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 24
         variante: Color
         orden: 24.02
@@ -122,9 +115,8 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/rqtibmcm1k7uk99/Mushoku_Tensei_-_Volumen_24_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 25
         variante: B&N
         orden: 25.01
@@ -133,9 +125,8 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/pfm6k3k7ucjcunk/Mushoku_Tensei_-_Volumen_25_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 25
         variante: Color
         orden: 25.02
@@ -144,9 +135,8 @@ descargas:
         fechaActualizacion: "2026-01-21"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/oc2p8u00yg6kx5a/Mushoku_Tensei_-_Volumen_25_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 26
         variante: B&N
         orden: 26.01
@@ -155,9 +145,8 @@ descargas:
         fechaActualizacion: "2025-08-29"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/ibjkhxuxybng6jp/Mushoku_Tensei_-_Volumen_26_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 26
         variante: Color
         orden: 26.02
@@ -166,7 +155,6 @@ descargas:
         fechaActualizacion: "2025-11-23"
         creditos:
           traductor: Lucius Seneca
-          grupo: Traducciones Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/p8lbt1c3mvbwuxd/Mushoku_Tensei_-_Volumen_26_Color_%255BLucius_Seneca%255D.epub/file
 ---
