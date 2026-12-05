@@ -34,4 +34,13 @@ descargas:
           grupo: Reset no Fansub
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/q11f96xekusrt5v/Majo_to_Youhei_-_V01_%255BLegend_no_Fansub%255D.epub/file
+  - grupo: Utopic Project
+    volumenes:
+      - numero: 2
+        estado: publicado
+        fechaActualizacion: "2026-03-03"
+        creditos:
+          traductor: RKB7
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/133659472?collection=1478572
 ---
