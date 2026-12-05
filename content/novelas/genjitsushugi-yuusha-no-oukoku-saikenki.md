@@ -31,7 +31,6 @@ descargas:
         fechaActualizacion: "2024-08-25"
         creditos:
           traductor: Ralevon
-          grupo: Ralevon
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/w2bbf3x2zhb6ohg/Genjitsushugi_Yuusha_no_Oukoku_Saikenki_-_V01_%255BRalevon%255D.epub/file
 ---
