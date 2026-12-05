@@ -37,7 +37,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/958mcamylh1flmt/Arifureta_-_V01_%255BTrue_Flames_Project%255D.epub/file
       - numero: 2
@@ -45,7 +44,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/obn4yi84swq6frk/Arifureta_-_V02_%255BTrue_Flames_Project%255D.epub/file
       - numero: 3
@@ -53,7 +51,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/dspijmjuy4kgzp7/Arifureta_-_V03_%255BTrue_Flames_Project%255D.epub/file
       - numero: 4
@@ -61,7 +58,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/rlfcefo0kw0njai/Arifureta_-_V04_%255BTrue_Flames_Project%255D.epub/file
       - numero: 5
@@ -69,7 +65,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/4eteabu3p3wkip6/Arifureta_-_V05_%255BTrue_Flames_Project%255D.epub/file
       - numero: 6
@@ -77,7 +72,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/rjdgf9owmt4f7y5/Arifureta_-_V06_%255BTrue_Flames_Project%255D.epub/file
       - numero: 7
@@ -85,7 +79,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/nj96oskzfqqhepc/Arifureta_-_V07_%255BTrue_Flames_Project%255D.epub/file
       - numero: 8
@@ -93,7 +86,6 @@ descargas:
         fechaActualizacion: "2025-01-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/tveeoj9n1ipp07c/Arifureta_-_V08_%255BTrue_Flames_Project%255D.epub/file
       - numero: 9
@@ -101,7 +93,6 @@ descargas:
         fechaActualizacion: "2025-01-24"
         creditos:
           traductor: Jaden
-          grupo: True Flames Project
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/7gl0gpogt0w3kiu/Arifureta_-_V09_%255BTrue_Flames_Project%255D.epub/file
   - grupo: Bell Traducciones
@@ -111,7 +102,6 @@ descargas:
         fechaActualizacion: "2026-03-19"
         creditos:
           traductor: Dierch
-          grupo: Bell Traducciones
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/joy1uhd9dmezizn/Arifureta_-_V14_%255BBell_Traducciones%255D.epub/file
 ---
