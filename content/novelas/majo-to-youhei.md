@@ -42,5 +42,5 @@ descargas:
         creditos:
           traductor: RKB7
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/133659472?collection=1478572
+        patreon: https://www.patreon.com/posts/133659472
 ---
