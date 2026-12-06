@@ -80,4 +80,11 @@ descargas:
           traductor: Light Novels, Manga and more
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/zjrquk1q4avwr4t/Mahouka_Koukou_no_Rettousei_-_Vol_07_%255BLight_Novels%252C_Manga_and_more%255D.epub/file
+      - numero: 8
+        estado: publicado
+        fechaActualizacion: "2026-03-04"
+        creditos:
+          traductor: Light Novels, Manga and more
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/152327610
 ---
