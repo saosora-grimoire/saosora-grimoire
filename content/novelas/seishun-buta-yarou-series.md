@@ -37,14 +37,16 @@ descargas:
         patreon: https://www.patreon.com/posts/127993995
       - numero: 2
         estado: publicado
-        fechaActualizacion: "2026-12-06"
+        fechaActualizacion: "2025-05-09"
         creditos:
+          traductor: Victor, Eri, Zarapeach123, C4-B7, Chris, Larcenal
           maquetador: Saosora
-        mediafire: "#"
+        patreon: https://www.patreon.com/posts/128543897
       - numero: 3
         estado: publicado
-        fechaActualizacion: "2026-12-06"
+        fechaActualizacion: "2025-05-10"
         creditos:
+          traductor: Victor, Skyler, Eri, C4-B7, Zarapeach123, Herokirim
           maquetador: Saosora
-        mediafire: "#"
+        patreon: https://www.patreon.com/posts/128679026
 ---
