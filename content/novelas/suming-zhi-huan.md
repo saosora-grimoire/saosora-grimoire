@@ -2,7 +2,7 @@
 title: Lord of the Misteries 2
 description: "Lee Lord of the Misteries 2: Circle of Inevitability en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y drama. Maquetación de calidad por Saosora."
 id: "039"
-nombreJapones: Sùmìng zhī huán
+nombreChino: Sùmìng zhī huán
 nombreIngles: "Lord of the Misteries 2: Circle of Inevitability"
 autor: Cuttlefish That Loves Diving
 ilustrador: ""

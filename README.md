@@ -20,7 +20,7 @@ Sitio web oficial de **Saosora Grimoire** ([saosoragrimoire.com](https://saosora
 ## Qué incluye la web
 
 - **Portada (`/`):** presenta los lanzamientos más recientes, las obras destacadas según las visitas de los últimos días y un vídeo de muestra del proceso de maquetación.
-- **Catálogo (`/novelas/`):** reúne las novelas ligeras publicadas con buscador por título (incluido japonés e inglés), filtros combinados por demografía, géneros, estado (`Finalizada`), contenido `+18` y disponibilidad (`Descarga libre` / `Patreon`), ordenamiento y fichas individuales con sinopsis, obras relacionadas y descarga por volumen y grupo traductor (vía MediaFire o Patreon).
+- **Catálogo (`/novelas/`):** reúne las novelas ligeras publicadas con buscador por título (incluido idioma original e inglés), filtros combinados por demografía, géneros, estado (`Finalizada`), contenido `+18` y disponibilidad (`Descarga libre` / `Patreon`), ordenamiento y fichas individuales con sinopsis, obras relacionadas y descarga por volumen y grupo traductor (vía MediaFire o Patreon).
 - **Ranking (`/ranking/`):** muestra las novelas más vistas del sitio en ventanas de 7, 21 y 30 días.
 - **Comisiones (`/comisiones/`):** detalla el servicio de maquetación de PDF a ePub 3.0 con planes según extensión, plazos y condiciones.
 - **Donaciones (`/donaciones/`):** reúne las vías de apoyo mediante PayPal y suscripción en Patreon, junto con el historial público de donaciones.

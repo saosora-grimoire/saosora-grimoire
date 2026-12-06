@@ -4,6 +4,8 @@ description: ""
 draft: true
 id: "000"
 nombreJapones: ""
+# nombreCoreano: ""                 # Opcional: usar en lugar de nombreJapones para novelas coreanas
+# nombreChino: ""                   # Opcional: usar en lugar de nombreJapones para novelas chinas
 nombreIngles: ""
 autor: ""
 ilustrador: ""

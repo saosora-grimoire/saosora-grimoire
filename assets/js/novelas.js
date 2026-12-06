@@ -73,6 +73,8 @@
       const searchParts = [
         normalizeSearchText(item.title),
         normalizeSearchText(item.nombreJapones),
+        normalizeSearchText(item.nombreCoreano),
+        normalizeSearchText(item.nombreChino),
         normalizeSearchText(item.nombreIngles),
       ].filter(Boolean);
 

@@ -358,16 +358,34 @@
       </div>
       {{- end -}}
 
-      {{- $hasAltNames := or (ne (strings.TrimSpace (.Params.nombreJapones | default "")) "") (ne (strings.TrimSpace (.Params.nombreIngles | default "")) "") -}}
+      {{- $nombreJapones := strings.TrimSpace (.Params.nombreJapones | default "") -}}
+      {{- $nombreCoreano := strings.TrimSpace (.Params.nombreCoreano | default "") -}}
+      {{- $nombreChino := strings.TrimSpace (.Params.nombreChino | default "") -}}
+      {{- $nombreIngles := strings.TrimSpace (.Params.nombreIngles | default "") -}}
+      {{- $hasAltNames := or (ne $nombreJapones "") (ne $nombreCoreano "") (ne $nombreChino "") (ne $nombreIngles "") -}}
       {{- if $hasAltNames -}}
-        {{- with .Params.nombreJapones -}}
+        {{- with $nombreJapones -}}
       <div class="detailItem">
         <dt class="detailLabel">Nombre en japonés</dt>
         <dd class="detailValue" lang="ja-Latn">{{ . }}</dd>
       </div>
         {{- end -}}
 
-        {{- with .Params.nombreIngles -}}
+        {{- with $nombreCoreano -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Nombre en coreano</dt>
+        <dd class="detailValue" lang="ko-Latn">{{ . }}</dd>
+      </div>
+        {{- end -}}
+
+        {{- with $nombreChino -}}
+      <div class="detailItem">
+        <dt class="detailLabel">Nombre en chino</dt>
+        <dd class="detailValue" lang="zh-Latn">{{ . }}</dd>
+      </div>
+        {{- end -}}
+
+        {{- with $nombreIngles -}}
       <div class="detailItem">
         <dt class="detailLabel">Nombre en inglés</dt>
         <dd class="detailValue" lang="en">{{ . }}</dd>

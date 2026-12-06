@@ -2,7 +2,7 @@
 title: Omniscient Reader’s Viewpoint WN
 description: Lee Omniscient Reader’s Viewpoint en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y ciencia ficción. Maquetación de calidad por Saosora.
 id: "103"
-nombreJapones: Omniscient Reader’s Viewpoint
+nombreCoreano: Omniscient Reader’s Viewpoint
 nombreIngles: Omniscient Reader’s Viewpoint
 autor: singNsong
 ilustrador: BlackBox

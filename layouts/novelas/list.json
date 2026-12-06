@@ -6,6 +6,8 @@
     "transitionName" .transitionName
     "title" .title
     "nombreJapones" .nombreJapones
+    "nombreCoreano" .nombreCoreano
+    "nombreChino" .nombreChino
     "nombreIngles" .nombreIngles
     "autor" .autor
     "demografia" .demografia
