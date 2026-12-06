@@ -1,4 +1,10 @@
 @layer components {
+  :root {
+    --colorPatreon: light-dark(#c6202f, #ff7a85);
+    --colorPatreonSoft: light-dark(rgb(255 66 77 / 0.11), rgb(255 92 102 / 0.16));
+    --colorPatreonBorder: light-dark(rgb(198 32 47 / 0.32), rgb(255 122 133 / 0.38));
+  }
+
   .homePage {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -386,6 +392,30 @@
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: 0.01em;
+  }
+
+  .releasePatreonBadge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-block: 0.0625rem;
+    padding-inline: 0.4375rem;
+    border-radius: var(--radiusFull);
+    background-color: var(--colorPatreonSoft);
+    border: 1px solid var(--colorPatreonBorder);
+    color: var(--colorPatreon);
+    font-family: var(--fontMono);
+    font-size: var(--textXs);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+  }
+
+  .releasePatreonIcon {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    flex: none;
   }
 
   .releaseTitle {
@@ -1011,6 +1041,7 @@
     .pendingBadge,
     .volumeBadge,
     .releaseVariantBadge,
+    .releasePatreonBadge,
     .releaseCard.isPending,
     .releaseCardLink,
     .novelCardLink,
@@ -1041,6 +1072,7 @@
       color: ButtonText;
     }
 
+    .releasePatreonBadge,
     .novelFinishedBadge,
     .novelAdultBadge {
       background-color: Canvas;

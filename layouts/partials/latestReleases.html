@@ -64,6 +64,9 @@
           {{- end -}}
         {{- end -}}
 
+        {{- $patreonUrl := strings.TrimSpace (.patreon | default "") -}}
+        {{- $isPatreon := and (ne $patreonUrl "") (ne $patreonUrl "#") -}}
+
         {{- $releaseItem := dict
           "novelTitle" $novelTitle
           "novelSortTitle" (lower $novelTitle)
@@ -72,6 +75,7 @@
           "scanGroup" $scanGroup
           "contenidoAdulto" $isAdult
           "finalizada" $isFinished
+          "isPatreon" $isPatreon
           "coverPath" $coverPath
           "volumeLabel" $volumeLabel
           "variantBadge" $variantBadge

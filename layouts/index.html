@@ -83,7 +83,7 @@
     <p class="heroEyebrow">Maquetador de ePub</p>
     <h1 class="heroTitle">{{ site.Title }}</h1>
     <p class="heroDescription textSecondary">
-      Novelas ligeras maquetadas al formato ePub por mi. Ediciones cuidadas y
+      Novelas ligeras maquetadas al formato ePub por mí. Ediciones cuidadas y
       listas para leer en cualquier lector electrónico.
     </p>
     <dl class="heroStats glassSurface">
@@ -185,8 +185,16 @@
             </dl>
             {{- end }}
 
-            {{- if or .finalizada .contenidoAdulto }}
+            {{- if or .finalizada .contenidoAdulto .isPatreon }}
             <div class="novelCardBadges">
+              {{- if .isPatreon -}}
+              <span class="releasePatreonBadge">
+                <svg class="releasePatreonIcon" width="12" height="12" aria-hidden="true">
+                  <use href="{{ $mainSprite }}#iconSocialPatreon"></use>
+                </svg>
+                <span>Patreon</span>
+              </span>
+              {{- end -}}
               {{- if .finalizada -}}
               <span class="novelFinishedBadge">Finalizada</span>
               {{- end -}}
