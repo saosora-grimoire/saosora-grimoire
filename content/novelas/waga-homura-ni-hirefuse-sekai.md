@@ -1,22 +1,22 @@
 ---
-title: "Waga Homura ni Hirefuse Sekai"
-description: "Lee Waga Homura ni Hirefuse Sekai en español. Descarga los volúmenes traducidos de esta novela ligera de aventura, ciencia ficción y comedia. Maquetación de calidad por Saosora."
+title: Waga Homura ni Hirefuse Sekai
+description: Lee Waga Homura ni Hirefuse Sekai en español. Descarga los volúmenes traducidos de esta novela ligera de aventura, ciencia ficción y comedia. Maquetación de calidad por Saosora.
 id: "097"
-nombreJapones: "Waga Homura ni Hirefuse Sekai"
-nombreIngles: "The World Bows Down Before My Flames"
-autor: "Hiyoko Sumeragi"
-ilustrador: "Mika Picazo, Mocha"
-demografia: "Shounen (Juvenil, Chicos)"
+nombreJapones: Waga Homura ni Hirefuse Sekai
+nombreIngles: The World Bows Down Before My Flames
+autor: Hiyoko Sumeragi
+ilustrador: Mika Picazo, Mocha
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Aventura"
-  - "Ciencia ficción"
-  - "Comedia"
-  - "Drama"
-  - "Fantasía"
-  - "Misterio"
-  - "Psicológico"
-  - "Sobrenatural"
-portada: "onigiri-novels/v01"
+  - Aventura
+  - Ciencia ficción
+  - Comedia
+  - Drama
+  - Fantasía
+  - Misterio
+  - Psicológico
+  - Sobrenatural
+portada: onigiri-novels/v01
 sinopsis: |
   Homura quiere prender fuego a algo, a lo que sea, ¡y por fin tiene su oportunidad cuando la convocan a otro mundo tan desesperado que le pide ayuda!
 
@@ -24,14 +24,13 @@ sinopsis: |
 
   Pero, ¿qué pasará cuando estas cinco chicas extravagantes se dejen llevar? ¿Realmente salvarán al mundo, o las llamas de la justicia de Homura terminarán quemándolo todo?
 descargas:
-  - grupo: "Onigiri Novels"
+  - grupo: Onigiri Novels
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-08-26"
         creditos:
-          traductor: "Onigiri"
-          grupo: "Onigiri Novels"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Onigiri
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/qj9fgum6v1uq4zp/Homuseka_-_V01_%255BOnigiri_Novels%255D.epub/file
 ---
