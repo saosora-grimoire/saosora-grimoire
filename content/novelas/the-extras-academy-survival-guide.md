@@ -2,7 +2,7 @@
 title: The Extra’s Academy Survival Guide
 description: Lee The Extra’s Academy Survival Guide en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y drama. Maquetación de calidad por Saosora.
 id: "087"
-nombreCoreano: The Extra’s Academy Survival Guide
+nombreCoreano: Akademieseo Sal-anamgi
 nombreIngles: The Extra’s Academy Survival Guide
 autor: KORITA
 ilustrador: ""
