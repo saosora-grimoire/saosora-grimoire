@@ -77,4 +77,25 @@ descargas:
           traductor: Onigiri
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/m7k4cizfibn6bg1/Slime_Taoshite_300_Nen_-_V15_%255BOnigiri_Novels%255D.epub/file
+      - numero: 16
+        estado: no publicado
+        fechaActualizacion: "2026-10-20"
+        creditos:
+          traductor: Onigiri
+          maquetador: Saosora
+        mediafire: "#"
+      - numero: 17
+        estado: no publicado
+        fechaActualizacion: "2026-11-14"
+        creditos:
+          traductor: Onigiri
+          maquetador: Saosora
+        mediafire: "#"
+      - numero: 18
+        estado: no publicado
+        fechaActualizacion: "2026-11-22"
+        creditos:
+          traductor: Onigiri
+          maquetador: Saosora
+        mediafire: "#"
 ---
