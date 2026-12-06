@@ -184,6 +184,19 @@
               {{- end }}
             </dl>
             {{- end }}
+
+            {{- if or .finalizada .contenidoAdulto }}
+            <div class="novelCardBadges">
+              {{- if .finalizada -}}
+              <span class="novelFinishedBadge">Finalizada</span>
+              {{- end -}}
+              {{- if .contenidoAdulto -}}
+              <span class="novelAdultBadge">
+                +18<span class="visuallyHidden"> (Contenido adulto)</span>
+              </span>
+              {{- end -}}
+            </div>
+            {{- end }}
           </div>
         </a>
       </article>

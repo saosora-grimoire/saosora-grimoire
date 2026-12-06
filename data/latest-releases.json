@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "novelId": "105",
+      "groupSlug": "shadow-translations",
+      "numero": "1",
+      "variante": "",
+      "commitDate": "2026-12-06"
+    },
+    {
+      "novelId": "107",
+      "groupSlug": "strange-translations",
+      "numero": "4",
+      "variante": "",
+      "commitDate": "2026-12-05"
+    }
+  ]
+}

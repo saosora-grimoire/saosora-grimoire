@@ -1,11 +1,15 @@
 {{- $coversBase := strings.TrimRight "/" (site.Params.coversBaseURL | default "") -}}
 {{- $releases := slice -}}
+{{- $releasesByKey := dict -}}
 
 {{- range .RegularPages -}}
   {{- $novelTitle := .Title -}}
   {{- $novelUrl := .RelPermalink -}}
   {{- $author := strings.TrimSpace (.Params.autor | default "") -}}
   {{- $isTranslation := not (eq (.Params.sinTraduccion | default false) true) -}}
+  {{- $isAdult := eq (.Params.contenidoAdulto | default false) true -}}
+  {{- $novelStatus := lower (strings.TrimSpace (.Params.estado | default "")) -}}
+  {{- $isFinished := eq $novelStatus "finalizado" -}}
   {{- $rawId := printf "%v" (.Params.id | default "") -}}
   {{- $idClean := strings.TrimLeft "0" $rawId -}}
   {{- $novelId := cond (eq $rawId "") "" (cond (eq $idClean "") "000" (printf "%03d" (int $idClean))) -}}
@@ -60,27 +64,56 @@
           {{- end -}}
         {{- end -}}
 
-        {{- $releases = $releases | append (dict
+        {{- $releaseItem := dict
           "novelTitle" $novelTitle
           "novelSortTitle" (lower $novelTitle)
           "novelUrl" $novelUrl
           "author" $author
           "scanGroup" $scanGroup
+          "contenidoAdulto" $isAdult
+          "finalizada" $isFinished
           "coverPath" $coverPath
           "volumeLabel" $volumeLabel
           "variantBadge" $variantBadge
           "volSortKey" $volSortKey
           "isoDate" $isoDate
           "formattedDate" $formattedDate
-        ) -}}
+        -}}
+        {{- $releases = $releases | append $releaseItem -}}
+        {{- $releaseKey := printf "%s|%s|%s|%s" $novelId $groupSlug $numStr (strings.TrimSpace (.variante | default (.etiqueta | default ""))) -}}
+        {{- $releasesByKey = merge $releasesByKey (dict $releaseKey $releaseItem) -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 
-{{- $sortedReleases := sort $releases "novelSortTitle" "asc" -}}
-{{- $sortedReleases = sort $sortedReleases "volSortKey" "asc" -}}
-{{- $sortedReleases = sort $sortedReleases "isoDate" "desc" -}}
+{{- $gitReleases := slice -}}
+{{- with index hugo.Data "latest-releases" -}}
+  {{- range (.items | default (slice)) -}}
+    {{- $commitDate := strings.TrimSpace (.commitDate | default "") -}}
+    {{- $lookupKey := printf "%s|%s|%s|%s" (.novelId | default "") (.groupSlug | default "") (.numero | default "") (.variante | default "") -}}
+    {{- with index $releasesByKey $lookupKey -}}
+      {{- $item := . -}}
+      {{- if ne $commitDate "" -}}
+        {{- $parsedCommitTime := time.AsTime $commitDate -}}
+        {{- $item = merge $item (dict
+          "isoDate" ($parsedCommitTime.Format "2006-01-02")
+          "formattedDate" ($parsedCommitTime | time.Format ":date_medium")
+        ) -}}
+      {{- end -}}
+      {{- $gitReleases = $gitReleases | append $item -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sortedReleases := slice -}}
+{{- if gt (len $gitReleases) 0 -}}
+  {{- $sortedReleases = $gitReleases -}}
+{{- else -}}
+  {{- $sortedReleases = sort $releases "novelSortTitle" "asc" -}}
+  {{- $sortedReleases = sort $sortedReleases "volSortKey" "asc" -}}
+  {{- $sortedReleases = sort $sortedReleases "isoDate" "desc" -}}
+{{- end -}}
 
 {{- return (dict
   "coversBaseURL" $coversBase
