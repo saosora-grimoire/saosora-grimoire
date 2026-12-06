@@ -3,18 +3,18 @@ title: "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e: 2-Nensei-hen"
 description: "Lee Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e: 2-Nensei-hen en español. Descarga los volúmenes traducidos de esta novela ligera de comedia, drama y escolar. Maquetación de calidad por Saosora."
 id: "010"
 nombreJapones: "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e: 2-Nensei-hen"
-nombreIngles: "Classroom of the Elite 2nd Year"
-autor: "Shougo Kinugasa"
-ilustrador: "Shunsaku Tomose"
-demografia: "Seinen (Maduro, Adultos)"
+nombreIngles: Classroom of the Elite 2nd Year
+autor: Shougo Kinugasa
+ilustrador: Shunsaku Tomose
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Comedia"
-  - "Drama"
-  - "Escolar"
-  - "Psicológico"
-  - "Recuentos de la vida"
-  - "Romance"
-portada: "reversi-blog/v11"
+  - Comedia
+  - Drama
+  - Escolar
+  - Psicológico
+  - Recuentos de la vida
+  - Romance
+portada: reversi-blog/v11
 sinopsis: |
   Estoy en la edad en la que… no, estoy un poco interesado en Hajime Hashimoto. ¿Amor?
 
@@ -26,14 +26,13 @@ sinopsis: |
 
   ¡Además del acercamiento repentino de Hashimoto a Ayanokoji, cada clase también comienza a moverse hacia el final de año escolar!
 descargas:
-  - grupo: "Reversi Blog"
+  - grupo: Reversi Blog
     volumenes:
       - numero: 11
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-08-25"
         creditos:
-          traductor: "RonyAndre"
-          grupo: "Reversi Blog"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: RonyAndre
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/pjet7txxs8k4q0z/Classroom_of_the_Elite_2nd_Year_-_V11_%255BReversi%255D.epub/file
 ---
