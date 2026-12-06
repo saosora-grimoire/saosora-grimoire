@@ -77,9 +77,13 @@ function parseDescargas(frontMatter) {
   let inCreditos = false;
   let currentGroup = null;
   let currentVolume = null;
+  let groupIndex = -1;
 
   const flushVolume = () => {
     if (!currentVolume || !currentGroup) return;
+    const groupName = String(currentGroup.grupo || "")
+      .trim()
+      .toLowerCase();
     const groupSlug = (
       currentGroup.slugGrupo || slugifyGroup(currentGroup.grupo)
     ).replace(/^\/+|\/+$/g, "");
@@ -102,7 +106,10 @@ function parseDescargas(frontMatter) {
 
     volumes.push({
       key: `${groupSlug}|${numero}|${variante}`,
+      nameKey: `${groupName}|${numero}|${variante}`,
+      indexKey: `${groupIndex}|${numero}|${variante}`,
       groupSlug,
+      groupName,
       numero,
       variante,
       estado,
@@ -135,6 +142,7 @@ function parseDescargas(frontMatter) {
       flushVolume();
       inVolumenes = false;
       inCreditos = false;
+      groupIndex += 1;
       currentGroup = { grupo: "", slugGrupo: "" };
       currentGroup[groupStart[1]] = stripQuotes(groupStart[2]);
       continue;
@@ -267,17 +275,24 @@ function findLatestReleases() {
       const prevVolumes = prevRaw
         ? parseDescargas(extractFrontMatter(prevRaw))
         : [];
-      const prevMap = new Map(prevVolumes.map((v) => [v.key, v]));
+      const prevByKey = new Map(prevVolumes.map((v) => [v.key, v]));
+      const prevByNameKey = new Map(prevVolumes.map((v) => [v.nameKey, v]));
+      const prevByIndexKey = new Map(prevVolumes.map((v) => [v.indexKey, v]));
 
       const currVolumes = parseDescargas(currFm);
       for (const vol of currVolumes) {
         const fullKey = `${novelId}|${vol.key}`;
-        if (seenKeys.has(fullKey)) continue;
+        const nameSeenKey = `${novelId}|${vol.nameKey}`;
+        if (seenKeys.has(fullKey) || seenKeys.has(nameSeenKey)) continue;
 
-        const prevVol = prevMap.get(vol.key);
+        const prevVol =
+          prevByKey.get(vol.key) ||
+          prevByNameKey.get(vol.nameKey) ||
+          prevByIndexKey.get(vol.indexKey);
         if (wasVolumeAffected(prevVol, vol)) {
           commitMatches.push({
             fullKey,
+            nameSeenKey,
             novelId,
             groupSlug: vol.groupSlug,
             numero: vol.numero,
@@ -298,8 +313,9 @@ function findLatestReleases() {
     });
 
     for (const match of commitMatches) {
-      if (seenKeys.has(match.fullKey)) continue;
+      if (seenKeys.has(match.fullKey) || seenKeys.has(match.nameSeenKey)) continue;
       seenKeys.add(match.fullKey);
+      seenKeys.add(match.nameSeenKey);
       results.push({
         novelId: match.novelId,
         groupSlug: match.groupSlug,

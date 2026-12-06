@@ -12,6 +12,8 @@
     "generos" .generos
     "contenidoAdulto" .contenidoAdulto
     "finalizada" .finalizada
+    "tienePatreon" .tienePatreon
+    "tieneDescargaLibre" .tieneDescargaLibre
     "coverPath" .coverPath
     "url" .url
     "totalVolumenes" .totalVolumenes

@@ -183,6 +183,26 @@
       </fieldset>
       {{- end -}}
 
+      {{- if or $catalog.hasFreeDownloadContent $catalog.hasPatreonContent -}}
+      <fieldset class="filterGroup">
+        <legend class="filterGroupLegend">Disponibilidad</legend>
+        <div class="filterOptions">
+          {{- if $catalog.hasFreeDownloadContent -}}
+          <label class="filterChip">
+            <input class="filterCheckbox" type="checkbox" name="disponibilidad" value="descargaLibre" />
+            <span class="filterChipLabel">Descarga libre</span>
+          </label>
+          {{- end -}}
+          {{- if $catalog.hasPatreonContent -}}
+          <label class="filterChip">
+            <input class="filterCheckbox" type="checkbox" name="disponibilidad" value="patreon" />
+            <span class="filterChipLabel">Patreon</span>
+          </label>
+          {{- end -}}
+        </div>
+      </fieldset>
+      {{- end -}}
+
       <div class="filterPanelFooter">
         <button
           type="button"

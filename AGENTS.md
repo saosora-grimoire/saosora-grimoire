@@ -44,6 +44,7 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── privacidad/_index.md    # Sección de política de privacidad
 │   └── ranking/_index.md       # Sección del ranking
 ├── data/
+│   ├── latest-releases.json    # Últimos 2 lanzamientos detectados desde el historial de Git
 │   └── ranking.json            # Estadísticas de visitas (7, 21 y 30 días) generadas desde Cloudflare RUM
 ├── layouts/
 │   ├── _default/baseof.html    # Plantilla base común a todas las páginas
@@ -56,7 +57,8 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── ranking/list.html       # Vista de ranking con datos embebidos en JSON
 │   └── index.html              # Portada principal
 ├── scripts/
-│   └── fetch-ranking.js        # Consulta GraphQL a Cloudflare Analytics y genera data/ranking.json
+│   ├── fetch-ranking.js        # Consulta GraphQL a Cloudflare Analytics y genera data/ranking.json
+│   └── latest-releases.js      # Analiza el historial de Git y genera data/latest-releases.json
 └── static/
     ├── fonts/                  # Fuentes WOFF2 autoalojadas (Inter Variable y Geist Mono Variable)
     ├── robots.txt
@@ -83,7 +85,7 @@ Las plantillas hijas disponen de cuatro bloques:
 - **Estilos y JS comunes:** `assets/css/main.css` y `assets/js/main.js` (`defer`) se compilan con `minify | fingerprint` en `baseof.html`. Cada vista inyecta únicamente su propio `<vista>.css` y `<vista>.js`.
 - **Partials compartidos con caché (`partialCached`):**
   - `layouts/partials/catalogItems.html`: recorre `content/novelas` una sola vez por build (clave `"novelas-catalog"`) y devuelve `coversBaseURL`, `items` ordenados alfabéticamente, `itemsById`, listas únicas de `demografias` y `generos`, `hasAdultContent`, `hasFinishedContent` y `totalPublishedVolumes`.
-  - `layouts/partials/latestReleases.html`: aplana los volúmenes publicados con `fechaActualizacion` (clave `"latest-releases"`) y los ordena del más reciente al más antiguo.
+  - `layouts/partials/latestReleases.html`: resuelve los 2 últimos lanzamientos desde `data/latest-releases.json` (generado por `scripts/latest-releases.js` desde el historial de Git) con respaldo en `fechaActualizacion` descendente (clave `"latest-releases"`), incluyendo `finalizada` y `contenidoAdulto`.
 
 ### Configuración en `hugo.toml`
 
@@ -141,14 +143,14 @@ Las plantillas hijas disponen de cuatro bloques:
 
 ### G. Portada (`layouts/index.html` + `assets/js/home.js`)
 
-- **Últimos lanzamientos:** muestra los primeros 2 ítems de `latestReleases.html`.
+- **Últimos lanzamientos:** muestra los primeros 2 ítems de `latestReleases.html` junto con sus badges `Finalizada` y `+18` cuando corresponden; `scripts/latest-releases.js` inspecciona `git log` sobre `content/novelas/*.md` para detectar los 2 volúmenes publicados más recientemente afectados (incluyendo pasos de `no publicado` o `patreon` a `mediafire`, ignorando cambios a `slugGrupo` o metadatos fuera de volúmenes) y guarda sus claves y `commitDate` en `data/latest-releases.json`.
 - **Novelas destacadas:** cruza `hugo.Data.ranking.periods.days7` (`views > 0`) contra `itemsById` de `catalogItems.html`; si `data/ranking.json` no existe o hay menos de 3 obras válidas, usa `$featuredFallbackIds` (`slice "047" "076" "085"`).
 - **Fachada de YouTube (`assets/js/home.js`):** en HTML estático `.videoTrigger` es un enlace a `youtu.be`. `home.js` lo convierte progresivamente en `<button>`, inyecta `<link rel="preconnect" href="https://www.youtube-nocookie.com">` en `pointerdown`/`focusin` y al activarse reemplaza la fachada por el `<iframe>` de `youtube-nocookie.com` transfiriendo el foco al reproductor.
 
 ### H. Catálogo (`/novelas/`: `layouts/novelas/list.html` + `list.json` + `assets/js/novelas.js`)
 
 - Hugo renderiza por SSR los primeros `20` ítems (`$pageSize`) de `catalogItems.html` y genera `/novelas/index.json` mediante `layouts/novelas/list.json`.
-- `novelas.js` carga el índice JSON bajo demanda al interactuar con la búsqueda (`title`, `nombreJapones` y `nombreIngles`, normalizando tildes/diacríticos), filtros combinados (`demografia`, `generos` con coincidencia total, `finalizada`, `contenidoAdulto`), ordenamiento (`titleAsc`, `titleDesc`, `recentDesc`, `volumesDesc`) y paginación en cliente.
+- `novelas.js` carga el índice JSON bajo demanda al interactuar con la búsqueda (`title`, `nombreJapones` y `nombreIngles`, normalizando tildes/diacríticos), filtros combinados (`demografia`, `generos` con coincidencia total, `finalizada`, `contenidoAdulto`, y `disponibilidad` intercambiable entre `descargaLibre` y `patreon` según si la obra tiene al menos un volumen publicado de ese tipo), ordenamiento (`titleAsc`, `titleDesc`, `recentDesc`, `volumesDesc`) y paginación en cliente.
 
 ### I. Ranking y Automatización (`.github/workflows/update-ranking.yml` + `scripts/fetch-ranking.js`)
 
@@ -176,12 +178,12 @@ Las plantillas hijas disponen de cuatro bloques:
 
 ## 5. Comandos de Desarrollo y Compilación
 
-- **Servidor local:**
-  ```sh
-  hugo server --gc --minify --cleanDestinationDir
+- **Servidor local (Windows PowerShell, actualizando últimos lanzamientos):**
+  ```powershell
+  node scripts/latest-releases.js; hugo server --gc --minify --cleanDestinationDir
   ```
-- **Compilación de producción:**
-  ```sh
-  hugo --gc --minify --cleanDestinationDir
+- **Compilación de producción (Windows PowerShell, actualizando últimos lanzamientos):**
+  ```powershell
+  node scripts/latest-releases.js; hugo --gc --minify --cleanDestinationDir
   ```
 - `/public/` y `/resources/` están ignorados en `.gitignore`.

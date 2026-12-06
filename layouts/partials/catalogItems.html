@@ -4,6 +4,8 @@
 {{- $genreSet := dict -}}
 {{- $adultCount := 0 -}}
 {{- $finishedCount := 0 -}}
+{{- $patreonCount := 0 -}}
+{{- $freeDownloadCount := 0 -}}
 {{- $totalPublishedVolumes := 0 -}}
 
 {{- range .RegularPages -}}
@@ -35,11 +37,21 @@
 
   {{- $publishedCount := 0 -}}
   {{- $latestDate := "" -}}
+  {{- $hasPatreon := false -}}
+  {{- $hasFreeDownload := false -}}
   {{- range (.Params.descargas | default (slice)) -}}
     {{- range (.volumenes | default (slice)) -}}
       {{- $statusLower := lower (strings.TrimSpace (.estado | default "publicado")) -}}
       {{- if eq $statusLower "publicado" -}}
         {{- $publishedCount = add $publishedCount 1 -}}
+        {{- $patreonUrl := strings.TrimSpace (.patreon | default "") -}}
+        {{- if and (ne $patreonUrl "") (ne $patreonUrl "#") -}}
+          {{- $hasPatreon = true -}}
+        {{- end -}}
+        {{- $mediafireUrl := strings.TrimSpace (.mediafire | default "") -}}
+        {{- if and (ne $mediafireUrl "") (ne $mediafireUrl "#") -}}
+          {{- $hasFreeDownload = true -}}
+        {{- end -}}
         {{- with .fechaActualizacion -}}
           {{- $isoDate := (time.AsTime .).Format "2006-01-02" -}}
           {{- if gt $isoDate $latestDate -}}
@@ -63,6 +75,13 @@
     {{- $finishedCount = add $finishedCount 1 -}}
   {{- end -}}
 
+  {{- if $hasPatreon -}}
+    {{- $patreonCount = add $patreonCount 1 -}}
+  {{- end -}}
+  {{- if $hasFreeDownload -}}
+    {{- $freeDownloadCount = add $freeDownloadCount 1 -}}
+  {{- end -}}
+
   {{- $items = $items | append (dict
     "id" $novelId
     "transitionName" (printf "novelcover-%s" ($novelId | default (.File.ContentBaseName | lower)))
@@ -75,6 +94,8 @@
     "generos" $cleanGenres
     "contenidoAdulto" $isAdult
     "finalizada" $isFinished
+    "tienePatreon" $hasPatreon
+    "tieneDescargaLibre" $hasFreeDownload
     "coverPath" $coverPath
     "url" .RelPermalink
     "totalVolumenes" $publishedCount
@@ -118,5 +139,7 @@
   "generos" $generos
   "hasAdultContent" (gt $adultCount 0)
   "hasFinishedContent" (gt $finishedCount 0)
+  "hasPatreonContent" (gt $patreonCount 0)
+  "hasFreeDownloadContent" (gt $freeDownloadCount 0)
   "totalPublishedVolumes" $totalPublishedVolumes
 ) -}}

@@ -54,6 +54,7 @@
     genres: new Set(),
     onlyFinished: false,
     onlyAdult: false,
+    availability: "",
     sort: sortSelect ? sortSelect.value || "titleAsc" : "titleAsc",
     page: 1,
   };
@@ -85,6 +86,8 @@
         genreSet: new Set(generos),
         finalizada: Boolean(item.finalizada),
         contenidoAdulto: Boolean(item.contenidoAdulto),
+        tienePatreon: Boolean(item.tienePatreon),
+        tieneDescargaLibre: Boolean(item.tieneDescargaLibre),
         coverPath: item.coverPath || "",
         url: item.url || "#",
         totalVolumenes: Number(item.totalVolumenes) || 0,
@@ -310,6 +313,17 @@
         return false;
       }
 
+      if (catalogState.availability === "patreon" && !item.tienePatreon) {
+        return false;
+      }
+
+      if (
+        catalogState.availability === "descargaLibre" &&
+        !item.tieneDescargaLibre
+      ) {
+        return false;
+      }
+
       return true;
     });
 
@@ -373,6 +387,11 @@
     if (catalogState.onlyAdult) {
       tags.push({ type: "contenidoAdulto", value: "Solo +18" });
     }
+    if (catalogState.availability === "descargaLibre") {
+      tags.push({ type: "disponibilidad", value: "Descarga libre" });
+    } else if (catalogState.availability === "patreon") {
+      tags.push({ type: "disponibilidad", value: "Patreon" });
+    }
     for (const demo of catalogState.demographics) {
       tags.push({ type: "demografia", value: demo });
     }
@@ -413,7 +432,8 @@
       catalogState.demographics.size +
       catalogState.genres.size +
       (catalogState.onlyFinished ? 1 : 0) +
-      (catalogState.onlyAdult ? 1 : 0);
+      (catalogState.onlyAdult ? 1 : 0) +
+      (catalogState.availability ? 1 : 0);
 
     if (filterToggleButton) {
       filterToggleButton.classList.toggle("hasActiveFilters", activeCount > 0);
@@ -505,6 +525,8 @@
         checkbox.checked = catalogState.onlyFinished;
       } else if (checkbox.name === "contenidoAdulto") {
         checkbox.checked = catalogState.onlyAdult;
+      } else if (checkbox.name === "disponibilidad") {
+        checkbox.checked = catalogState.availability === checkbox.value;
       }
     }
   }
@@ -514,6 +536,7 @@
     catalogState.genres.clear();
     catalogState.onlyFinished = false;
     catalogState.onlyAdult = false;
+    catalogState.availability = "";
     syncCheckboxesFromState();
     syncFilterUi();
 
@@ -604,6 +627,17 @@
         catalogState.onlyFinished = checkbox.checked;
       } else if (checkbox.name === "contenidoAdulto") {
         catalogState.onlyAdult = checkbox.checked;
+      } else if (checkbox.name === "disponibilidad") {
+        if (checkbox.checked) {
+          catalogState.availability = checkbox.value;
+          for (const other of filterCheckboxes) {
+            if (other.name === "disponibilidad" && other !== checkbox) {
+              other.checked = false;
+            }
+          }
+        } else if (catalogState.availability === checkbox.value) {
+          catalogState.availability = "";
+        }
       }
 
       syncFilterUi();
@@ -632,6 +666,8 @@
         catalogState.onlyFinished = false;
       } else if (filterType === "contenidoAdulto") {
         catalogState.onlyAdult = false;
+      } else if (filterType === "disponibilidad") {
+        catalogState.availability = "";
       }
 
       syncCheckboxesFromState();
