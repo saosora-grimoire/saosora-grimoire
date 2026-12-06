@@ -101,14 +101,35 @@ descargas:
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/120704784?collection=1282290
+        patreon: https://www.patreon.com/posts/120704784
       - numero: 10.5
         estado: publicado
         fechaActualizacion: "2026-01-22"
         creditos:
           traductor: Jaden
           maquetador: Saosora
-        patreon: https://www.patreon.com/posts/121310713?collection=1282290
+        patreon: https://www.patreon.com/posts/121310713
+      - numero: 11
+        estado: publicado
+        fechaActualizacion: "2025-02-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/121310417
+      - numero: 12
+        estado: publicado
+        fechaActualizacion: "2025-02-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/121310528
+      - numero: 13
+        estado: publicado
+        fechaActualizacion: "2025-02-01"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/121310634
   - grupo: Bell Traducciones
     volumenes:
       - numero: 14
