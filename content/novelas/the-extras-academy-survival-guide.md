@@ -1,20 +1,20 @@
 ---
-title: "The Extra’s Academy Survival Guide"
-description: "Lee The Extra’s Academy Survival Guide en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y drama. Maquetación de calidad por Saosora."
+title: The Extra’s Academy Survival Guide
+description: Lee The Extra’s Academy Survival Guide en español. Descarga los volúmenes traducidos de esta novela web de acción, aventura y drama. Maquetación de calidad por Saosora.
 id: "087"
-nombreJapones: "The Extra’s Academy Survival Guide"
-nombreIngles: "The Extra’s Academy Survival Guide"
-autor: "KORITA"
+nombreJapones: The Extra’s Academy Survival Guide
+nombreIngles: The Extra’s Academy Survival Guide
+autor: KORITA
 ilustrador: ""
-demografia: "Shounen (Juvenil, Chicos)"
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Drama"
-  - "Fantasía"
-  - "Escolar"
-  - "Romance"
-portada: "themike-traducciones/v01"
+  - Acción
+  - Aventura
+  - Drama
+  - Fantasía
+  - Escolar
+  - Romance
+portada: themike-traducciones/v01
 sinopsis: |
   He acabado poseyendo a un extra que es un personaje de tercera en mi juego favorito.
 
@@ -24,14 +24,13 @@ sinopsis: |
 
   Sólo quiero graduarme, pero el mundo no me deja.
 descargas:
-  - grupo: "TheMike Traducciones"
+  - grupo: TheMike Traducciones
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-03-08"
         creditos:
-          traductor: "TheMike"
-          grupo: "TheMike Traducciones"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: TheMike
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/q4q8mdmtb8sdeim/The_Extra%25E2%2580%2599s_Academy_Survival_Guide_-_V01_%255BTheMike_Traducciones%255D.epub/file
 ---
