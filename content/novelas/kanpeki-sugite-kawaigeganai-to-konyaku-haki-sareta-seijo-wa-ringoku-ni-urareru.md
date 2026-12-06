@@ -65,4 +65,11 @@ descargas:
           traductor: dulcita228
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/7ev8hfkdkkrbqv9/The_Too-Perfect_Saint_-_V06_%255BOnigiri_Novels%255D.epub/file
+      - numero: 7
+        estado: no publicado
+        fechaActualizacion: "2026-11-22"
+        creditos:
+          traductor: dulcita228
+          maquetador: Saosora
+        mediafire: "#"
 ---
