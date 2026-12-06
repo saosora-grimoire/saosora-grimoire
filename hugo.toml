@@ -2,6 +2,7 @@ baseURL = 'https://saosoragrimoire.com'
 defaultContentLanguage = 'es'
 locale = 'es'
 title = 'Saosora Grimoire'
+enableEmoji = true
 disableKinds = ['taxonomy', 'term']
 
 [params]

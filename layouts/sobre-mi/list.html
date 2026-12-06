@@ -1,0 +1,21 @@
+{{- define "css" -}}
+  {{- $aboutCSS := resources.Get "css/sobre-mi.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $aboutCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "main" -}}
+<div class="containerLayout aboutPage">
+  <header class="aboutHero">
+    <h1 class="aboutTitle">{{ .Title | default "Sobre mí" }}</h1>
+    {{- with .Description }}
+    <p class="aboutDescription textSecondary">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  <article class="aboutCard">
+    <div class="aboutProse">
+      {{ .Content }}
+    </div>
+  </article>
+</div>
+{{- end -}}

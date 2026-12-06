@@ -864,6 +864,13 @@
     font-weight: 500;
   }
 
+  .profileFooter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-block-start: var(--space1);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .videoTrigger:hover {
       background-color: rgb(11 13 17 / 0.24);

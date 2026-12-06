@@ -42,7 +42,8 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── donaciones/_index.md    # Sección de donaciones e historial editable en front matter
 │   ├── novelas/                # Fichas Markdown (YAML) de novelas ligeras y _index.md
 │   ├── privacidad/_index.md    # Sección de política de privacidad
-│   └── ranking/_index.md       # Sección del ranking
+│   ├── ranking/_index.md       # Sección del ranking
+│   └── sobre-mi/_index.md      # Sección Sobre mí con contenido editable en Markdown
 ├── data/
 │   ├── latest-releases.json    # Últimos 2 lanzamientos detectados desde el historial de Git
 │   └── ranking.json            # Estadísticas de visitas (7, 21 y 30 días) generadas desde Cloudflare RUM
@@ -55,6 +56,7 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── novelas/                # single.html, list.html y list.json (índice JSON del catálogo)
 │   ├── privacidad/list.html    # Vista estática de política de privacidad
 │   ├── ranking/list.html       # Vista de ranking con datos embebidos en JSON
+│   ├── sobre-mi/list.html      # Vista estática Sobre mí que renderiza Markdown (.Content)
 │   ├── 404.html                # Página de error 404
 │   └── index.html              # Portada principal
 ├── scripts/
@@ -91,7 +93,7 @@ Las plantillas hijas disponen de cuatro bloques:
 ### Configuración en `hugo.toml`
 
 - `baseURL = 'https://saosoragrimoire.com'` (Cloudflare Pages).
-- `defaultContentLanguage = 'es'`, `locale = 'es'` (no usar `languageCode`, obsoleto en Hugo ≥ 0.158) y `disableKinds = ['taxonomy', 'term']` (el catálogo filtra por campos personalizados sin taxonomías nativas).
+- `defaultContentLanguage = 'es'`, `locale = 'es'` (no usar `languageCode`, obsoleto en Hugo ≥ 0.158), `enableEmoji = true` y `disableKinds = ['taxonomy', 'term']` (el catálogo filtra por campos personalizados sin taxonomías nativas).
 - `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `patreonURL`, `paypalURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2), `contactEmail`.
 
 ---
@@ -180,6 +182,12 @@ Las plantillas hijas disponen de cuatro bloques:
 - Cuando `.Kind` es `"404"`, `layouts/_default/baseof.html` asigna el título `"Página no encontrada | Saosora Grimoire"`, emite `<meta name="robots" content="noindex, nofollow" />` y omite `<link rel="canonical">`.
 - `layouts/404.html` carga `assets/css/404.css`, referencia iconos de `static/img/svg/404.svg` y ejecuta `assets/js/404.js` (`defer`).
 - `404.js` revela `#errorPathCard` mostrando `pathname + search` de forma segura vía `textContent`, y habilita `#errorBackButton` (`window.history.back()`) únicamente cuando `window.history.length > 1` y `document.referrer` pertenece al mismo origen.
+
+### N. Sobre mí (`/sobre-mi/`: `layouts/sobre-mi/list.html`)
+
+- Página estática generada desde `content/sobre-mi/_index.md` con `assets/css/sobre-mi.css`, sin JavaScript específico de vista ni sprites propios.
+- La plantilla fija el único `<h1>` de la página con `.Title` (y `.Description` opcional en cabecera) y renderiza el cuerpo Markdown libre mediante `{{ .Content }}` para facilitar su edición desde un panel de administración (admitiendo subtítulos `h2`–`h6`, negritas, cursivas, enlaces, emojis Unicode y shortcodes vía `enableEmoji = true`, listas, citas, código, tablas e imágenes).
+- Se enlaza desde la navegación principal y el footer (`$navItems` en `baseof.html`) y desde el botón dentro de la tarjeta `Perfil` en `layouts/index.html`.
 
 ---
 

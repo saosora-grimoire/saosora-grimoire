@@ -24,6 +24,7 @@ Sitio web oficial de **Saosora Grimoire** ([saosoragrimoire.com](https://saosora
 - **Ranking (`/ranking/`):** muestra las novelas más vistas del sitio en ventanas de 7, 21 y 30 días.
 - **Comisiones (`/comisiones/`):** detalla el servicio de maquetación de PDF a ePub 3.0 con planes según extensión, plazos y condiciones.
 - **Donaciones (`/donaciones/`):** reúne las vías de apoyo mediante PayPal y suscripción en Patreon, junto con el historial público de donaciones.
+- **Sobre mí (`/sobre-mi/`):** página personal editable en Markdown con presentación, enlaces y detalles sobre el trabajo de maquetación.
 - **Páginas legales (`/dmca/` y `/privacidad/`):** recoge el aviso sobre derechos de autor y retirada de contenido (DMCA) y la política de privacidad transparente sin cookies propias.
 
 ---
