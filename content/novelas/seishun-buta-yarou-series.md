@@ -16,7 +16,7 @@ generos:
   - Psicológico
   - Romance
   - Sobrenatural
-portada: traductions-in-1-2-3/v01
+portada: traductions-in-123/v01
 sinopsis: |
   ¡Lo que no se ve, no existe! Las chicas conejo no habitan en bibliotecas. Al menos, eso dicta el sentido común. Sin embargo, es precisamente allí donde Sakuta se topa con una.
 
@@ -27,6 +27,7 @@ sinopsis: |
   ¿Será este el inicio de un fenómeno que desafía toda lógica?
 descargas:
   - grupo: Traductions in 1,2,3
+    slugGrupo: traductions-in-123
     volumenes:
       - numero: 1
         estado: publicado
