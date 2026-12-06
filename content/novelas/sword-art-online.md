@@ -29,55 +29,48 @@ descargas:
         fechaActualizacion: "2026-11-14"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/7ld88ex85m0qi76/Sword_Art_Online_-_V01_%255BOnigiri_Novels%255D.epub/file
       - numero: 2
         estado: publicado
         fechaActualizacion: "2026-11-14"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/b0pwe1d9y21sd5l/Sword_Art_Online_-_V02_%255BOnigiri_Novels%255D.epub/file
       - numero: 3
         estado: publicado
         fechaActualizacion: "2026-07-11"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/qgfkienmdjsious/Sword_Art_Online_-_V03_%255BOnigiri_Novels%255D.epub/file
       - numero: 4
         estado: publicado
         fechaActualizacion: "2026-07-22"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/dls0p0ng0dnqpk7/Sword_Art_Online_-_V04_%255BOnigiri_Novels%255D.epub/file
       - numero: 5
         estado: publicado
         fechaActualizacion: "2026-11-14"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/udeirds77hhcpvm/Sword_Art_Online_-_V05_%255BOnigiri_Novels%255D.epub/file
       - numero: 6
         estado: publicado
         fechaActualizacion: "2026-11-14"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/n5asvieee290fzl/Sword_Art_Online_-_V06_%255BOnigiri_Novels%255D.epub/file
       - numero: 7
         estado: no publicado
         fechaActualizacion: "2026-11-22"
         creditos:
           traductor: Onigiri
-          grupo: Onigiri Novels
           maquetador: Saosora
         mediafire: "#"
   - grupo: Shinsengumi Translations
@@ -87,7 +80,6 @@ descargas:
         fechaActualizacion: "2024-08-24"
         creditos:
           traductor: McKnight
-          grupo: Shinsengumi Translations
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/7pe2qxk41n6k1io/Sword_Art_Online_-_Vol_27_-_Unital_Ring_VI_%255BShinsengumiT%255D.epub/file
 ---
