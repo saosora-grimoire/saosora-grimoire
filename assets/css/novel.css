@@ -234,6 +234,9 @@
     display: flex;
     align-items: flex-start;
     gap: var(--space3);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    justify-self: center;
     padding: var(--space4) var(--space5);
     border-radius: var(--radiusLg);
     background-color: var(--bgSurface);
@@ -253,6 +256,7 @@
   .novelNoteContent {
     display: grid;
     gap: var(--space2);
+    min-inline-size: 0;
     max-inline-size: var(--proseMax);
     font-size: var(--textSm);
     line-height: var(--leadingNormal);
