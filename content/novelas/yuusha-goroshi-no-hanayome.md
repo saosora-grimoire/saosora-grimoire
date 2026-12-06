@@ -1,20 +1,20 @@
 ---
-title: "Yuusha Goroshi no Hanayome"
-description: "Lee Yuusha Goroshi no Hanayome en español. Descarga los volúmenes traducidos de esta novela ligera de acción, drama y erótico. Maquetación de calidad por Saosora."
+title: Yuusha Goroshi no Hanayome
+description: Lee Yuusha Goroshi no Hanayome en español. Descarga los volúmenes traducidos de esta novela ligera de acción, drama y erótico. Maquetación de calidad por Saosora.
 id: "101"
-nombreJapones: "Yuusha Goroshi no Hanayome"
-nombreIngles: "The Hero's Killer Bride"
-autor: "Aoikou"
-ilustrador: "Enji"
-demografia: "Seinen (Maduro, Adultos)"
+nombreJapones: Yuusha Goroshi no Hanayome
+nombreIngles: The Hero's Killer Bride
+autor: Aoikou
+ilustrador: Enji
+demografia: Seinen (Maduro, Adultos)
 generos:
-  - "Acción"
-  - "Drama"
-  - "Erótico"
-  - "Fantasía"
-  - "LGBTQI+"
-  - "Romance"
-portada: "onigiri-novels/v01"
+  - Acción
+  - Drama
+  - Erótico
+  - Fantasía
+  - LGBTQI+
+  - Romance
+portada: onigiri-novels/v01
 sinopsis: |
   A la luz del día, la Hermana Alicia Snowell es una fiel y devota esposa de los dioses, dedicada a servir a la Santa Iglesia y a sus seguidores. En la sombra, es una de las principales inquisidoras de la Iglesia, encargada de cazar y eliminar a los herejes por todos los medios.
 
@@ -24,30 +24,27 @@ sinopsis: |
 
   Con los restos del ejército demoníaco aún sueltos, ¡Alicia y Cion se enfrentan a una mortal batalla sobrenatural tras otra! ¿A dónde las llevarán los caminos entrelazados de las dos chicas?
 descargas:
-  - grupo: "Onigiri Novels"
+  - grupo: Onigiri Novels
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-12-16"
         creditos:
-          traductor: "Onigiri"
-          grupo: "Onigiri Novels"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Onigiri
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/mxj2ttxzhbmgatp/Yuusha_Goroshi_no_Hanayome_-_V01_%255BOnigiri_Novels%255D.epub/file
       - numero: 2
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-01-22"
         creditos:
-          traductor: "Onigiri"
-          grupo: "Onigiri Novels"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Onigiri
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/iaenx59iyx2mbxj/Yuusha_Goroshi_no_Hanayome_-_V02_%255BOnigiri_Novels%255D.epub/file
       - numero: 3
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2026-01-22"
         creditos:
-          traductor: "Onigiri"
-          grupo: "Onigiri Novels"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Onigiri
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/0488ugbia4pf0g9/Yuusha_Goroshi_no_Hanayome_-_V03_%255BOnigiri_Novels%255D.epub/file
 ---
