@@ -31,10 +31,10 @@ descargas:
   - grupo: Shadow Translations
     volumenes:
       - numero: 1
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-05"
         creditos:
           traductor: Shadow
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/h2mlgwvno40s2ll/Itsuyare_-_V01_%255BShadow_Translations%255D.epub/file
 ---
