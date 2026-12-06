@@ -1,22 +1,22 @@
 ---
-title: "Zero no Tsukaima"
-description: "Lee Zero no Tsukaima en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora."
+title: Zero no Tsukaima
+description: Lee Zero no Tsukaima en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y comedia. Maquetación de calidad por Saosora.
 id: "102"
-nombreJapones: "Zero no Tsukaima"
-nombreIngles: "The Familiar of Zero"
-autor: "Noboru Yamaguchi"
-ilustrador: "Eiji Usatsuka"
-demografia: "Shounen (Juvenil, Chicos)"
+nombreJapones: Zero no Tsukaima
+nombreIngles: The Familiar of Zero
+autor: Noboru Yamaguchi
+ilustrador: Eiji Usatsuka
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Comedia"
-  - "Drama"
-  - "Erótico"
-  - "Escolar"
-  - "Fantasía"
-  - "Romance"
-portada: "indexzero/v01"
+  - Acción
+  - Aventura
+  - Comedia
+  - Drama
+  - Erótico
+  - Escolar
+  - Fantasía
+  - Romance
+portada: indexzero/v01
 sinopsis: |
   “¿Quién eres?”
 
@@ -30,30 +30,27 @@ sinopsis: |
 
   Y así comienza la vida cómica de Hiraga Saito como ‘El Familiar de Zero’.
 descargas:
-  - grupo: "IndexZero"
+  - grupo: IndexZero
     volumenes:
       - numero: 1
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2024-10-06"
         creditos:
-          traductor: "Kamijou Jon, KarlosC"
-          grupo: "IndexZero"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Kamijou Jon, KarlosC
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/lmiadfv1sdrqadc/Zero_no_Tsukaima_-_V01_%255BIndexZero%255D.epub/file
       - numero: 2
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-01-10"
         creditos:
-          traductor: "Kamijou Jon, Ryuuzaki, KarlosC"
-          grupo: "IndexZero"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Kamijou Jon, Ryuuzaki, KarlosC
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/da9tf41gpkbsc5i/Zero_no_Tsukaima_-_V02_%255BIndexZero%255D.epub/file
       - numero: 3
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-04-03"
         creditos:
-          traductor: "Kamijou Jon"
-          grupo: "IndexZero"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Kamijou Jon
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/9o3bdf5ixu9wpvw/Zero_no_Tsukaima_-_V03_%255BIndexZero%255D.epub/file
 ---
