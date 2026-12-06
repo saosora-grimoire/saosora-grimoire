@@ -1,6 +1,8 @@
 {{- $lang := site.Language.Lang | default "es" -}}
-{{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
-{{- $metaDescription := or .Description .Summary site.Params.description -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $rawTitle := cond $is404 "Página no encontrada" .Title -}}
+{{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" $rawTitle site.Title) -}}
+{{- $metaDescription := cond $is404 "La página solicitada no existe o cambió de dirección dentro de Saosora Grimoire." (or .Description .Summary site.Params.description) -}}
 {{- $ogImage := .Params.image | default "img/icon/og.png" -}}
 {{- $ogImageURL := $ogImage | absURL -}}
 {{- $svgSprite := "img/svg/main.svg" | relURL -}}
@@ -37,8 +39,10 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}" />
     <meta name="author" content="{{ site.Params.author | default "Saosora" }}" />
-    <meta name="robots" content="{{ if .Params.noindex }}noindex, nofollow{{ else }}index, follow{{ end }}" />
+    <meta name="robots" content="{{ if or .Params.noindex $is404 }}noindex, nofollow{{ else }}index, follow{{ end }}" />
+    {{- if not $is404 }}
     <link rel="canonical" href="{{ .Permalink }}" />
+    {{- end }}
 
     <!-- Open Graph -->
     <meta property="og:title" content="{{ $pageTitle }}" />

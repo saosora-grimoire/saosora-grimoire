@@ -1,0 +1,282 @@
+@layer components {
+  .errorPage {
+    container: errorPage / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(var(--space6), 8dvb, var(--space9)) var(--space5);
+  }
+
+  .errorHero {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space4);
+    max-inline-size: var(--containerNarrow);
+    inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  .errorEyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block: var(--space1);
+    padding-inline: var(--space3);
+    border-radius: var(--radiusFull);
+    background-color: var(--colorAccentSoft);
+    border: 1px solid var(--colorAccentBorder);
+    color: var(--colorAccent);
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  .errorCode {
+    font-family: var(--fontMono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .errorTitle {
+    font-size: clamp(2rem, 1.55rem + 2vw, 3.125rem);
+    font-weight: 700;
+    line-height: var(--leadingTight);
+    letter-spacing: var(--trackingDisplay);
+    color: var(--textPrimary);
+    text-wrap: balance;
+  }
+
+  .errorDescription {
+    max-inline-size: var(--proseMax);
+    font-size: clamp(var(--textBase), 0.95rem + 0.35vw, var(--textLg));
+    line-height: var(--leadingRelaxed);
+    text-wrap: pretty;
+  }
+
+  /* Cápsula de ruta solicitada en cristal líquido */
+  .errorPathCard {
+    display: grid;
+    justify-items: center;
+    gap: var(--space2);
+    max-inline-size: 100%;
+    margin-block-start: var(--space1);
+    padding-block: var(--space3);
+    padding-inline: var(--space4);
+    border-radius: var(--radiusLg);
+  }
+
+  .errorPathLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+    color: var(--textTertiary);
+  }
+
+  .errorPathIcon {
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
+    color: var(--colorAccent);
+    flex: none;
+  }
+
+  .errorPathValue {
+    max-inline-size: min(100%, 48ch);
+    font-family: var(--fontMono);
+    font-size: var(--textSm);
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+    overflow-wrap: anywhere;
+  }
+
+  /* Botones de salida */
+  .errorActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space3);
+    inline-size: 100%;
+    margin-block-start: var(--space2);
+  }
+
+  .errorButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space2);
+    padding-inline: var(--space5);
+    border-radius: var(--radiusFull);
+    font-size: var(--textSm);
+    font-weight: 600;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    transition:
+      background-color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      color var(--durationFast) var(--easeOut),
+      box-shadow var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  .errorButtonPrimary {
+    background-color: var(--colorAccent);
+    color: var(--colorOnAccent);
+    box-shadow: var(--shadowXs);
+  }
+
+  .errorButtonPrimary:active {
+    background-color: var(--colorAccentActive);
+  }
+
+  .errorButtonSecondary {
+    background-color: var(--bgSurface);
+    color: var(--textPrimary);
+    border: 1px solid var(--borderDefault);
+    box-shadow: var(--shadowXs);
+  }
+
+  .errorButtonSecondary:active {
+    background-color: var(--bgActive);
+  }
+
+  .errorButtonSubtle {
+    background-color: transparent;
+    color: var(--textSecondary);
+    border: 1px solid var(--borderSubtle);
+  }
+
+  .errorButtonSubtle:active {
+    background-color: var(--bgActive);
+    color: var(--textPrimary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .errorButtonPrimary:hover {
+      background-color: var(--colorAccentHover);
+      box-shadow: var(--shadowSm);
+    }
+
+    .errorButtonSecondary:hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderStrong);
+      box-shadow: var(--shadowSm);
+    }
+
+    .errorButtonSubtle:hover {
+      background-color: var(--bgHover);
+      border-color: var(--borderDefault);
+      color: var(--textPrimary);
+    }
+  }
+
+  .errorButtonIcon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+    pointer-events: none;
+  }
+
+  @container errorPage (inline-size < 28rem) {
+    .errorButton {
+      inline-size: 100%;
+    }
+  }
+
+  /* Accesos secundarios del sitio */
+  .errorQuickNav {
+    display: grid;
+    justify-items: center;
+    gap: var(--space3);
+    inline-size: 100%;
+    margin-block-start: var(--space4);
+    padding-block-start: var(--space5);
+    border-block-start: 1px solid var(--borderSubtle);
+  }
+
+  .errorQuickLabel {
+    font-size: var(--textXs);
+    font-weight: 600;
+    letter-spacing: var(--trackingLabel);
+    text-transform: uppercase;
+  }
+
+  .errorQuickList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space2);
+  }
+
+  .errorQuickLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.25rem;
+    padding-block: var(--space1);
+    padding-inline: var(--space4);
+    border-radius: var(--radiusFull);
+    background-color: var(--bgSurface);
+    border: 1px solid var(--borderSubtle);
+    color: var(--textSecondary);
+    font-size: var(--textSm);
+    font-weight: 500;
+    letter-spacing: var(--trackingUi);
+    text-decoration: none;
+    transition:
+      color var(--durationFast) var(--easeOut),
+      border-color var(--durationFast) var(--easeOut),
+      background-color var(--durationFast) var(--easeOut),
+      transform var(--durationPress) var(--easeOut);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .errorQuickLink:hover {
+      color: var(--colorAccent);
+      border-color: var(--colorAccentBorder);
+      background-color: var(--colorAccentSoft);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .errorQuickLink {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @supports (corner-shape: squircle) {
+    .errorPathCard {
+      corner-shape: squircle;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .errorButton,
+    .errorQuickLink {
+      transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .errorEyebrow,
+    .errorPathCard,
+    .errorButton,
+    .errorQuickLink {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .errorButtonPrimary {
+      background-color: ButtonFace;
+      color: ButtonText;
+    }
+  }
+}

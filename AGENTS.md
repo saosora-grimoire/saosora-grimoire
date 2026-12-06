@@ -55,6 +55,7 @@ Las pautas de HTML, diseño visual, accesibilidad y estándares web vigentes res
 │   ├── novelas/                # single.html, list.html y list.json (índice JSON del catálogo)
 │   ├── privacidad/list.html    # Vista estática de política de privacidad
 │   ├── ranking/list.html       # Vista de ranking con datos embebidos en JSON
+│   ├── 404.html                # Página de error 404
 │   └── index.html              # Portada principal
 ├── scripts/
 │   ├── fetch-ranking.js        # Consulta GraphQL a Cloudflare Analytics y genera data/ranking.json
@@ -118,12 +119,12 @@ Las plantillas hijas disponen de cuatro bloques:
 ### D. Sprites SVG (`static/img/svg/`)
 
 - Todo icono nuevo se define dentro de `<defs><symbol viewBox="...">` usando `currentColor` en `fill` o `stroke`.
-- `main.svg` contiene solo iconos globales del layout y redes (`iconMenu`, `iconClose`, `iconTheme*`, `iconArrowUp`, `iconSocial*`). Cada vista con iconos propios usa su sprite dedicado (`comisiones.svg`, `donaciones.svg`, `home.svg`, `novela.svg`, `novelas.svg`, `ranking.svg`) o compartido en el caso de las páginas legales (`legal.svg`).
+- `main.svg` contiene solo iconos globales del layout y redes (`iconMenu`, `iconClose`, `iconTheme*`, `iconArrowUp`, `iconSocial*`). Cada vista con iconos propios usa su sprite dedicado (`404.svg`, `comisiones.svg`, `donaciones.svg`, `home.svg`, `novela.svg`, `novelas.svg`, `ranking.svg`) o compartido en el caso de las páginas legales (`legal.svg`).
 
 ### E. View Transitions API, `@container` y `tdewolff/minify`
 
 - `<link rel="expect" href="#mainContent" blocking="render" />` en `baseof.html` estabiliza el snapshot antes del cambio de vista.
-- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** convierte a minúsculas los nombres dentro de `::view-transition-*(...)`, pero preserva mayúsculas en la propiedad `view-transition-name:`. Dado que la coincidencia es sensible a mayúsculas, todo `view-transition-name` referenciado por `::view-transition-*()` debe ir en minúsculas sin camelCase (como `header` en `.siteHeader` o `novelcover-<id>` en portadas principales de novela, nunca en volúmenes). Los nombres de contenedores en `container:` / `@container` (`commissionsSection`, `donationsSection`, `homeSection`, `legalSection`, `novelPage`, `novelSection`, `catalogPage`, `rankingPage`) sí conservan su capitalización tras minificar; un elemento con `container-type` solo puede consultarse desde sus descendientes.
+- **Trampa conocida del minificador CSS de Hugo (`tdewolff`):** convierte a minúsculas los nombres dentro de `::view-transition-*(...)`, pero preserva mayúsculas en la propiedad `view-transition-name:`. Dado que la coincidencia es sensible a mayúsculas, todo `view-transition-name` referenciado por `::view-transition-*()` debe ir en minúsculas sin camelCase (como `header` en `.siteHeader` o `novelcover-<id>` en portadas principales de novela, nunca en volúmenes). Los nombres de contenedores en `container:` / `@container` (`commissionsSection`, `donationsSection`, `errorPage`, `homeSection`, `legalSection`, `novelPage`, `novelSection`, `catalogPage`, `rankingPage`) sí conservan su capitalización tras minificar; un elemento con `container-type` solo puede consultarse desde sus descendientes.
 
 ### F. Fichas de Novelas, Portadas y Modal (`layouts/novelas/single.html` + `assets/js/novel.js`)
 
@@ -173,6 +174,12 @@ Las plantillas hijas disponen de cuatro bloques:
 
 - Páginas estáticas generadas desde `content/dmca/_index.md` y `content/privacidad/_index.md` que comparten `assets/css/legal.css` y `static/img/svg/legal.svg`, sin JavaScript específico de vista.
 - Ambas leen `fechaActualizacion` (`YYYY-MM-DD`) desde su front matter y `contactEmail` desde `site.Params`; `/privacidad/` también consume `xURL`, `xHandle`, `youtubeURL`, `patreonURL` y `paypalURL` de `site.Params`.
+
+### M. Página 404 (`layouts/404.html` + `assets/js/404.js`)
+
+- Cuando `.Kind` es `"404"`, `layouts/_default/baseof.html` asigna el título `"Página no encontrada | Saosora Grimoire"`, emite `<meta name="robots" content="noindex, nofollow" />` y omite `<link rel="canonical">`.
+- `layouts/404.html` carga `assets/css/404.css`, referencia iconos de `static/img/svg/404.svg` y ejecuta `assets/js/404.js` (`defer`).
+- `404.js` revela `#errorPathCard` mostrando `pathname + search` de forma segura vía `textContent`, y habilita `#errorBackButton` (`window.history.back()`) únicamente cuando `window.history.length > 1` y `document.referrer` pertenece al mismo origen.
 
 ---
 

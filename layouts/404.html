@@ -1,0 +1,80 @@
+{{- define "css" -}}
+  {{- $errorCSS := resources.Get "css/404.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $errorCSS.Permalink }}" />
+{{- end -}}
+
+{{- define "main" -}}
+{{- $errorSprite := "img/svg/404.svg" | relURL -}}
+<div class="containerLayout errorPage">
+  <section class="errorHero" aria-labelledby="errorTitle">
+    <p class="errorEyebrow">
+      <span>Error</span>
+      <span class="errorCode">404</span>
+    </p>
+
+    <h1 id="errorTitle" class="errorTitle">Esta página no está en el grimorio</h1>
+
+    <p class="errorDescription textSecondary">
+      Es posible que el enlace haya cambiado de dirección, que la obra no se encuentre disponible o que la ruta
+      contenga un error de escritura.
+    </p>
+
+    <div id="errorPathCard" class="errorPathCard glassSurface" hidden>
+      <span class="errorPathLabel">
+        <svg class="errorPathIcon" width="16" height="16" aria-hidden="true">
+          <use href="{{ $errorSprite }}#iconPath"></use>
+        </svg>
+        <span>Ruta solicitada</span>
+      </span>
+      <code id="errorPathValue" class="errorPathValue"></code>
+    </div>
+
+    <div class="errorActions">
+      <a class="errorButton errorButtonPrimary pressable" href="{{ "/" | relURL }}">
+        <svg class="errorButtonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $errorSprite }}#iconHome"></use>
+        </svg>
+        <span>Ir al inicio</span>
+      </a>
+
+      <a class="errorButton errorButtonSecondary pressable" href="{{ "/novelas/" | relURL }}">
+        <svg class="errorButtonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $errorSprite }}#iconBook"></use>
+        </svg>
+        <span>Explorar catálogo</span>
+      </a>
+
+      <a class="errorButton errorButtonSecondary pressable" href="{{ "/ranking/" | relURL }}">
+        <svg class="errorButtonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $errorSprite }}#iconRanking"></use>
+        </svg>
+        <span>Ver ranking</span>
+      </a>
+
+      <button id="errorBackButton" class="errorButton errorButtonSubtle pressable" type="button" hidden>
+        <svg class="errorButtonIcon" width="18" height="18" aria-hidden="true">
+          <use href="{{ $errorSprite }}#iconArrowLeft"></use>
+        </svg>
+        <span>Volver atrás</span>
+      </button>
+    </div>
+
+    <nav class="errorQuickNav" aria-labelledby="errorQuickHeading">
+      <p id="errorQuickHeading" class="errorQuickLabel textMuted">Otras secciones</p>
+      <ul class="errorQuickList">
+        <li>
+          <a class="errorQuickLink pressable" href="{{ "/comisiones/" | relURL }}">Comisiones</a>
+        </li>
+        <li>
+          <a class="errorQuickLink pressable" href="{{ "/donaciones/" | relURL }}">Donaciones</a>
+        </li>
+      </ul>
+    </nav>
+  </section>
+</div>
+{{- end -}}
+
+{{- define "js" -}}
+  {{- $errorJS := resources.Get "js/404.js" | minify | fingerprint -}}
+  <script src="{{ $errorJS.Permalink }}" defer></script>
+{{- end -}}
