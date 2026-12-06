@@ -1,22 +1,22 @@
 ---
-title: "Souyaku Toaru Majutsu no Index"
-description: "Lee Souyaku Toaru Majutsu no Index en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y ciencia ficción. Maquetación de calidad por Saosora."
+title: Souyaku Toaru Majutsu no Index
+description: Lee Souyaku Toaru Majutsu no Index en español. Descarga los volúmenes traducidos de esta novela ligera de acción, aventura y ciencia ficción. Maquetación de calidad por Saosora.
 id: "091"
-nombreJapones: "Souyaku Toaru Majutsu no Index"
+nombreJapones: Souyaku Toaru Majutsu no Index
 nombreIngles: "Toaru Majutsu no Index: Genesis Testament"
-autor: "Kazuma Kamachi"
-ilustrador: "Kiyotaka Haimura"
-demografia: "Shounen (Juvenil, Chicos)"
+autor: Kazuma Kamachi
+ilustrador: Kiyotaka Haimura
+demografia: Shounen (Juvenil, Chicos)
 generos:
-  - "Acción"
-  - "Aventura"
-  - "Ciencia ficción"
-  - "Comedia"
-  - "Fantasía"
-  - "Psicológico"
-  - "Romance"
-  - "Sobrenatural"
-portada: "onigiri-novels/v12"
+  - Acción
+  - Aventura
+  - Ciencia ficción
+  - Comedia
+  - Fantasía
+  - Psicológico
+  - Romance
+  - Sobrenatural
+portada: onigiri-novels/v12
 sinopsis: |
   Dedicado a Kamijou Touma:
 
@@ -30,14 +30,13 @@ sinopsis: |
 
   ¿Qué será de este mundo?
 descargas:
-  - grupo: "Onigiri Novels"
+  - grupo: Onigiri Novels
     volumenes:
       - numero: 12
-        estado: "publicado"
+        estado: publicado
         fechaActualizacion: "2025-09-21"
         creditos:
-          traductor: "Krienled"
-          grupo: "Onigiri Novels"
-          maquetador: "Saosora"
-        mediafire: "#"
+          traductor: Krienled
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/ek4tlg7ik5os999/ToAru_Genesis_Testament_-_V12_%255BOnigiri_Novels%255D.epub/file
 ---
