@@ -34,4 +34,20 @@ descargas:
           traductor: Sukuna
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/bkyjw3fol6wjdpv/Monster_no_Niku_wo_Kutteitara_Oui_ni_Tsuita_Ken_-_V01_%255BMegami_no_Manga%255D.epub/file
+  - grupo: Shadow Translations
+    volumenes:
+      - numero: 3
+        estado: no publicado
+        fechaActualizacion: "2026-03-01"
+        creditos:
+          traductor: Shadow
+          maquetador: Saosora
+        mediafire: "#"
+      - numero: 4
+        estado: no publicado
+        fechaActualizacion: "2026-03-02"
+        creditos:
+          traductor: Shadow
+          maquetador: Saosora
+        mediafire: "#"
 ---
