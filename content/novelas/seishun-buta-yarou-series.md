@@ -49,4 +49,13 @@ descargas:
           traductor: Victor, Skyler, Eri, C4-B7, Zarapeach123, Herokirim
           maquetador: Saosora
         patreon: https://www.patreon.com/posts/128679026
+  - grupo: Strange Translations
+    volumenes:
+      - numero: 4
+        estado: publicado
+        fechaActualizacion: "2025-06-13"
+        creditos:
+          traductor: BillyWTR
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/131422250
 ---
