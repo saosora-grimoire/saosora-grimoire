@@ -95,6 +95,20 @@ descargas:
           traductor: Jaden
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/7gl0gpogt0w3kiu/Arifureta_-_V09_%255BTrue_Flames_Project%255D.epub/file
+      - numero: 10
+        estado: publicado
+        fechaActualizacion: "2025-01-24"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/120704784?collection=1282290
+      - numero: 10.5
+        estado: publicado
+        fechaActualizacion: "2026-01-22"
+        creditos:
+          traductor: Jaden
+          maquetador: Saosora
+        patreon: https://www.patreon.com/posts/121310713?collection=1282290
   - grupo: Bell Traducciones
     volumenes:
       - numero: 14
