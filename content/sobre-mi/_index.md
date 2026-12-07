@@ -55,5 +55,5 @@ Espero poder seguir contando con el apoyo de todos de aquí en adelante 🛐
 
 Y cómo siempre digo al final de mis publicaciones:
 
-Sin más que decir,\
+Sin más que decir,<br>
 Nos vemos ✍️
