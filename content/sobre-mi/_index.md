@@ -11,7 +11,7 @@ Muchos me conocerán por mi red social de [X (@Saosora_)](https://x.com/Saosora_
 
 ### El comienzo
 
-Todo esto empezó cuando me topé por primera vez con el formato ePub en mi época de lector ávido por allá en el 2021-22.
+Todo esto empezó cuando me topé por primera vez con el formato ePub en mi época de lector ávido por allá en el **2021-22**.
 
 Leía bastantes novelas en puro formato PDF que era lo único que sacaban los scans, pero luego de eso ya no pude seguir leyendo en PDF y los convertía a ePub con programas como **Calibre**.
 
@@ -27,7 +27,7 @@ Varios meses pasaron y me encontré en Facebook un grupo que hacían ePubs de no
 
 Era un tiempo en el que ya más o menos sabía lo que hacían varias etiquetas `HTML` por tantas veces que me ponía a juguetear con Calibre.
 
-Aún recuerdo que fue en un cierto día del mes de Julio 2023 que hice un comentario en el post de un scan en Facebook preguntando si iban a sacar versión ePub del volumen que estaban liberando (que ya por cierto Zeepubs le había hecho epub a varios de la novela en cuestión), y me dijeron que no por X problemas que tuvieron con Zeepubs al tardarse mucho tiempo en terminar los maquetados, además de que nadie leía en dicho formato.
+Aún recuerdo que fue en un cierto día del mes de Julio 2023 que hice un comentario en el post de un scan en Facebook preguntando si iban a sacar versión ePub del volumen que estaban liberando (*que ya por cierto Zeepubs le había hecho epub a varios de la novela en cuestión*), y me dijeron que no por X problemas que tuvieron con Zeepubs al tardarse mucho tiempo en terminar los maquetados, además de que nadie leía en dicho formato.
 
 Yo le había respondido que muchas personas leían en ese formato (incluyéndome) y mencioné los beneficios que había percibido después de probarlo desde hace meses. Justo debajo de ese comentario alguien me escribió algo relacionado al formato ya que le gustaba también, pero hasta ahí quedó todo.
 
