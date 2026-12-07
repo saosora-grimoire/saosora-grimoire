@@ -7,7 +7,7 @@ Hola a todos! 👋 me llamo **Saosora**, maquetador de **ePubs** desde mediados 
 
 ## Un poco de historia
 
-Muchos me conocerán por mi red social de X, que es donde soy activo y publico las cosas, y viendo hacia atrás, siento que ha sido un camino largo y corto al mismo tiempo.
+Muchos me conocerán por mi red social de [X (@Saosora_)](https://x.com/Saosora_), que es donde soy activo y publico las cosas, y viendo hacia atrás, siento que ha sido un camino largo y corto al mismo tiempo.
 
 ### El comienzo
 
@@ -46,7 +46,7 @@ Y hemos llegado hasta este punto. Nunca me esperaría que llegaría a tener una 
 ## Agradecimientos
 
 - Doy las gracias a las personas que me han estado apoyando con su suscripción a mi [Patreon](https://patreon.com/Saosora), que con sus aportes he podido costear el dominio de la web.
-- A Diego de [Kasnia Project](https://www.facebook.com/kasniaproject/) que fue quien me estuvo ayudando con este proyecto de la página web, porque yo no sé nada al respecto.
+- A **Diego** de [Kasnia Project](https://www.facebook.com/kasniaproject/) que fue quien me estuvo ayudando con este proyecto de la página web, porque yo no sé nada al respecto.
 - A la comunidad que me acogió en [X (@Saosora_)](https://x.com/Saosora_), que me daban ánimos a seguir aportándole a la comunidad de novelas este maravilloso formato de lectura.
 
 Espero poder seguir contando con el apoyo de todos de aquí en adelante 🛐
