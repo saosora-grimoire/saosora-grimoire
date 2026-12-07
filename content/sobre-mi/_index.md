@@ -45,6 +45,21 @@ Y hemos llegado hasta este punto. Nunca me esperaría que llegaría a tener una 
 
 Si no lo hubiera hecho, no estaríamos aquí hoy.
 
+### Origen de mi Nombre y Logo
+
+Esta también es una historia que ya he contado en mi perfil de Twitter, pero lo que hice fue lo siguiente: Unir el nombre del una serie anime con el nombre de un personaje de videojuego.
+
+- **SAO** viene de **Sword Art Online**.
+- **SORA** es el nombre del protagonista de **Kingdom Hearts**.
+
+Con respecto al **Logo** fue usar referencias de ambas obras para que encajara, y una persona me llegó a pasar una imagen que representaba un grupo dentro de universo de la novela **Honzuki no Gekokujou** (*que también le hice ePub*) y lo tome como modelo de referencia para crearlo.
+
+- El castillo de Aincrad.
+- La corona de Kingdom Hearts.
+- Grimoire porque conecta con los libros, y que a su vez te invita a sumergirte en los muchos mundos que puedes encontrar al comenzar una nueva lectura (a su vez referencia a Kingdom Hearts).
+
+Creo que fue un concepto muy bonito que surgió entre tanta prueba y error.
+
 ## Agradecimientos
 
 - Doy las gracias a las personas que me han estado apoyando con su suscripción a mi [Patreon](https://patreon.com/Saosora), que con sus aportes he podido costear el dominio de la web.
