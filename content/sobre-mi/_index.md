@@ -58,7 +58,7 @@ Con respecto al **Logo** fue usar referencias de ambas obras para que encajara, 
 - La corona de Kingdom Hearts.
 - Grimoire porque conecta con los libros, y que a su vez te invita a sumergirte en los muchos mundos que puedes encontrar al comenzar una nueva lectura (a su vez referencia a Kingdom Hearts).
 
-Creo que fue un concepto muy bonito que surgió entre tanta prueba y error.
+Creo que fue un concepto muy bonito que surgió entre tanta prueba y error. Les dejo el [Tweet](https://x.com/ShinigamiRailgu/status/2126756672366416242) de la persona que me recomendó el logo de Honzuki no Gekokujou como referencia y dio origen al que tengo.
 
 ## Agradecimientos
 
