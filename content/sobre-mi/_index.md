@@ -70,5 +70,5 @@ Espero poder seguir contando con el apoyo de todos de aquí en adelante 🛐
 
 Y cómo siempre digo al final de mis publicaciones:
 
-Sin más que decir,\
-Nos vemos ✍️
+**Sin más que decir,**\
+**Nos vemos** ✍️
