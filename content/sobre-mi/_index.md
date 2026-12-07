@@ -27,7 +27,7 @@ Entonces lo que hacía era tratar de quitar todos esos números de página que s
 
 Era un tiempo en el que ya más o menos sabía lo que hacían varias etiquetas `HTML` por tantas veces que me ponía a juguetear con Calibre.
 
-Aún recuerdo que fue en un cierto día del mes de Julio 2023 que hice un comentario en el post de un scan en Facebook preguntando si iban a sacar versión ePub del volumen que estaban liberando (*que ya por cierto Zeepubs le había hecho epub a varios de la novela en cuestión*), y me dijeron que no por X problemas que tuvieron con Zeepubs al tardarse mucho tiempo en terminar los maquetados, además de que nadie leía en dicho formato.
+Aún recuerdo que fue en un cierto día del mes de **Julio 2023** que hice un comentario en el post de un scan en Facebook preguntando si iban a sacar versión ePub del volumen que estaban liberando (*que ya por cierto Zeepubs le había hecho epub a varios de la novela en cuestión*), y me dijeron que no por X problemas que tuvieron con Zeepubs al tardarse mucho tiempo en terminar los maquetados, además de que nadie leía en dicho formato.
 
 Yo le había respondido que muchas personas leían en ese formato (incluyéndome) y mencioné los beneficios que había percibido después de probarlo desde hace meses. Justo debajo de ese comentario alguien me escribió algo relacionado al formato ya que le gustaba también, pero hasta ahí quedó todo.
 
@@ -58,7 +58,7 @@ Con respecto al **Logo** fue usar referencias de ambas obras para que encajara, 
 - La corona de Kingdom Hearts.
 - Grimoire porque conecta con los libros, y que a su vez te invita a sumergirte en los muchos mundos que puedes encontrar al comenzar una nueva lectura (a su vez referencia a Kingdom Hearts).
 
-Creo que fue un concepto muy bonito que surgió entre tanta prueba y error. Les dejo el [Tweet](https://x.com/ShinigamiRailgu/status/2126756672366416242) de la persona que me recomendó el logo de Honzuki no Gekokujou como referencia y dio origen al que tengo.
+Creo que fue un concepto muy bonito que surgió entre tanta prueba y error. Les dejo el [Tweet](https://x.com/ShinigamiRailgu/status/2126756672366416242) de la persona que me recomendó el logo de **Honzuki no Gekokujou** como referencia y dio origen al que tengo.
 
 ## Agradecimientos
 
