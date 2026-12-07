@@ -41,7 +41,9 @@ Si desean leer esta historia, la encuentran en este [Post](https://x.com/Saosora
 
 ### La actualidad
 
-Y hemos llegado hasta este punto. Nunca me esperaría que llegaría a tener una página web para yo publicar mis Maquetaciones.
+Y hemos llegado hasta este punto. Nunca me esperaría que llegaría a tener una página web para yo publicar mis Maquetaciones. Ha sido un viaje. He conocido a bastantes personas con las que mantengo buen contacto, y no estoy para nada arrepentido de haber incursionado en este campo de la maquetación de ePubs.
+
+Si no lo hubiera hecho, no estaríamos aquí hoy.
 
 ## Agradecimientos
 
@@ -53,5 +55,5 @@ Espero poder seguir contando con el apoyo de todos de aquí en adelante 🛐
 
 Y cómo siempre digo al final de mis publicaciones:
 
-Sin más que decir,
+Sin más que decir.
 Nos vemos ✍️
