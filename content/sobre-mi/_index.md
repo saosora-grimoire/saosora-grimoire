@@ -23,7 +23,7 @@ Entonces lo que hacía era tratar de quitar todos esos números de página que s
 
 ### El ingreso a Zeepubs
 
-Varios meses pasaron y me encontré en Facebook un grupo que hacían ePubs de novelas llamado Zeepubs y quedé maravillado porque sus ediciones eran un mundo de diferencia con las conversiones cutres que hacía Calibre, y en mi curiosidad descargaba sus ePubs para verlos internamente para tratar de simular el diseño / presentación del contenido.
+**Varios meses** pasaron y me encontré en Facebook un grupo que hacían ePubs de novelas llamado Zeepubs y quedé maravillado porque sus ediciones eran un mundo de diferencia con las conversiones cutres que hacía Calibre, y en mi curiosidad descargaba sus ePubs para verlos internamente para tratar de simular el diseño / presentación del contenido.
 
 Era un tiempo en el que ya más o menos sabía lo que hacían varias etiquetas `HTML` por tantas veces que me ponía a juguetear con Calibre.
 
@@ -31,11 +31,11 @@ Aún recuerdo que fue en un cierto día del mes de Julio 2023 que hice un coment
 
 Yo le había respondido que muchas personas leían en ese formato (incluyéndome) y mencioné los beneficios que había percibido después de probarlo desde hace meses. Justo debajo de ese comentario alguien me escribió algo relacionado al formato ya que le gustaba también, pero hasta ahí quedó todo.
 
-Había pasado un mes (entramos a agosto) y me percato que en Messenger tengo una solicitud de mensaje, y resulta que era esa persona de antes que me había escrito en el post diciendo que era un integrante de Zeepubs y si yo deseaba unirme para aprender a maquetar. Así es, un mes estuvo ese mensaje a la espera de que lo leyera, así que me uní formalmente a Zeepubs en agosto.
+Había pasado **un mes** (entramos a agosto) y me percato que en **Messenger** tengo una *solicitud de mensaje*, y resulta que era esa persona de antes que me había escrito en el post diciendo que era un **integrante de Zeepubs** y si yo deseaba unirme para **aprender a maquetar**. Así es, **un mes** estuvo ese mensaje a la espera de que lo leyera, así que me uní formalmente a Zeepubs en agosto.
 
 ### Estableciéndome en X/Twitter
 
-Muchos ya sabrán esta historia porque la tengo en mi perfil fijada, ya que fue porque quería contactarme con un traductor de la novela de **Mushoku Tensei**, y después de eso me quedé en la plataforma motivado a que todos los ePubs que había hecho aún no se habían llegado a publicar en Zeepubs y deseaba que todos pudieran disfrutar de lo que hacía, todo esto ocurrió a mediados del 2024.
+Muchos ya sabrán esta historia porque la tengo en mi perfil fijada, ya que fue porque quería contactarme con un traductor de la novela de **Mushoku Tensei**, y después de eso me quedé en la plataforma motivado a que todos los ePubs que había hecho aún no se habían llegado a publicar en Zeepubs y deseaba que todos pudieran disfrutar de lo que hacía, todo esto ocurrió a **mediados del 2024**.
 
 Si desean leer esta historia, la encuentran en este [Post](https://x.com/Saosora_/status/1874224124572418470).
 
