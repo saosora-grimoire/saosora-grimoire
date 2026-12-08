@@ -141,10 +141,10 @@ descargas:
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/fpyn8bdmwicv4vz/Otonari_no_Tenshi-sama_-_V11_%255BOnigiri_Novels%255D.epub/file
       - numero: 11.5
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-10-20"
         creditos:
           traductor: Onigiri
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/fs4t03aw2kz7tse/Otonari_no_Tenshi-sama_-_V11.5_%255BOnigiri_Novels%255D.epub/file
 ---
