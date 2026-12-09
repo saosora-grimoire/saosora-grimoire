@@ -46,10 +46,10 @@ descargas:
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/homy1w4zauu1gu3/Akuyaku_Reijo_nano_de_Last_Boss_o_Kattemimashita_-_V03_%255BOnigiri_Novels%255D.epub/file
       - numero: 4
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-10-12"
         creditos:
           traductor: dulcita228
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/5c1tlp8gx5tnwrg/Akuyaku_Reijo_nano_de_Last_Boss_o_Kattemimashita_-_V04_%255BOnigiri_Novels%255D.epub/file
 ---
