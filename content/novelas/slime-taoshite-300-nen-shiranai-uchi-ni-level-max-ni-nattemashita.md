@@ -78,12 +78,12 @@ descargas:
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/m7k4cizfibn6bg1/Slime_Taoshite_300_Nen_-_V15_%255BOnigiri_Novels%255D.epub/file
       - numero: 16
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-10-20"
         creditos:
           traductor: Onigiri
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/0qewrll0zo7z9ex/Slime_Taoshite_300_Nen_-_V16_%255BOnigiri_Novels%255D.epub/file
       - numero: 17
         estado: no publicado
         fechaActualizacion: "2026-11-14"
