@@ -23,10 +23,10 @@ descargas:
   - grupo: Shadow Translations
     volumenes:
       - numero: 1
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-11"
         creditos:
           traductor: Shadow
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/ijlr29anggfrnnu/Kano_Mama_wa_Hatsukoi_no_Hito_-_Volumen_%25C3%25BAnico_%255BShadow_Translations%255D.epub/file
 ---
