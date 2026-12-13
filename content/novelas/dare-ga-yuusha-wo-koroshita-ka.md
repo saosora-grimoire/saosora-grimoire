@@ -49,4 +49,11 @@ descargas:
           traductor: Onigiri
           maquetador: Saosora
         mediafire: "#"
+      - numero: 4
+        estado: no publicado
+        fechaActualizacion: "2026-12-13"
+        creditos:
+          traductor: Claude
+          maquetador: Saosora
+        mediafire: "#"
 ---
