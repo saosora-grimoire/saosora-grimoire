@@ -95,4 +95,11 @@ descargas:
           traductor: Krienled
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/w18v8rfkgmz62qg/Shokei_Shoujo_no_Virgin_Road_-_V10_%255BOnigiri_Novels%255D.epub/file
+      - numero: 11
+        estado: no publicado
+        fechaActualizacion: "2026-12-15"
+        creditos:
+          traductor: Krienled
+          maquetador: Saosora
+        mediafire: "#"
 ---
