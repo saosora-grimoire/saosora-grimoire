@@ -38,4 +38,11 @@ descargas:
           traductor: Diego
           maquetador: Saosora
         mediafire: "#"
+      - numero: 3
+        estado: no publicado
+        fechaActualizacion: "2026-12-14"
+        creditos:
+          traductor: Diego
+          maquetador: Saosora
+        mediafire: "#"
 ---
