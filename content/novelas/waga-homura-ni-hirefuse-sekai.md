@@ -34,12 +34,12 @@ descargas:
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/qj9fgum6v1uq4zp/Homuseka_-_V01_%255BOnigiri_Novels%255D.epub/file
       - numero: 2
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-10-07"
         creditos:
           traductor: Onigiri
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/25h9a1tsgjvo6wv/Homuseka_-_V02_%255BOnigiri_Novels%255D.epub/file
       - numero: 3
         estado: no publicado
         fechaActualizacion: "2026-10-20"
