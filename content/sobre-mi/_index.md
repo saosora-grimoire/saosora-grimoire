@@ -35,7 +35,7 @@ Había pasado **un mes** (entramos a agosto) y me percato que en **Messenger** t
 
 ### Estableciéndome en X/Twitter
 
-Muchos ya sabrán esta historia porque la tengo en mi perfil fijada, ya que fue porque quería contactarme con un traductor de la novela de **Mushoku Tensei**, y después de eso me quedé en la plataforma motivado a que todos los ePubs que había hecho aún no se habían llegado a publicar en Zeepubs y deseaba que todos pudieran disfrutar de lo que hacía, todo esto ocurrió a **mediados del 2024**.
+Muchos ya sabrán esta historia porque la tengo en mi perfil fijada, ya que fue porque quería contactarme con un traductor de la novela de **Mushoku Tensei**, y después de eso me quedé en la plataforma motivado a que todos los ePubs que había hecho aún no se habían llegado a publicar en Zeepubs y deseaba que todos pudieran disfrutar de lo que hacía. Todo esto ocurrió a **mediados del 2024**.
 
 Si desean leer esta historia, la encuentran en este [Post](https://x.com/Saosora_/status/1874224124572418470).
 
@@ -52,7 +52,7 @@ Esta también es una historia que ya he contado en mi perfil de Twitter, pero lo
 - **SAO** viene de **Sword Art Online**.
 - **SORA** es el nombre del protagonista de **Kingdom Hearts**.
 
-Con respecto al **Logo** fue usar referencias de ambas obras para que encajara, y una persona me llegó a pasar una imagen que representaba un grupo dentro de universo de la novela **Honzuki no Gekokujou** (*que también le hice ePub*) y lo tome como modelo de referencia para crearlo.
+Con respecto al **Logo** fue usar referencias de ambas obras para que encajara, y una persona me llegó a pasar una imagen que representaba un grupo dentro de universo de la novela **Honzuki no Gekokujou** (*que también le hice ePub*) y lo tomé como modelo de referencia para crearlo.
 
 - El castillo de Aincrad.
 - La corona de Kingdom Hearts.
