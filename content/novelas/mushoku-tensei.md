@@ -81,42 +81,42 @@ descargas:
         variante: CHJ · B&N
         orden: 2.11
         sufijoPortada: "-chj-bn"
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-17"
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/1p1ub8xwttkptnv/Mushoku_Tensei_-_V02_Extendido_%255BCHJ%255D_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 2
         variante: CHJ · Color
         orden: 2.12
         sufijoPortada: "-chj-color"
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-17"
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/t0bk0iotrn87yj6/Mushoku_Tensei_-_V02_Extendido_%255BCHJ%255D_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 2
         variante: SHJ · B&N
         orden: 2.21
         sufijoPortada: "-shj-bn"
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-17"
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/gir6pam9b5a2fbd/Mushoku_Tensei_-_V02_Extendido_%255BSHJ%255D_B%2526N_%255BLucius_Seneca%255D.epub/file
       - numero: 2
         variante: SHJ · Color
         orden: 2.22
         sufijoPortada: "-shj-color"
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-17"
         creditos:
           traductor: Lucius Seneca
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/qin6f3ocf7tiyq8/Mushoku_Tensei_-_V02_Extendido_%255BSHJ%255D_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 12
         variante: Parte 2 · SPA
         orden: 12.1
