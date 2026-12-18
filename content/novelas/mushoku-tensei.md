@@ -79,7 +79,7 @@ descargas:
         mediafire: https://www.mediafire.com/file/omco9d5vypceiwh/Mushoku_Tensei_-_V01_Extendido_%255BSHJ%255D_Color_%255BLucius_Seneca%255D.epub/file
       - numero: 2
         variante: CHJ · B&N
-        orden: 1.11
+        orden: 2.11
         sufijoPortada: "-chj-bn"
         estado: no publicado
         fechaActualizacion: "2026-12-17"
@@ -89,7 +89,7 @@ descargas:
         mediafire: "#"
       - numero: 2
         variante: CHJ · Color
-        orden: 1.12
+        orden: 2.12
         sufijoPortada: "-chj-color"
         estado: no publicado
         fechaActualizacion: "2026-12-17"
@@ -99,7 +99,7 @@ descargas:
         mediafire: "#"
       - numero: 2
         variante: SHJ · B&N
-        orden: 1.21
+        orden: 2.21
         sufijoPortada: "-shj-bn"
         estado: no publicado
         fechaActualizacion: "2026-12-17"
@@ -109,7 +109,7 @@ descargas:
         mediafire: "#"
       - numero: 2
         variante: SHJ · Color
-        orden: 1.22
+        orden: 2.22
         sufijoPortada: "-shj-color"
         estado: no publicado
         fechaActualizacion: "2026-12-17"
