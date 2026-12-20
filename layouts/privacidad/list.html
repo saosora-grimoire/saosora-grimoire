@@ -12,6 +12,7 @@
 {{- $youtubeURL := site.Params.youtubeURL | default "https://www.youtube.com/@Saosora97" -}}
 {{- $patreonURL := site.Params.patreonURL | default "https://patreon.com/Saosora" -}}
 {{- $paypalURL := site.Params.paypalURL | default "https://paypal.me/Saosora" -}}
+{{- $kofiURL := site.Params.kofiURL | default "https://ko-fi.com/saosora" -}}
 {{- $rawDate := strings.TrimSpace (printf "%v" (.Params.fechaActualizacion | default "")) -}}
 {{- $isoDate := "" -}}
 {{- $formattedDate := "" -}}
@@ -278,8 +279,8 @@
       <h2 class="legalSectionTitle">Contenido incrustado y enlaces a sitios externos</h2>
     </div>
     <p class="legalSectionLead textSecondary">
-      Al interactuar con el reproductor de la portada o al abrir enlaces salientes, te conectas con plataformas de
-      terceros que operan bajo sus propias políticas de privacidad y cookies.
+      Al interactuar con el reproductor de la portada, con el panel de Ko-fi en donaciones o al abrir enlaces
+      salientes, te conectas con plataformas de terceros que operan bajo sus propias políticas de privacidad y cookies.
     </p>
 
     <div class="legalCard">
@@ -292,6 +293,14 @@
           <code class="legalCode">youtube-nocookie.com</code> y <strong>solo se carga si decides pulsar el botón de
           reproducir</strong>, momento en el que YouTube puede recibir información técnica de tu navegador conforme a las
           políticas de Google/YouTube.
+        </p>
+
+        <h3 class="legalSubheading">Panel de donaciones incrustado (Ko-fi)</h3>
+        <p>
+          La página de donaciones muestra un botón local que no realiza conexiones externas al cargar la vista. El
+          panel incrustado oficial (<code class="legalCode">ko-fi.com</code>) <strong>solo se carga dentro de la
+          ventana modal si pulsas el botón de donar</strong>; a partir de ese momento, Ko-fi y el procesador de pago
+          que elijas gestionan tus datos conforme a sus propias políticas de privacidad y cookies.
         </p>
 
         <h3 class="legalSubheading">Plataformas externas enlazadas</h3>
@@ -346,11 +355,21 @@
             <use href="{{ $legalSprite }}#iconArrowUpRight"></use>
           </svg>
           <span class="legalBulletContent">
+            <strong>Ko-fi:</strong> perfil de
+            <a class="legalInlineLink" href="{{ $kofiURL }}" target="_blank" rel="noopener noreferrer">Ko-fi<span class="visuallyHidden">, se abre en una nueva pestaña</span></a>
+            empleado para donaciones puntuales (cualquier donación registrada en el historial público de la página de
+            donaciones no incluye datos bancarios ni direcciones personales; si deseas modificar o retirar una mención
+            o mensaje de dicho historial, puedes solicitarlo por correo).
+          </span>
+        </li>
+        <li class="legalBulletItem">
+          <svg class="legalBulletIcon" width="18" height="18" aria-hidden="true">
+            <use href="{{ $legalSprite }}#iconArrowUpRight"></use>
+          </svg>
+          <span class="legalBulletContent">
             <strong>PayPal:</strong> enlace de
             <a class="legalInlineLink" href="{{ $paypalURL }}" target="_blank" rel="noopener noreferrer">PayPal.me<span class="visuallyHidden">, se abre en una nueva pestaña</span></a>
-            empleado para donaciones puntuales y abono de comisiones (cualquier donación registrada en el historial
-            público de la página de donaciones no incluye datos bancarios ni direcciones personales; si deseas modificar
-            o retirar una mención o mensaje de dicho historial, puedes solicitarlo por correo).
+            empleado para el abono de comisiones.
           </span>
         </li>
       </ul>

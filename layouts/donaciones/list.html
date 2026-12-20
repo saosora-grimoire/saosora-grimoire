@@ -6,7 +6,8 @@
 {{- define "main" -}}
 {{- $donacionesSprite := "img/svg/donaciones.svg" | relURL -}}
 {{- $mainSprite := "img/svg/main.svg" | relURL -}}
-{{- $paypalURL := site.Params.paypalURL | default "https://paypal.me/Saosora" -}}
+{{- $kofiURL := site.Params.kofiURL | default "https://ko-fi.com/saosora" -}}
+{{- $kofiEmbedURL := printf "%s/?hidefeed=true&widget=true&embed=true" (strings.TrimSuffix "/" $kofiURL) -}}
 {{- $patreonPlans := slice
   (dict
     "name" "Básico"
@@ -47,21 +48,21 @@
     </p>
   </header>
 
-  <!-- 2. Donación única por PayPal (con GIF exclusivo) -->
-  <section class="donationsSection" aria-labelledby="paypalHeading">
+  <!-- 2. Donación única por Ko-fi (con GIF exclusivo y modal bajo demanda) -->
+  <section class="donationsSection" aria-labelledby="kofiHeading">
     <div class="sectionHeader">
-      <h2 id="paypalHeading" class="sectionTitle">Aporte único por PayPal</h2>
+      <h2 id="kofiHeading" class="sectionTitle">Aporte único por Ko-fi</h2>
       <span class="statusPill">Pago directo</span>
     </div>
     <p class="sectionLead textSecondary">
-      Realiza una contribución puntual sin suscripciones ni compromisos mensuales.
+      Realiza una contribución puntual desde esta misma página, sin suscripciones ni compromisos mensuales.
     </p>
 
-    <article class="paypalCard">
-      <picture class="paypalMedia">
+    <article class="kofiCard">
+      <picture class="kofiMedia">
         <source srcset="{{ "img/gif/donaciones.avif" | relURL }}" type="image/avif" />
         <img
-          class="paypalMediaImage"
+          class="kofiMediaImage"
           src="{{ "img/gif/donaciones.gif" | relURL }}"
           alt=""
           width="500"
@@ -70,23 +71,23 @@
         />
       </picture>
 
-      <div class="paypalBody">
-        <header class="paypalHeader">
-          <h3 class="paypalTitle">Donar vía PayPal</h3>
-          <p class="paypalDescription textSecondary">
+      <div class="kofiBody">
+        <header class="kofiHeader">
+          <h3 class="kofiTitle">Donar vía Ko-fi</h3>
+          <p class="kofiDescription textSecondary">
             Tu donación es un incentivo directo para seguir maquetando novelas ligeras al formato ePub de forma
             artesanal. Además, parte de lo recaudado se destina a pagar el dominio y sostener el sitio web en línea.
           </p>
         </header>
 
-        <ul class="paypalHighlights">
-          <li class="paypalHighlightItem">
+        <ul class="kofiHighlights">
+          <li class="kofiHighlightItem">
             <svg class="highlightIcon" width="18" height="18" aria-hidden="true">
               <use href="{{ $donacionesSprite }}#iconHeart"></use>
             </svg>
             <span>Motiva la publicación continua de nuevas maquetaciones en ePub.</span>
           </li>
-          <li class="paypalHighlightItem">
+          <li class="kofiHighlightItem">
             <svg class="highlightIcon" width="18" height="18" aria-hidden="true">
               <use href="{{ $donacionesSprite }}#iconGlobe"></use>
             </svg>
@@ -94,21 +95,23 @@
           </li>
         </ul>
 
-        <footer class="paypalFooter">
+        <footer class="kofiFooter">
           <a
-            class="donationButton donationButtonPaypal pressable"
-            href="{{ $paypalURL }}"
+            id="kofiModalTrigger"
+            class="donationButton donationButtonKofi pressable"
+            href="{{ $kofiURL }}"
             target="_blank"
             rel="noopener noreferrer"
+            data-kofi-embed-url="{{ $kofiEmbedURL }}"
           >
             <svg class="buttonIcon" width="16" height="16" aria-hidden="true">
-              <use href="{{ $donacionesSprite }}#iconPayPal"></use>
+              <use href="{{ $mainSprite }}#iconSocialKofi"></use>
             </svg>
-            <span>Donar por PayPal</span>
-            <svg class="buttonIcon" width="16" height="16" aria-hidden="true">
+            <span>Donar por Ko-fi</span>
+            <svg class="buttonIcon buttonIconExternal" width="16" height="16" aria-hidden="true">
               <use href="{{ $donacionesSprite }}#iconArrowUpRight"></use>
             </svg>
-            <span class="visuallyHidden">, se abre en una nueva pestaña</span>
+            <span class="visuallyHidden externalLinkHint">, se abre en una nueva pestaña</span>
           </a>
         </footer>
       </div>
@@ -239,4 +242,51 @@
     {{- end }}
   </section>
 </div>
+
+<!-- 5. Modal de donación Ko-fi (iframe cargado bajo demanda) -->
+<dialog id="kofiModal" class="kofiModal" aria-labelledby="kofiModalTitle" closedby="any">
+  <div class="kofiModalCard">
+    <header class="kofiModalHeader">
+      <div class="kofiModalHeadingGroup">
+        <h2 id="kofiModalTitle" class="kofiModalTitle">Donar por Ko-fi</h2>
+        <p class="kofiModalSubtitle textSecondary">Panel oficial de Saosora en Ko-fi</p>
+      </div>
+
+      <button
+        type="button"
+        id="kofiModalClose"
+        class="iconButton kofiModalClose pressable"
+        aria-label="Cerrar ventana de donación"
+        autofocus
+      >
+        <svg class="iconSvg" width="20" height="20" aria-hidden="true">
+          <use href="{{ $mainSprite }}#iconClose"></use>
+        </svg>
+      </button>
+    </header>
+
+    <div id="kofiFrameWrap" class="kofiFrameWrap">
+      <p id="kofiFrameStatus" class="kofiFrameStatus" role="status" aria-live="polite">
+        Cargando panel de Ko-fi…
+      </p>
+    </div>
+
+    <footer class="kofiModalFooter">
+      <p class="kofiModalNote textSecondary">
+        El panel pertenece a Ko-fi (en tema claro). Si no carga o prefieres verlo aparte,
+        <a
+          class="kofiModalExternalLink"
+          href="{{ $kofiURL }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >ábrelo en una nueva pestaña<span class="visuallyHidden">, se abre en una nueva pestaña</span></a>.
+      </p>
+    </footer>
+  </div>
+</dialog>
+{{- end -}}
+
+{{- define "js" -}}
+  {{- $donacionesJS := resources.Get "js/donaciones.js" | minify | fingerprint -}}
+  <script src="{{ $donacionesJS.Permalink }}" defer></script>
 {{- end -}}

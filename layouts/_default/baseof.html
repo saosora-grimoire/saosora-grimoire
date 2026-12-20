@@ -232,7 +232,7 @@
           </section>
 
           <section aria-labelledby="footerSocialHeading">
-            <h2 id="footerSocialHeading" class="footerHeading">Redes</h2>
+            <h2 id="footerSocialHeading" class="footerHeading">Redes y apoyo</h2>
             <ul class="footerList">
               <li>
                 <a
@@ -271,6 +271,19 @@
                     <use href="{{ $svgSprite }}#iconSocialPatreon"></use>
                   </svg>
                   <span>Patreon</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="footerLink"
+                  href="{{ site.Params.kofiURL | default "https://ko-fi.com/saosora" }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="footerSocialIcon" width="17" height="17" aria-hidden="true">
+                    <use href="{{ $svgSprite }}#iconSocialKofi"></use>
+                  </svg>
+                  <span>Ko-fi</span>
                 </a>
               </li>
             </ul>

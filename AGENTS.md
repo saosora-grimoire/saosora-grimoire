@@ -94,7 +94,7 @@ Las plantillas hijas disponen de cuatro bloques:
 
 - `baseURL = 'https://saosoragrimoire.com'` (Cloudflare Pages).
 - `defaultContentLanguage = 'es'`, `locale = 'es'` (no usar `languageCode`, obsoleto en Hugo ≥ 0.158), `enableEmoji = true` y `disableKinds = ['taxonomy', 'term']` (el catálogo filtra por campos personalizados sin taxonomías nativas).
-- `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `patreonURL`, `paypalURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2), `contactEmail`.
+- `[params]`: `description`, `author`, `xHandle`, `xURL`, `youtubeURL`, `patreonURL`, `paypalURL`, `kofiURL`, `coversBaseURL` (`https://img.saosoragrimoire.com`, bucket público en Cloudflare R2), `contactEmail`.
 
 ---
 
@@ -166,16 +166,17 @@ Las plantillas hijas disponen de cuatro bloques:
 - Página estática generada desde `content/comisiones/_index.md` con `assets/css/comisiones.css` y `static/img/svg/comisiones.svg`, sin JavaScript específico de vista.
 - Define en plantilla los tres planes del servicio vinculados a sus medios animados en `static/img/gif/` (`comisiones-200`, `comisiones-300`, `comisiones-400` en `.avif` animado vía `<picture>` con respaldo `.gif`) y lee `xURL`, `xHandle` y `patreonURL` desde `site.Params`.
 
-### K. Donaciones (`/donaciones/`: `layouts/donaciones/list.html`)
+### K. Donaciones (`/donaciones/`: `layouts/donaciones/list.html` + `assets/js/donaciones.js`)
 
-- Página estática generada desde `content/donaciones/_index.md` con `assets/css/donaciones.css` y `static/img/svg/donaciones.svg`, sin JavaScript específico de vista.
-- Lee `paypalURL` desde `site.Params` para el bloque de PayPal vinculado al medio animado `donaciones` en `static/img/gif/` (`.avif` vía `<picture>` con respaldo `.gif`), y define en plantilla los planes mensuales de Patreon (`Básico` y `Élite`).
+- Página generada desde `content/donaciones/_index.md` con `assets/css/donaciones.css`, `static/img/svg/donaciones.svg` y `assets/js/donaciones.js` (`defer`).
+- Lee `kofiURL` desde `site.Params` para el bloque de aporte único vinculado al medio animado `donaciones` en `static/img/gif/` (`.avif` vía `<picture>` con respaldo `.gif`), y define en plantilla los planes mensuales de Patreon (`Básico` y `Élite`).
+- En HTML estático el disparador `#kofiModalTrigger` es un enlace a `kofiURL`; `donaciones.js` lo convierte progresivamente en `<button>`, añade `<link rel="preconnect" href="https://ko-fi.com">` en `pointerdown`/`focusin` y al activarse abre `<dialog id="kofiModal">` (`closedby="any"` con respaldo `pointerdown`/`pointerup`) e inyecta el `<iframe>` oficial (`?hidefeed=true&widget=true&embed=true`) bajo demanda dentro de `.kofiFrameWrap` (`color-scheme: only light`).
 - Renderiza el historial desde `historialDonaciones` en el front matter de `content/donaciones/_index.md` (cada entrada acepta `monto`, `fecha` en `YYYY-MM-DD` y `mensaje` opcional).
 
 ### L. Páginas Legales (`/dmca/` y `/privacidad/`: `layouts/dmca/list.html` y `layouts/privacidad/list.html`)
 
 - Páginas estáticas generadas desde `content/dmca/_index.md` y `content/privacidad/_index.md` que comparten `assets/css/legal.css` y `static/img/svg/legal.svg`, sin JavaScript específico de vista.
-- Ambas leen `fechaActualizacion` (`YYYY-MM-DD`) desde su front matter y `contactEmail` desde `site.Params`; `/privacidad/` también consume `xURL`, `xHandle`, `youtubeURL`, `patreonURL` y `paypalURL` de `site.Params`.
+- Ambas leen `fechaActualizacion` (`YYYY-MM-DD`) desde su front matter y `contactEmail` desde `site.Params`; `/privacidad/` también consume `xURL`, `xHandle`, `youtubeURL`, `patreonURL`, `kofiURL` y `paypalURL` de `site.Params`.
 
 ### M. Página 404 (`layouts/404.html` + `assets/js/404.js`)
 

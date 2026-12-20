@@ -13,5 +13,6 @@ disableKinds = ['taxonomy', 'term']
   youtubeURL = 'https://www.youtube.com/@Saosora97'
   patreonURL = 'https://patreon.com/Saosora'
   paypalURL = 'https://paypal.me/Saosora'
+  kofiURL = 'https://ko-fi.com/saosora'
   coversBaseURL = 'https://img.saosoragrimoire.com'
   contactEmail = 'saosora15@gmail.com'

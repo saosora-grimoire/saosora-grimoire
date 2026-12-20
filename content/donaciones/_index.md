@@ -1,6 +1,6 @@
 ---
 title: Donaciones
-description: Apoya las maquetaciones de novelas ligeras en formato ePub de Saosora mediante PayPal o suscripción mensual en Patreon.
+description: Apoya las maquetaciones de novelas ligeras en formato ePub de Saosora mediante Ko-fi o suscripción mensual en Patreon.
 historialDonaciones:
   - monto: $3,81 USD
     fecha: "2026-12-19"

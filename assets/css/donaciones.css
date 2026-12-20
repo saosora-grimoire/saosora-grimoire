@@ -1,13 +1,11 @@
 @layer components {
   .donationsPage {
-    --colorPaypalPrimary: light-dark(#003087, #179bd7);
-    --colorPaypalSecondary: light-dark(#0070ba, #5cc2ff);
-    --colorPaypalSoft: var(--colorAccentSoft);
-    --colorPaypalHoverBg: light-dark(
+    --colorKofiSoft: var(--colorAccentSoft);
+    --colorKofiHoverBg: light-dark(
       rgb(0 102 204 / 0.17),
       rgb(77 163 255 / 0.24)
     );
-    --colorPaypalBorder: var(--colorAccentBorder);
+    --colorKofiBorder: var(--colorAccentBorder);
 
     --colorPatreon: light-dark(#c6202f, #ff7a85);
     --colorPatreonSoft: light-dark(
@@ -133,9 +131,9 @@
   }
 
   /* ========================================================================
-     2. Donación por PayPal (con GIF exclusivo)
+     2. Donación por Ko-fi (con GIF exclusivo)
      ======================================================================== */
-  .paypalCard {
+  .kofiCard {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space5);
@@ -149,14 +147,14 @@
   }
 
   @container donationsSection (inline-size >= 48rem) {
-    .paypalCard {
+    .kofiCard {
       grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr);
       gap: var(--space6);
       padding: var(--space5);
     }
   }
 
-  .paypalMedia {
+  .kofiMedia {
     display: block;
     inline-size: 100%;
     border-radius: var(--radiusMd);
@@ -165,7 +163,7 @@
     overflow: hidden;
   }
 
-  .paypalMediaImage {
+  .kofiMediaImage {
     display: block;
     inline-size: 100%;
     block-size: auto;
@@ -174,36 +172,36 @@
     object-position: center;
   }
 
-  .paypalBody {
+  .kofiBody {
     display: grid;
     gap: var(--space4);
     min-inline-size: 0;
   }
 
-  .paypalHeader {
+  .kofiHeader {
     display: grid;
     gap: var(--space2);
   }
 
-  .paypalTitle {
+  .kofiTitle {
     font-size: var(--textXl);
     font-weight: 700;
     line-height: var(--leadingSnug);
     color: var(--textPrimary);
   }
 
-  .paypalDescription {
+  .kofiDescription {
     max-inline-size: var(--proseMax);
     font-size: var(--textBase);
     line-height: var(--leadingNormal);
   }
 
-  .paypalHighlights {
+  .kofiHighlights {
     display: grid;
     gap: var(--space2);
   }
 
-  .paypalHighlightItem {
+  .kofiHighlightItem {
     display: flex;
     align-items: flex-start;
     gap: var(--space2);
@@ -220,7 +218,7 @@
     margin-block-start: 0.15rem;
   }
 
-  .paypalFooter {
+  .kofiFooter {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -381,6 +379,7 @@
     letter-spacing: var(--trackingUi);
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
     transition:
       background-color var(--durationFast) var(--easeOut),
       border-color var(--durationFast) var(--easeOut),
@@ -389,21 +388,18 @@
       transform var(--durationPress) var(--easeOut);
   }
 
-  .donationButtonPaypal {
-    --paypalPrimary: var(--colorPaypalPrimary);
-    --paypalSecondary: var(--colorPaypalSecondary);
-
-    background-color: var(--colorPaypalSoft);
-    border: 1px solid var(--colorPaypalBorder);
+  .donationButtonKofi {
+    background-color: var(--colorKofiSoft);
+    border: 1px solid var(--colorKofiBorder);
     color: var(--textPrimary);
     box-shadow: var(--shadowXs);
   }
 
-  .donationButtonPaypal .buttonIcon {
+  .donationButtonKofi .buttonIcon {
     color: var(--colorAccent);
   }
 
-  .donationButtonPaypal:active {
+  .donationButtonKofi:active {
     background-color: var(--bgActive);
   }
 
@@ -424,8 +420,8 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .donationButtonPaypal:hover {
-      background-color: var(--colorPaypalHoverBg);
+    .donationButtonKofi:hover {
+      background-color: var(--colorKofiHoverBg);
       border-color: var(--colorAccent);
       box-shadow: var(--shadowSm);
     }
@@ -548,32 +544,221 @@
   }
 
   /* ========================================================================
+     5. Modal nativa de donación Ko-fi (<dialog>)
+     ======================================================================== */
+  .kofiModal {
+    margin: auto;
+    padding: 0;
+    inline-size: min(calc(100dvw - var(--gutter) * 2), 29rem);
+    max-inline-size: none;
+    max-block-size: calc(100dvh - var(--space6));
+    border: 1px solid var(--glassOuterBorder);
+    border-radius: var(--radiusXl);
+    background-color: var(--bgElevated);
+    color: var(--textPrimary);
+    box-shadow: var(--shadowLg);
+    opacity: 0;
+    transition-property: opacity, translate, display, overlay;
+    transition-duration: var(--durationFast);
+    transition-timing-function: var(--easeOut);
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kofiModal {
+      translate: 0 0.5rem;
+    }
+  }
+
+  .kofiModal:modal {
+    overscroll-behavior: contain;
+  }
+
+  .kofiModal::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: var(--durationFast);
+    transition-timing-function: var(--easeOut);
+    transition-behavior: allow-discrete;
+  }
+
+  .kofiModal[open]:where(:not([data-closing])) {
+    opacity: 1;
+    transition-duration: var(--durationNormal);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 0;
+
+      @starting-style {
+        translate: 0 0.5rem;
+      }
+    }
+  }
+
+  .kofiModal[open]:where(:not([data-closing]))::backdrop {
+    background-color: var(--bgScrim);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition-duration: var(--durationNormal);
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+  }
+
+  .kofiModalCard {
+    display: grid;
+    gap: var(--space4);
+    padding: clamp(var(--space4), 2.5vw, var(--space5));
+  }
+
+  .kofiModalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space4);
+  }
+
+  .kofiModalHeadingGroup {
+    display: grid;
+    gap: 0.125rem;
+    min-inline-size: 0;
+  }
+
+  .kofiModalTitle {
+    font-size: var(--textXl);
+    font-weight: 700;
+    line-height: var(--leadingSnug);
+    color: var(--textPrimary);
+  }
+
+  .kofiModalSubtitle {
+    font-size: var(--textSm);
+    font-weight: 500;
+  }
+
+  .kofiModalClose {
+    flex: none;
+    margin-block-start: -0.25rem;
+    margin-inline-end: -0.25rem;
+  }
+
+  /* Ko-fi no expone modo oscuro oficial para su iframe; fijamos esquema claro con fondo propio. */
+  .kofiFrameWrap {
+    position: relative;
+    isolation: isolate;
+    color-scheme: only light;
+    background-color: #f9f9f9;
+    color: #1f2937;
+    border-radius: var(--radiusLg);
+    border: 1px solid var(--borderDefault);
+    overflow: hidden;
+    inline-size: 100%;
+    block-size: min(44.5rem, 68dvh);
+  }
+
+  .kofiFrameStatus {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space4);
+    font-size: var(--textSm);
+    font-weight: 500;
+    color: #4b5563;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity var(--durationFast) var(--easeOut);
+  }
+
+  .kofiFrameWrap[data-loaded="true"] .kofiFrameStatus {
+    opacity: 0;
+  }
+
+  .kofiFrame {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+    background-color: #f9f9f9;
+    opacity: 0;
+    transition: opacity var(--durationFast) var(--easeOut);
+  }
+
+  .kofiFrameWrap[data-loaded="true"] .kofiFrame {
+    opacity: 1;
+  }
+
+  .kofiModalFooter {
+    display: flex;
+    justify-content: center;
+  }
+
+  .kofiModalNote {
+    font-size: var(--textXs);
+    line-height: var(--leadingNormal);
+    text-align: center;
+  }
+
+  .kofiModalExternalLink {
+    color: var(--colorAccent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kofiModalExternalLink:hover {
+      color: var(--colorAccentHover);
+    }
+  }
+
+  /* ========================================================================
      Suavizado squircle progresivo y preferencias del sistema
      ======================================================================== */
   @supports (corner-shape: squircle) {
-    .paypalCard,
-    .paypalMedia,
+    .kofiCard,
+    .kofiMedia,
     .patreonCard,
     .historyCard,
-    .historyEmpty {
+    .historyEmpty,
+    .kofiModal {
       corner-shape: squircle;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .donationButton {
+    .donationButton,
+    .kofiModal,
+    .kofiModal::backdrop,
+    .kofiFrame,
+    .kofiFrameStatus {
       transition:
         background-color 120ms ease,
         border-color 120ms ease,
-        color 120ms ease;
+        color 120ms ease,
+        opacity 120ms ease;
     }
   }
 
   @media (prefers-contrast: more) {
-    .paypalCard,
+    .kofiCard,
     .patreonCard,
     .historyCard,
-    .historyEmpty {
+    .historyEmpty,
+    .kofiModal,
+    .kofiFrameWrap {
       border-color: var(--borderStrong);
     }
   }
@@ -581,25 +766,21 @@
   @media (forced-colors: active) {
     .statusPill,
     .historyCountPill,
-    .paypalCard,
-    .paypalMedia,
+    .kofiCard,
+    .kofiMedia,
     .patreonCard,
     .patreonTierBadge,
     .historyCard,
     .historyAmount,
     .historyEmpty,
-    .donationButton {
+    .donationButton,
+    .kofiModal,
+    .kofiFrameWrap {
       border: 1px solid CanvasText;
       box-shadow: none;
     }
 
-    .donationButtonPaypal {
-      --paypalPrimary: CanvasText;
-      --paypalSecondary: CanvasText;
-      background-color: Canvas;
-      color: CanvasText;
-    }
-
+    .donationButtonKofi,
     .donationButtonPatreon {
       background-color: Canvas;
       color: CanvasText;
