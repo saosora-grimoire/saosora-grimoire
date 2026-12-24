@@ -67,12 +67,12 @@ descargas:
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/n5asvieee290fzl/Sword_Art_Online_-_V06_%255BOnigiri_Novels%255D.epub/file
       - numero: 7
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-11-22"
         creditos:
           traductor: Onigiri
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/2fv2z52z5ns7jp2/Sword_Art_Online_-_V07_%255BOnigiri_Novels%255D.epub/file
   - grupo: Shinsengumi Translations
     volumenes:
       - numero: 27
