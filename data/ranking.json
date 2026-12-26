@@ -1,61 +1,81 @@
 {
-  "updatedAt": "2026-12-25T04:57:49.928Z",
+  "updatedAt": "2026-12-26T04:55:55.907Z",
   "periods": {
     "days7": [
       {
         "novelId": "047",
-        "views": 50,
-        "percentage": 19
-      },
-      {
-        "novelId": "002",
-        "views": 28,
+        "views": 29,
         "percentage": 10.6
       },
       {
+        "novelId": "002",
+        "views": 27,
+        "percentage": 9.9
+      },
+      {
         "novelId": "109",
-        "views": 12,
-        "percentage": 4.6
+        "views": 19,
+        "percentage": 6.9
+      },
+      {
+        "novelId": "085",
+        "views": 13,
+        "percentage": 4.7
       },
       {
         "novelId": "080",
         "views": 11,
-        "percentage": 4.2
+        "percentage": 4
       },
       {
         "novelId": "028",
         "views": 8,
-        "percentage": 3
+        "percentage": 2.9
       },
       {
         "novelId": "006",
         "views": 7,
-        "percentage": 2.7
+        "percentage": 2.6
+      },
+      {
+        "novelId": "071",
+        "views": 6,
+        "percentage": 2.2
+      },
+      {
+        "novelId": "018",
+        "views": 6,
+        "percentage": 2.2
       },
       {
         "novelId": "088",
         "views": 6,
-        "percentage": 2.3
-      },
-      {
-        "novelId": "085",
-        "views": 6,
-        "percentage": 2.3
+        "percentage": 2.2
       },
       {
         "novelId": "001",
         "views": 5,
-        "percentage": 1.9
+        "percentage": 1.8
+      },
+      {
+        "novelId": "070",
+        "views": 5,
+        "percentage": 1.8
       },
       {
         "novelId": "009",
         "views": 5,
-        "percentage": 1.9
+        "percentage": 1.8
       },
       {
-        "novelId": "018",
+        "novelId": "105",
         "views": 5,
-        "percentage": 1.9
+        "percentage": 1.8
+      },
+      {
+        "novelId": "043",
+        "views": 5,
+        "percentage": 1.8
       },
       {
         "novelId": "003",
@@ -68,17 +88,22 @@
         "percentage": 1.5
       },
       {
+        "novelId": "005",
+        "views": 4,
+        "percentage": 1.5
+      },
+      {
+        "novelId": "012",
+        "views": 4,
+        "percentage": 1.5
+      },
+      {
         "novelId": "011",
         "views": 4,
         "percentage": 1.5
       },
       {
-        "novelId": "105",
-        "views": 4,
-        "percentage": 1.5
-      },
-      {
-        "novelId": "048",
+        "novelId": "032",
         "views": 4,
         "percentage": 1.5
       },
@@ -98,21 +123,6 @@
         "percentage": 1.5
       },
       {
-        "novelId": "005",
-        "views": 3,
-        "percentage": 1.1
-      },
-      {
-        "novelId": "071",
-        "views": 3,
-        "percentage": 1.1
-      },
-      {
-        "novelId": "012",
-        "views": 3,
-        "percentage": 1.1
-      },
-      {
         "novelId": "015",
         "views": 3,
         "percentage": 1.1
@@ -123,12 +133,7 @@
         "percentage": 1.1
       },
       {
-        "novelId": "032",
-        "views": 3,
-        "percentage": 1.1
-      },
-      {
-        "novelId": "043",
+        "novelId": "048",
         "views": 3,
         "percentage": 1.1
       },
@@ -155,87 +160,102 @@
       {
         "novelId": "008",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "037",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "099",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
+      },
+      {
+        "novelId": "014",
+        "views": 2,
+        "percentage": 0.7
       },
       {
         "novelId": "019",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
+      },
+      {
+        "novelId": "020",
+        "views": 2,
+        "percentage": 0.7
       },
       {
         "novelId": "110",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
+      },
+      {
+        "novelId": "034",
+        "views": 2,
+        "percentage": 0.7
       },
       {
         "novelId": "042",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "046",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "049",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
-        "novelId": "053",
+        "novelId": "050",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
-        "novelId": "054",
+        "novelId": "062",
         "views": 2,
-        "percentage": 0.8
-      },
-      {
-        "novelId": "057",
-        "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "064",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
+      },
+      {
+        "novelId": "076",
+        "views": 2,
+        "percentage": 0.7
+      },
+      {
+        "novelId": "107",
+        "views": 2,
+        "percentage": 0.7
       },
       {
         "novelId": "092",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "093",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "010",
         "views": 2,
-        "percentage": 0.8
+        "percentage": 0.7
       },
       {
         "novelId": "106",
         "views": 2,
-        "percentage": 0.8
-      },
-      {
-        "novelId": "070",
-        "views": 1,
-        "percentage": 0.4
+        "percentage": 0.7
       },
       {
         "novelId": "013",
@@ -243,17 +263,7 @@
         "percentage": 0.4
       },
       {
-        "novelId": "014",
-        "views": 1,
-        "percentage": 0.4
-      },
-      {
         "novelId": "017",
-        "views": 1,
-        "percentage": 0.4
-      },
-      {
-        "novelId": "020",
         "views": 1,
         "percentage": 0.4
       },
@@ -268,6 +278,11 @@
         "percentage": 0.4
       },
       {
+        "novelId": "025",
+        "views": 1,
+        "percentage": 0.4
+      },
+      {
         "novelId": "027",
         "views": 1,
         "percentage": 0.4
@@ -278,12 +293,12 @@
         "percentage": 0.4
       },
       {
-        "novelId": "033",
+        "novelId": "108",
         "views": 1,
         "percentage": 0.4
       },
       {
-        "novelId": "034",
+        "novelId": "033",
         "views": 1,
         "percentage": 0.4
       },
@@ -308,17 +323,17 @@
         "percentage": 0.4
       },
       {
-        "novelId": "050",
+        "novelId": "053",
         "views": 1,
         "percentage": 0.4
       },
       {
-        "novelId": "051",
+        "novelId": "054",
         "views": 1,
         "percentage": 0.4
       },
       {
-        "novelId": "062",
+        "novelId": "057",
         "views": 1,
         "percentage": 0.4
       },
@@ -333,29 +348,24 @@
         "percentage": 0.4
       },
       {
-        "novelId": "076",
-        "views": 1,
-        "percentage": 0.4
-      },
-      {
-        "novelId": "107",
-        "views": 1,
-        "percentage": 0.4
-      },
-      {
         "novelId": "082",
+        "views": 1,
+        "percentage": 0.4
+      },
+      {
+        "novelId": "095",
         "views": 1,
         "percentage": 0.4
       }
     ],
     "days21": [
       {
-        "novelId": "047",
-        "views": 80,
-        "percentage": 8.5
+        "novelId": "006",
+        "views": 70,
+        "percentage": 7.4
       },
       {
-        "novelId": "006",
+        "novelId": "047",
         "views": 70,
         "percentage": 7.4
       },
@@ -370,11 +380,6 @@
         "percentage": 5.3
       },
       {
-        "novelId": "031",
-        "views": 40,
-        "percentage": 4.3
-      },
-      {
         "novelId": "068",
         "views": 40,
         "percentage": 4.3
@@ -385,7 +390,7 @@
         "percentage": 3.2
       },
       {
-        "novelId": "025",
+        "novelId": "031",
         "views": 30,
         "percentage": 3.2
       },
@@ -430,6 +435,11 @@
         "percentage": 2.1
       },
       {
+        "novelId": "025",
+        "views": 20,
+        "percentage": 2.1
+      },
+      {
         "novelId": "105",
         "views": 20,
         "percentage": 2.1
@@ -455,6 +465,11 @@
         "percentage": 2.1
       },
       {
+        "novelId": "085",
+        "views": 20,
+        "percentage": 2.1
+      },
+      {
         "novelId": "093",
         "views": 20,
         "percentage": 2.1
@@ -466,6 +481,11 @@
       },
       {
         "novelId": "004",
+        "views": 10,
+        "percentage": 1.1
+      },
+      {
+        "novelId": "005",
         "views": 10,
         "percentage": 1.1
       },
@@ -510,6 +530,11 @@
         "percentage": 1.1
       },
       {
+        "novelId": "043",
+        "views": 10,
+        "percentage": 1.1
+      },
+      {
         "novelId": "050",
         "views": 10,
         "percentage": 1.1
@@ -535,11 +560,6 @@
         "percentage": 1.1
       },
       {
-        "novelId": "104",
-        "views": 10,
-        "percentage": 1.1
-      },
-      {
         "novelId": "073",
         "views": 10,
         "percentage": 1.1
@@ -550,12 +570,12 @@
         "percentage": 1.1
       },
       {
-        "novelId": "080",
+        "novelId": "076",
         "views": 10,
         "percentage": 1.1
       },
       {
-        "novelId": "085",
+        "novelId": "080",
         "views": 10,
         "percentage": 1.1
       },
@@ -579,135 +599,140 @@
       {
         "novelId": "047",
         "views": 120,
-        "percentage": 10.1
+        "percentage": 9.8
       },
       {
         "novelId": "002",
         "views": 70,
-        "percentage": 5.9
+        "percentage": 5.7
       },
       {
         "novelId": "006",
         "views": 70,
-        "percentage": 5.9
+        "percentage": 5.7
       },
       {
         "novelId": "028",
         "views": 60,
-        "percentage": 5
+        "percentage": 4.9
       },
       {
         "novelId": "031",
         "views": 50,
-        "percentage": 4.2
+        "percentage": 4.1
       },
       {
         "novelId": "099",
         "views": 40,
-        "percentage": 3.4
+        "percentage": 3.3
       },
       {
         "novelId": "025",
         "views": 40,
-        "percentage": 3.4
+        "percentage": 3.3
       },
       {
         "novelId": "068",
         "views": 40,
-        "percentage": 3.4
+        "percentage": 3.3
       },
       {
         "novelId": "055",
         "views": 30,
-        "percentage": 2.5
+        "percentage": 2.4
       },
       {
         "novelId": "081",
         "views": 30,
-        "percentage": 2.5
+        "percentage": 2.4
       },
       {
         "novelId": "001",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "003",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
+      },
+      {
+        "novelId": "005",
+        "views": 20,
+        "percentage": 1.6
       },
       {
         "novelId": "070",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "071",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "013",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "023",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "105",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "046",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "049",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "103",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "065",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "073",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
+      },
+      {
+        "novelId": "085",
+        "views": 20,
+        "percentage": 1.6
       },
       {
         "novelId": "087",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "093",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "106",
         "views": 20,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "novelId": "004",
-        "views": 10,
-        "percentage": 0.8
-      },
-      {
-        "novelId": "005",
         "views": 10,
         "percentage": 0.8
       },
@@ -772,6 +797,11 @@
         "percentage": 0.8
       },
       {
+        "novelId": "043",
+        "views": 10,
+        "percentage": 0.8
+      },
+      {
         "novelId": "050",
         "views": 10,
         "percentage": 0.8
@@ -827,17 +857,17 @@
         "percentage": 0.8
       },
       {
+        "novelId": "076",
+        "views": 10,
+        "percentage": 0.8
+      },
+      {
         "novelId": "080",
         "views": 10,
         "percentage": 0.8
       },
       {
         "novelId": "082",
-        "views": 10,
-        "percentage": 0.8
-      },
-      {
-        "novelId": "085",
         "views": 10,
         "percentage": 0.8
       },
