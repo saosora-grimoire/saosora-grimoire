@@ -14,6 +14,7 @@ generos:
   - Fantasía
   - LGBTQI+
 portada: onigiri-novels/v01
+estado: finalizado
 sinopsis: |
   Los Errantes son ovejas pérdidas que llegan aquí desde una tierra lejana conocida como “Japón”.
 
@@ -101,5 +102,5 @@ descargas:
         creditos:
           traductor: Krienled
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/i1wtr843lj9wouo/Shokei_Shoujo_no_Virgin_Road_-_V11_%255BOnigiri_Novels%255D.epub/file
 ---
