@@ -11,6 +11,7 @@ generos:
   - Acción
   - Erótico
   - Romance
+  - Fantasía
 portada: shadow-translations/v01
 contenidoAdulto: true
 sinopsis: ""
