@@ -37,17 +37,17 @@ descargas:
   - grupo: Shadow Translations
     volumenes:
       - numero: 3
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-03-01"
         creditos:
           traductor: Shadow
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/7y117ky9y0wtryv/Monster_no_Niku_wo_Kutteitara_Oui_ni_Tsuita_Ken_-_V03_%255BShadow_Translations%255D.epub/file
       - numero: 4
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-03-02"
         creditos:
           traductor: Shadow
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/mki8fhvqxk0a8ug/Monster_no_Niku_wo_Kutteitara_Oui_ni_Tsuita_Ken_-_V04_%255BShadow_Translations%255D.epub/file
 ---
