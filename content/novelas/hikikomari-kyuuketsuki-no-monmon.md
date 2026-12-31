@@ -12,7 +12,8 @@ generos:
   - Comedia
   - Fantasía
   - Sobrenatural
-portada: gambarimasu-translations/v07
+  - LGBTQI+
+portada: gambarimasu-translations/v01
 sinopsis: |
   ¡Aquí viene la novia! Después de regresar de sus vacaciones en las aguas termales, Komari se encuentra de inmediato en otra crisis cuando Lingzi Ailan, la princesa de las Tierras Encantadas, aparece en el Palacio Imperial de Mulnite pidiendo ayuda.
 
@@ -22,6 +23,20 @@ sinopsis: |
 descargas:
   - grupo: Gambarimasu Translations
     volumenes:
+      - numero: 1
+        estado: publicado
+        fechaActualizacion: "2026-12-31"
+        creditos:
+          traductor: Vaelthor
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/6bcyfh6fbc2v8tc/Hikikomari_Kyuuketsuki_no_Monmon_-_V01_%255BDomen_Translations%255D.epub/file
+      - numero: 2
+        estado: publicado
+        fechaActualizacion: "2026-12-31"
+        creditos:
+          traductor: Vaelthor
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/d3t6amc8b2c0p1q/Hikikomari_Kyuuketsuki_no_Monmon_-_V02_%255BDomen_Translations%255D.epub/file
       - numero: 7
         estado: publicado
         fechaActualizacion: "2025-02-23"
