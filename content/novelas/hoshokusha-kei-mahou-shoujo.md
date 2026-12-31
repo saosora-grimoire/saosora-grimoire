@@ -29,7 +29,7 @@ descargas:
   - grupo: Onigiri Novels
     volumenes:
       - numero: 1
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-13"
         creditos:
           traductor: Onigiri
