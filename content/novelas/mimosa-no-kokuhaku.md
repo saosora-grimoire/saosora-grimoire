@@ -48,10 +48,10 @@ descargas:
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/muhaqdwjvqaq7zr/Mimosa_no_Kokuhaku_-_V03_%255BOnigiri_Novels%255D.epub/file
       - numero: 4
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-14"
         creditos:
           traductor: Krienled
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/7w5xkpbiw5xmm8n/Mimosa_no_Kokuhaku_-_V04_%255BOnigiri_Novels%255D.epub/file
 ---
