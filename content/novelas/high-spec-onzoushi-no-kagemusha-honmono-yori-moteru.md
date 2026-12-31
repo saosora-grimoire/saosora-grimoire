@@ -33,5 +33,5 @@ descargas:
         fechaActualizacion: "2026-12-31"
         creditos:
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/fa55udcwrtgsukg/High_Spec_Onzoushi_no_Kagemusha_-_V01_%255BShadow_Translations%255D.epub/file
 ---
