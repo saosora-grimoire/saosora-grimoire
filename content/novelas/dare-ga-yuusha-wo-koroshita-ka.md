@@ -50,10 +50,10 @@ descargas:
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/2c9l9iaw4m9vayy/Who_Killed_The_Hero_-_V03_%255BOnigiri_Novels%255D.epub/file
       - numero: 4
-        estado: no publicado
+        estado: publicado
         fechaActualizacion: "2026-12-13"
         creditos:
           traductor: Claude
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/so2vbk1iqjesoy0/Who_Killed_The_Hero_-_V04_%255BOnigiri_Novels%255D.epub/file
 ---
