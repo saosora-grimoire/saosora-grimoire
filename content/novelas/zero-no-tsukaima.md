@@ -53,4 +53,11 @@ descargas:
           traductor: Kamijou Jon
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/9o3bdf5ixu9wpvw/Zero_no_Tsukaima_-_V03_%255BIndexZero%255D.epub/file
+      - numero: 4
+        estado: publicado
+        fechaActualizacion: "2026-12-31"
+        creditos:
+          traductor: Kamijou Jon
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/qz1cboq257t3ggz/Zero_no_Tsukaima_-_V04_%255BIndexZero%255D.epub/file
 ---
