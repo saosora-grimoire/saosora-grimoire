@@ -34,5 +34,5 @@ descargas:
         creditos:
           traductor: Onigiri
           maquetador: Saosora
-        mediafire: "#"
+        mediafire: https://www.mediafire.com/file/h0tdu37ozzme7ji/Predator_Witches_-_V01_%255BOnigiri_Novels%255D.epub/file
 ---
