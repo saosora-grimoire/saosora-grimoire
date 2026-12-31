@@ -13,7 +13,7 @@ generos:
   - Escolar
   - Romance
   - Recuentos de la vida
-portada: turret-translations/v05
+portada: turret-translations/v01
 relacionadas:
   - "071"
 sinopsis: |
@@ -29,51 +29,79 @@ sinopsis: |
 descargas:
   - grupo: Turret Translations
     volumenes:
+      - numero: 1
+        estado: publicado
+        fechaActualizacion: "2026-12-31"
+        creditos:
+          traductor: Frizcop
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/o3nihow7gr5ooan/Remake_Our_Life%2521_-_V01_%255BTurret_Translations%255D.epub/file
+      - numero: 2
+        estado: publicado
+        fechaActualizacion: "2026-12-31"
+        creditos:
+          traductor: Frizcop
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/e3d0s9eqes8mfle/Remake_Our_Life%2521_-_V02_%255BTurret_Translations%255D.epub/file
+      - numero: 3
+        estado: publicado
+        fechaActualizacion: "2026-12-31"
+        creditos:
+          traductor: Frizcop
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/4xw9lh15bpyl7xb/Remake_Our_Life%2521_-_V03_%255BTurret_Translations%255D.epub/file
+      - numero: 4
+        estado: publicado
+        fechaActualizacion: "2026-12-31"
+        creditos:
+          traductor: Frizcop
+          maquetador: Saosora
+        mediafire: https://www.mediafire.com/file/fc6ionv9basqjqf/Remake_Our_Life%2521_-_V04_%255BTurret_Translations%255D.epub/file
       - numero: 5
         estado: publicado
-        fechaActualizacion: "2025-03-23"
+        fechaActualizacion: "2026-12-31"
         creditos:
           traductor: Frizcop
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/jze4c6lvnuq3r29/Remake_Our_Life%2521_-_V05_%255BTurret_Translations%255D.epub/file
       - numero: 6
         estado: publicado
-        fechaActualizacion: "2025-03-23"
+        fechaActualizacion: "2026-12-31"
         creditos:
           traductor: Frizcop
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/kelvpxiqcyitzde/Remake_Our_Life%2521_-_V06_%255BTurret_Translations%255D.epub/file
       - numero: 7
         estado: publicado
-        fechaActualizacion: "2025-03-23"
+        fechaActualizacion: "2026-12-31"
         creditos:
           traductor: Frizcop
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/n4q6szjjz5yltkg/Remake_Our_Life%2521_-_V07_%255BTurret_Translations%255D.epub/file
       - numero: 8
         estado: publicado
-        fechaActualizacion: "2025-08-07"
+        fechaActualizacion: "2026-12-31"
         creditos:
           traductor: Frizcop
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/7sjypqizezwsscz/Remake_Our_Life%2521_-_V08_%255BTurret_Translations%255D.epub/file
       - numero: 9
         estado: publicado
-        fechaActualizacion: "2025-08-07"
+        fechaActualizacion: "2026-12-31"
         creditos:
           traductor: Frizcop
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/6gz8gv0hrugjj8w/Remake_Our_Life%2521_-_V09_%255BTurret_Translations%255D.epub/file
       - numero: 10
         estado: publicado
-        fechaActualizacion: "2026-08-25"
+        fechaActualizacion: "2026-12-31"
         creditos:
           traductor: Frizcop
           maquetador: Saosora
         mediafire: https://www.mediafire.com/file/chfrwxrhyw37tae/Remake_Our_Life%2521_-_V10_%255BTurret_Translations%255D.epub/file
       - numero: 11
         estado: publicado
-        fechaActualizacion: "2026-08-25"
+        fechaActualizacion: "2026-12-31"
         creditos:
           traductor: Frizcop
           maquetador: Saosora
